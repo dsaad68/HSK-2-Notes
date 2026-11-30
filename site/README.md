@@ -4,7 +4,7 @@ Interactive, animated study notes for **HSK 2 (3.0)**, built from the textbook p
 The source scans live in `exam-materials/`, which is git-ignored and stays on your machine only;
 the one exception is the vocabulary list, `exam-materials/vocab/HSK-2.xls`, which the Vocabulary part is built from.
 
-The landing page (`#/`) lists the five parts in exam order. Three are ready:
+The landing page (`#/`) lists the parts in exam order, plus the flashcards. These are ready:
 
 | # | Part | Where | Status |
 | --- | --- | --- | --- |
@@ -13,6 +13,7 @@ The landing page (`#/`) lists the five parts in exam order. Three are ready:
 | 03 | 词组 Expressions | `#/expressions` | **ready**: 14 lessons, 42 expressions |
 | 04 | 偏旁 Writing · Radicals | `#/radicals` | **ready**: 30 radicals, 15 exam sets |
 | 05 | 书写 Writing · Part 2 | | coming soon |
+| 06 | 卡片 Flashcards | `#/flashcards` | **ready**: HSK 1–9 word lists, one card per meaning |
 
 Each part has its own links in the top bar, and the breadcrumb next to the logo goes back to that part's home.
 
@@ -121,3 +122,15 @@ python3 site/tools/subset_font.py LXGWWenKai-Regular.ttf LXGWWenKai-Medium.ttf
 - Handwriting quiz: [Hanzi Writer](https://hanziwriter.org) (MIT), vendored in `assets/vendor/`
 - Chinese font: [LXGW WenKai](https://github.com/lxgw/LxgwWenKai) (SIL OFL 1.1)
 - Pinyin-on-top font for the grammar rules: [Wing Sans Putonghua Pinyin](https://github.com/Wing-Font/wing-sans-chinese) (SIL OFL 1.1)
+
+## Flashcards 卡片
+
+`#/flashcards` embeds the trainer in `site/flashcards/`, a port of the flashcards page of [Zilense](https://github.com/dsaad68/zilense).
+Pick an HSK level (1 to 7–9, just that level or up to it), a source pool (all, unseen, missed in the last 3, ever missed), a round size and order,
+and which side to show (character → meaning or meaning → character, pinyin and part of speech optional). Mark each card **Got it** or **Missed it**
+(`space` reveals / marks it right, `shift`+`space` or `backspace` marks it missed), then replay the missed ones.
+There is one card per meaning, so 花 is two cards (spend, flower). Progress is kept in `localStorage` (`hsk2-flashcards-progress`) and can be exported, imported or reset under *Your progress*.
+
+- `flashcards/index.html`, `flashcards.js`, `flashcards.css`: the page. A classic script, so it works from disk like the rest of the site.
+- `flashcards/hsk-senses.js`: the word lists (`window.HSK_SENSES`), generated with `python3 tools/build_flashcards_data.py path/to/hsk-data.json` (Zilense's `assets/hsk-vocab/hsk-data.json`).
+- `assets/js/views/flashcards.js`: the view that embeds the page and passes on the light/dark setting.

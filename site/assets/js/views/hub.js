@@ -32,6 +32,7 @@
             <span class="toc-prog"><i style="--w:${((rs.studied / 30) * 100).toFixed(1)}%"></i></span><span class="toc-prog-l">${rs.studied}/30 studied · ${rs.setsDone}/15 sets done</span>
           </div>`
       };
+      meta.flashcards = `<div class="toc-meta"><span class="chip chip-accent">HSK 1–9</span><span class="chip">one card per meaning</span></div>`;
       const live = S.filter((s) => s.status === "live");
       const root = html(`<div class="page-hub">
         <section class="hero wrap hub-hero">
@@ -49,7 +50,7 @@
                 <div><b>${App.vocab.WORDS.size}</b><span>HSK 2 words</span></div>
               </div>
             </div>
-            <div class="hub-stage card" aria-label="The five parts, written stroke by stroke">
+            <div class="hub-stage card" aria-label="The parts of the notes, written stroke by stroke">
               <div class="hub-cell"></div>
               <div class="hub-cap"><span class="hub-cap-n"></span><span class="han hub-cap-zh"></span><span class="py hub-cap-py"></span><span class="hub-cap-en"></span><span class="hub-cap-st"></span></div>
               <div class="hub-tabs" role="tablist" aria-label="Parts">
@@ -61,7 +62,7 @@
 
         <section class="section wrap">
           <div class="section-head reveal">
-            <div><span class="eyebrow">Contents · 目录</span><h2 class="title-lg" style="margin-top:12px">Five parts of HSK 2</h2></div>
+            <div><span class="eyebrow">Contents · 目录</span><h2 class="title-lg" style="margin-top:12px">The parts of HSK 2</h2></div>
             <p class="muted" style="max-width:420px">${live.length} parts are ready. The others are on their way and will appear here.</p>
           </div>
           <ol class="hub-toc">

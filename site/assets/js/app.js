@@ -309,7 +309,8 @@
     [/^\/compare\/?$/, "compare"],
     [/^\/practice\/?$/, "practice"],
     [/^\/practice\/(\d+)\/?$/, "set"],
-    [/^\/challenge\/?$/, "challenge"]
+    [/^\/challenge\/?$/, "challenge"],
+    [/^\/flashcards\/?$/, "flashcards"]
   ];
   let first = true, currentKey = "";
   function route() {

@@ -1132,3 +1132,7 @@ footer.foot a:hover { color: var(--ink); }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Flashcards: the trainer page is embedded under the top bar */
+.fc-view { padding: 0; }
+.fc-frame { display: block; width: 100%; height: calc(100vh - var(--topbar-h)); min-height: 640px; border: 0; background: transparent; color-scheme: normal; }
