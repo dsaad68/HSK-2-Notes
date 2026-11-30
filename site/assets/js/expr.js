@@ -511,7 +511,7 @@
     const parts = zh.split("＿＿");
     const el = html(`<div class="qz-q qz-cloze">
       ${qHead(q)}
-      <p class="qz-sent han">${parts[0]}<span class="qz-blank"><span class="qz-blank-in">？</span></span>${parts[1] || ""}</p>
+      <p class="qz-sent han">${parts[0]}<span class="qz-blank"><span class="qz-blank-in">　</span></span>${parts[1] || ""}</p>
       <div class="qz-sent-more"><p class="py">${py}</p><p class="muted">${en}</p></div>
       <div class="qz-opts is-words" role="group" aria-label="Answers"></div>
     </div>`);

@@ -6,12 +6,15 @@
 <script>
   // Same theme as the notes (their setting), unless this page was switched on its own.
   try {
+    if (window.parent !== window) document.documentElement.classList.add("embedded");
     var own = localStorage.getItem("hsk2-flashcards-theme");
     var site = (JSON.parse(localStorage.getItem("hsk2-radicals-v1") || "{}").settings || {}).theme;
     if ((own || site) === "dark") document.documentElement.dataset.theme = "dark";
   } catch (e) {}
 </script>
 <title>Flashcards · HSK 2 Notes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700&family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="./flashcards.css">
 </head>
 <body>
