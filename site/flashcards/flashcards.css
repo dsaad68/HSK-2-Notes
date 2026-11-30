@@ -4,7 +4,7 @@
    accent — adds Noto Sans SC for Chinese character display.
    ==================================================================== */
 
-/* Tokens: mapped onto the notes' paper-and-ink palette (assets/css/styles.css),
+/* Colours: mapped onto the notes' paper-and-ink palette (assets/css/styles.css),
    so the trainer matches the other parts of the site in light and dark. */
 :root {
   color-scheme: light;
@@ -31,11 +31,12 @@
   --danger:     #a52c20;  --danger-soft: rgba(194, 57, 43, 0.1);
   --info:       #85796a;  --info-soft:   #f3ead9;
 
-  --serif:   "Fraunces", "Iowan Old Style", "Palatino", Georgia, serif;
-  --display: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", sans-serif;
-  --body:    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", sans-serif;
-  --mono:    ui-monospace, "SF Mono", Menlo, monospace;
-  --cn:      "WenKai", "Kaiti SC", "STKaiti", "KaiTi", "Noto Serif SC", "Songti SC", serif;
+  --display: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --body:    "Satoshi", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --mono:    "FiraCode Nerd Font Mono", "FiraCode NFM", "Fira Code",
+             "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --cn:      "Noto Sans SC", "PingFang SC", "Hiragino Sans GB",
+             "Microsoft YaHei", "Source Han Sans SC", sans-serif;
 
   --space-section: 36px;
   --space-block:   24px;
@@ -1791,9 +1792,7 @@ h1 {
 
 
 /* ─── Match the notes ────────────────────────────────────────────── */
-body { font-size: 16px; }
-h1, .stat .v, .results-hero h2, .score { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em; font-size: clamp(30px, 4.4vw, 42px); max-width: none; }
-.topbar .brand-mark { font-family: var(--body); color: var(--brand); }
+
 /* the notes' top bar already has the theme switch */
 html.embedded .theme-toggle { display: none; }
 html.embedded .app { padding-top: 40px; }
