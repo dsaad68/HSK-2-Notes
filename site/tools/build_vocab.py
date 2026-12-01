@@ -171,6 +171,14 @@ EN_FIX = {
     "做饭": "to cook",
     "帮": "to help",
     "出门": "go out; leave home",
+    "前": "front; before; ago",
+    "后": "back; behind; after",
+    "本": "[measure word for books]",
+    "只": "[measure word for some animals, e.g. 一只猫]",
+    "不好意思": "sorry; excuse me; embarrassed",
+    "比": "than [in comparisons]; to compare",
+    "疼": "to hurt; sore",
+    "正": "(be) in the middle of doing; just (as in 正在)",
 }
 
 # Characters read two ways get one graph per reading. Key: hub id (see step 4 above).
