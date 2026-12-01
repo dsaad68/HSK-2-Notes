@@ -1848,7 +1848,8 @@ html.embedded .app { padding-top: 40px; }
 @media (max-width: 480px) { .ls-ticks span:nth-child(even) { display: none; } }
 
 /* ─── Compact setup screen: everything on one screen at the same width ──────── */
-.home-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 16px; }
+.home-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 16px; max-width: 720px; } /* same cap as the panel */
+.home-head .stat:last-child { padding-right: 0; }
 .home-head h1 { margin: 0; white-space: nowrap; }
 .home-head .stats { margin: 0; padding: 0; border: 0; display: flex; gap: 0; }
 .home-head .stat { padding: 0 14px; }
