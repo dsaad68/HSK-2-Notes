@@ -262,7 +262,7 @@ function allHskSenses() {
   if (!SENSES) {
     SENSES = {}
     const rows = window.HSK_SENSES || {}
-    for (const w of Object.keys(rows)) SENSES[w] = rows[w].map((r) => ({ lvl: r[0], pos: r[1], def: r[2], py: r[3] }))
+    for (const w of Object.keys(rows)) SENSES[w] = rows[w].map((r) => ({ lvl: r[0], pos: r[1], def: r[2], py: r[3], ls: r[4] || null }))
   }
   return SENSES
 }
@@ -279,6 +279,7 @@ function senseCard(w, s, idx, ambig) {
     p: s.py || '',
     m: s.def,
     pos: s.pos || '',
+    ls: s.ls || null, // textbook lesson(s), HSK 2 only
     ambig, // word has more than one meaning in this deck → POS shown on the front to disambiguate
   }
 }
@@ -308,7 +309,47 @@ async function buildDeck(deckId) {
     const posAmbig = new Set(picked.map((s) => s.pos || '')).size > 1
     picked.forEach((s, i) => cards.push(senseCard(w, s, multiCard ? i : null, posAmbig)))
   }
-  return cards
+  return lessonPicker() && setup.lesson !== 'all' ? cards.filter(inLesson) : cards
+}
+
+// ─── Lesson filter (just HSK 2) ──────────────────────────────────
+// The lesson picker only exists for the HSK 2 words (just that level, not "up to"),
+// because those are the words the textbook's word list gives lessons for.
+const LESSONS = 15
+function lessonPicker() { return setup.deck === 'hsk2' && setup.scope === 'exact' }
+// "Just lesson n": the word is taught in lesson n (a few are taught in two lessons).
+// "Up to lesson n": it was first taught in lesson n or earlier. Words the book gives
+// no lesson for only show under "All".
+function inLesson(card) {
+  if (!card.ls || !card.ls.length) return false
+  return setup.lessonMode === 'upto' ? card.ls[0] <= setup.lesson : card.ls.includes(setup.lesson)
+}
+function renderLessonRow() {
+  const row = document.getElementById('lesson-row')
+  const show = lessonPicker()
+  row.hidden = !show
+  if (!show) return
+  const chips = document.getElementById('lesson-chips')
+  if (!chips.children.length) {
+    for (const v of ['all', ...Array.from({ length: LESSONS }, (_, i) => i + 1)]) {
+      const c = document.createElement('span')
+      c.className = 'size-chip'
+      c.dataset.lesson = v
+      c.textContent = v === 'all' ? 'All' : v
+      c.addEventListener('click', async () => {
+        setup.lesson = v === 'all' ? 'all' : Number(v)
+        ALL = await buildDeck(setup.deck)
+        goHome()
+      })
+      chips.appendChild(c)
+    }
+  }
+  chips.querySelectorAll('.size-chip').forEach((c) => {
+    c.setAttribute('aria-pressed', String(String(setup.lesson) === c.dataset.lesson))
+  })
+  // the "Just / Up to" pill only means something once a lesson is picked
+  document.getElementById('lesson-mode').style.display = setup.lesson === 'all' ? 'none' : ''
+  requestAnimationFrame(() => updateSegIndicator(document.getElementById('lesson-mode')))
 }
 
 async function selectDeck(deckId) {
@@ -323,7 +364,11 @@ function deckBandLabel() {
 function refreshDeckHint() {
   const el = document.getElementById('deck-hint')
   const scope = setup.scope === 'cumulative' ? `up to HSK ${deckBandLabel()}` : `HSK ${deckBandLabel()}`
-  el.textContent = `${ALL.length} cards ${setup.scope === 'cumulative' ? '' : 'in '}${scope}`
+  let lesson = ''
+  if (lessonPicker() && setup.lesson !== 'all') {
+    lesson = setup.lessonMode === 'upto' ? ` · up to lesson ${setup.lesson}` : ` · lesson ${setup.lesson}`
+  }
+  el.textContent = `${ALL.length} cards ${setup.scope === 'cumulative' ? '' : 'in '}${scope}${lesson}`
 }
 
 // ============================================================
@@ -332,6 +377,8 @@ function refreshDeckHint() {
 const setup = {
   deck: 'hsk2',
   scope: 'exact', // 'exact' (just this level) | 'cumulative' (up to this level)
+  lesson: 'all', // HSK 2, just that level: 'all' | 1..15
+  lessonMode: 'exact', // 'exact' (just lesson n) | 'upto' (lessons 1..n)
   source: 'all', // 'all' | 'unseen' | 'wrong-recent' | 'wrong-ever'
   size: 20, // number | 'all'
   qmode: 'character',
@@ -377,6 +424,7 @@ function refreshSummary() {
 
 function goHome() {
   show('home')
+  renderLessonRow()
   refreshDeckHint()
   refreshHomeStats()
   refreshPoolHelp()
@@ -439,14 +487,22 @@ document.querySelectorAll('input[name="scope"]').forEach((r) => {
     goHome()
   })
 })
+// Lesson mode: just lesson n / up to lesson n
+document.querySelectorAll('input[name="lmode"]').forEach((r) => {
+  r.addEventListener('change', async () => {
+    setup.lessonMode = r.value
+    ALL = await buildDeck(setup.deck)
+    goHome()
+  })
+})
 // Source pool radios
 document.querySelectorAll('input[name="source"]').forEach((r) => {
   r.addEventListener('change', () => { setup.source = r.value; refreshPoolHelp() })
 })
 // Size chips
-document.querySelectorAll('.size-chip').forEach((c) => {
+document.querySelectorAll('#size-row .size-chip').forEach((c) => {
   c.addEventListener('click', () => {
-    document.querySelectorAll('.size-chip').forEach((x) => x.setAttribute('aria-pressed', 'false'))
+    document.querySelectorAll('#size-row .size-chip').forEach((x) => x.setAttribute('aria-pressed', 'false'))
     c.setAttribute('aria-pressed', 'true')
     document.getElementById('size-custom').value = ''
     setup.size = c.dataset.size === 'all' ? 'all' : parseInt(c.dataset.size, 10)
@@ -456,7 +512,7 @@ document.querySelectorAll('.size-chip').forEach((c) => {
 document.getElementById('size-custom').addEventListener('input', (e) => {
   const n = parseInt(e.target.value, 10)
   if (Number.isFinite(n) && n > 0) {
-    document.querySelectorAll('.size-chip').forEach((x) => x.setAttribute('aria-pressed', 'false'))
+    document.querySelectorAll('#size-row .size-chip').forEach((x) => x.setAttribute('aria-pressed', 'false'))
     setup.size = n
   }
   refreshSummary()

@@ -4,3 +4,7 @@ exam-materials/*
 !exam-materials/vocab/
 
 .DS_Store
+
+# Lesson vocabulary screenshots (local only)
+exam-materials/vocab/lesson/
+__pycache__/

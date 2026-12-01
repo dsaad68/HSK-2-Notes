@@ -1796,3 +1796,7 @@ h1 {
 /* the notes' top bar already has the theme switch */
 html.embedded .theme-toggle { display: none; }
 html.embedded .app { padding-top: 40px; }
+
+/* Lesson picker (HSK 2 only) */
+.srow[hidden] { display: none; }
+.lesson-control { flex-direction: column; align-items: flex-start; gap: 8px; }

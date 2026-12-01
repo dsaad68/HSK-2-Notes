@@ -22,7 +22,8 @@ What it does
   4. Splits a hub whose character is read two ways into one graph per reading
      (觉 jué / jiào, 好 hǎo / hào, 儿 ér / -r). The reading that matches the
      character on its own keeps the plain id (觉); the other gets one like 觉-jiao4.
-  5. Adds a meaning for hubs that are not a word on their own (CHAR_GLOSS, SPLIT_GLOSS),
+  5. Adds the textbook lesson(s) of each word ("ls", from hsk2_lessons.txt).
+  6. Adds a meaning for hubs that are not a word on their own (CHAR_GLOSS, SPLIT_GLOSS),
      a one-line note on what each family has in common (THREAD), and a short meaning for
      every character in the list (for the hover card).
 
@@ -37,6 +38,8 @@ import unicodedata
 from collections import OrderedDict, defaultdict
 
 import openpyxl
+
+from hsk2_lessons import read_lessons
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -391,6 +394,7 @@ rows = list(ws.iter_rows(values_only=True))
 head = [clean(h) for h in rows[0]]
 col = {k: head.index(k) for k in ["词语", "拼音", "翻译", "词性", "所在等级"]}
 
+LESSONS = read_lessons()  # textbook lesson(s) of each word, from hsk2_lessons.txt
 words = OrderedDict()
 for r in rows[1:]:
     w = clean(r[col["词语"]])
@@ -406,6 +410,8 @@ for r in rows[1:]:
         e["l"] = min(e["l"], lvl)
         continue
     words[w] = {"w": w, "py": syllables(w, py), "en": EN_FIX.get(w, en), "pos": pos, "l": lvl}
+    if w in LESSONS:
+        words[w]["ls"] = LESSONS[w]
 
 unused = sorted(set(EN_FIX) - set(words)) + sorted(set(PY_FIX) - set(words))
 assert not unused, f"fixes for words not in the list: {unused}"

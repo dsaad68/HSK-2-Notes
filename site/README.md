@@ -129,8 +129,10 @@ python3 site/tools/subset_font.py LXGWWenKai-Regular.ttf LXGWWenKai-Medium.ttf
 Pick an HSK level (1 to 7–9, just that level or up to it), a source pool (all, unseen, missed in the last 3, ever missed), a round size and order,
 and which side to show (character → meaning or meaning → character, pinyin and part of speech optional). Mark each card **Got it** or **Missed it**
 (`space` reveals / marks it right, `shift`+`space` or `backspace` marks it missed), then replay the missed ones.
+For just HSK 2, a **Lesson** row narrows the deck to one textbook lesson or to everything up to that lesson (a word taught in two lessons counts for both; words the book gives no lesson for show only under *All*).
 There is one card per meaning, so 花 is two cards (spend, flower). Progress is kept in `localStorage` (`hsk2-flashcards-progress`) and can be exported, imported or reset under *Your progress*.
 
 - `flashcards/index.html`, `flashcards.js`, `flashcards.css`: the page. A classic script, so it works from disk like the rest of the site.
 - `flashcards/hsk-senses.js`: the word lists (`window.HSK_SENSES`), generated with `python3 tools/build_flashcards_data.py path/to/hsk-data.json` (Zilense's `assets/hsk-vocab/hsk-data.json`).
+- `tools/hsk2_lessons.txt`: the textbook lesson(s) of each HSK 2 word, copied from the book's word list (the screenshots stay local in `exam-materials/vocab/lesson/`, which is git-ignored). `build_vocab.py` writes them to `vocab.js` as `ls`, and `build_flashcards_data.py` to the flashcard data.
 - `assets/js/views/flashcards.js`: the view that embeds the page and passes on the light/dark setting.
