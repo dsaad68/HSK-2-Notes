@@ -1921,3 +1921,10 @@ html.embedded .app { padding-top: 26px; padding-bottom: 24px; }
   .data-row { margin-top: 8px; }
   .data-row .data-row-label .hint, .data-row .data-row-label .sep { display: none; }
 }
+
+/* Source: five options on one line */
+.setup-panel #source-pill { flex-wrap: nowrap; }
+.setup-panel #source-pill label { padding: 5px 7px; }
+@media (max-width: 720px) {
+  .setup-panel #source-pill label { padding: 5px 5px; font-size: 10px; letter-spacing: 0; }
+}

@@ -65,10 +65,10 @@ function filter(deck, type) {
     if (type === 'unseen')     return !seen
     if (type === 'seen')       return seen
     if (type === 'wrong-ever') return seen && s.wrong > 0
-    if (type === 'wrong-recent') {
-      if (!seen) return false
-      return (s.recent || []).slice(-3).indexOf('wrong') !== -1
-    }
+    const wrongRecent = seen && (s.recent || []).slice(-3).indexOf('wrong') !== -1
+    if (type === 'wrong-recent') return wrongRecent
+    // still to learn: never reviewed, or missed in one of the last 3 tries
+    if (type === 'unseen-wrong') return !seen || wrongRecent
     if (type === 'correct')    return seen && s.correct > s.wrong && s.lastResult === 'correct'
     return true
   })
@@ -400,7 +400,7 @@ const setup = {
   scope: 'exact', // 'exact' (just this level) | 'cumulative' (up to this level)
   lesson: 'all', // HSK 2, just that level: 'all' | 1..15
   lessonMode: 'exact', // 'exact' (just lesson n) | 'upto' (lessons 1..n)
-  source: 'all', // 'all' | 'unseen' | 'wrong-recent' | 'wrong-ever'
+  source: 'all', // 'all' | 'unseen' | 'unseen-wrong' | 'wrong-recent' | 'wrong-ever'
   size: 20, // number | 'all'
   qmode: 'character',
   pinyin: true,
@@ -425,6 +425,7 @@ function refreshPoolHelp() {
   const labels = {
     all: 'words available',
     unseen: 'unseen words available',
+    'unseen-wrong': 'unseen or recently missed available',
     'wrong-recent': 'recently missed available',
     'wrong-ever': 'ever-missed available',
   }
