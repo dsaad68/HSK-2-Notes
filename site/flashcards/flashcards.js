@@ -262,7 +262,7 @@ function allHskSenses() {
   if (!SENSES) {
     SENSES = {}
     const rows = window.HSK_SENSES || {}
-    for (const w of Object.keys(rows)) SENSES[w] = rows[w].map((r) => ({ lvl: r[0], pos: r[1], def: r[2], py: r[3], ls: r[4] || null }))
+    for (const w of Object.keys(rows)) SENSES[w] = rows[w].map((r) => ({ lvl: r[0], pos: r[1], def: r[2], py: r[3], ls: r[4] || null, extra: r[5] === 1 }))
   }
   return SENSES
 }
@@ -280,6 +280,7 @@ function senseCard(w, s, idx, ambig) {
     m: s.def,
     pos: s.pos || '',
     ls: s.ls || null, // textbook lesson(s), HSK 2 only
+    extra: !!s.extra, // ★ word: taught in the HSK 2 textbook but not on the HSK 2 list
     ambig, // word has more than one meaning in this deck → POS shown on the front to disambiguate
   }
 }
@@ -300,7 +301,8 @@ async function buildDeck(deckId) {
   const cards = []
   for (const w of Object.keys(senses)) {
     const picked = senses[w].filter((s) =>
-      setup.scope === 'cumulative' ? senseRank(s) <= band : String(s.lvl) === exactLabel
+      // the ★ textbook extras only join "just HSK 2" (they sit at a later level on the list)
+      setup.scope === 'cumulative' ? !s.extra && senseRank(s) <= band : String(s.lvl) === exactLabel
     )
     // multiCard → the word yields >1 card (needs unique ids). posAmbig → those
     // cards differ in POS, so showing the POS on the front actually disambiguates
@@ -385,7 +387,9 @@ function refreshDeckHint() {
   if (lessonPicker() && setup.lesson !== 'all') {
     lesson = setup.lessonMode === 'upto' ? ` · up to lesson ${setup.lesson}` : ` · lesson ${setup.lesson}`
   }
-  el.textContent = `${ALL.length} cards ${setup.scope === 'cumulative' ? '' : 'in '}${scope}${lesson}`
+  const extras = ALL.filter((c) => c.extra).length
+  const star = extras ? ` · incl. ${extras} ★` : ''
+  el.textContent = `${ALL.length} cards ${setup.scope === 'cumulative' ? '' : 'in '}${scope}${lesson}${star}`
 }
 
 // ============================================================
@@ -673,7 +677,7 @@ function renderRound() {
 
   // Progress + counter
   setAll('.card .progress', `${round.index + 1} / ${round.cards.length}`)
-  setAll('.card .card-counter', `Card ${round.index + 1}`)
+  setAll('.card .card-counter', `Card ${round.index + 1}${card.extra ? ' · ★ textbook extra' : ''}`)
 
   // Hint · only after the card is marked, pointing at the next-card key
   const marked = round.marks[round.index]

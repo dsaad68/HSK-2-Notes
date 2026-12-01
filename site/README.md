@@ -130,6 +130,7 @@ Pick an HSK level (1 to 7–9, just that level or up to it), a source pool (all,
 and which side to show (character → meaning or meaning → character, pinyin and part of speech optional). Mark each card **Got it** or **Missed it**
 (`space` reveals / marks it right, `shift`+`space` or `backspace` marks it missed), then replay the missed ones.
 For just HSK 2, a **Lesson** row narrows the deck to one textbook lesson or to everything up to that lesson (a word taught in two lessons counts for both; words the book gives no lesson for show only under *All*).
+The book's ★ words (爱情片, 蛋糕, 房子, 更, 好像, 画笔, 接, 礼物, 试, 新年), taught in the lessons but not on the HSK 2 list, are included in *just HSK 2* as extra cards marked ★ (meanings in `build_flashcards_data.py`, `EXTRA_GLOSS`).
 There is one card per meaning, so 花 is two cards (spend, flower). Progress is kept in `localStorage` (`hsk2-flashcards-progress`) and can be exported, imported or reset under *Your progress*.
 
 - `flashcards/index.html`, `flashcards.js`, `flashcards.css`: the page. A classic script, so it works from disk like the rest of the site.
