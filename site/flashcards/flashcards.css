@@ -1873,3 +1873,50 @@ html.embedded .app { padding-top: 26px; padding-bottom: 24px; }
 .start-row { margin-top: 0; padding: 12px 16px; }
 .data-row { margin-top: 12px; }
 @media (min-width: 721px) { .setup-panel .dropdown-btn { min-width: 150px; } }
+
+/* ─── Phones: one column, each setting on a single line (label | control) ──── */
+@media (max-width: 720px) {
+  html.embedded .app { padding: 16px 14px 16px; }
+  .home-head { gap: 10px; margin-bottom: 12px; }
+  .home-head h1 { font-size: 24px; }
+  .home-head .stats { flex-wrap: nowrap; width: 100%; justify-content: space-between; }
+  .home-head .stat { padding: 0 8px; }
+  .home-head .stat .v, .home-head .stat.hero .v { font-size: 19px; }
+  .home-head .stat .l { font-size: 8.5px; letter-spacing: 0.06em; }
+
+  .setup-panel { margin-bottom: 10px; }
+  .setup-panel .setup-section { padding: 6px 12px 8px; }
+  .setup-col + .setup-col { border-top: .5px solid var(--hairline); }
+  .setup-panel .set-head { margin: 2px 0 0; font-size: 9px; }
+  .setup-panel .srow { grid-template-columns: 66px 1fr; gap: 8px; padding: 4px 0; min-height: 0; align-items: center; }
+  .setup-panel #lesson-row { align-items: start; }
+  .setup-panel #lesson-row .srow-label { padding-top: 5px; }
+  .setup-panel .srow-hint { display: none; }
+  .setup-panel .srow-label .l { font-size: 12px; }
+  .setup-panel .srow-control { gap: 6px; }
+
+  /* undo Zilense's full-width 2-column pills: keep them compact and inline */
+  .setup-panel .seg-pill { display: inline-flex; width: auto; grid-template-columns: none; }
+  .setup-panel .seg-pill label { padding: 5px 8px; font-size: 11px; }
+  .setup-panel .deck-row-control { flex-wrap: nowrap; gap: 6px; }
+  .setup-panel .dropdown-btn { min-width: 0; width: 108px; }
+
+  .setup-panel .size-row { gap: 4px; flex-wrap: nowrap; }
+  .setup-panel .size-row .size-chip { min-width: 0; padding: 0 8px; height: 27px; }
+  .setup-panel .size-row input[type="number"] { width: 58px; height: 27px; padding: 0 6px; }
+
+  .lesson-control { gap: 6px; }
+  .lesson-top { gap: 6px; flex-wrap: nowrap; }
+  .lesson-top .size-chip { height: 27px; padding: 0 9px; font-size: 10.5px; white-space: nowrap; }
+  .ls-head { margin-bottom: 2px; }
+  .lesson-slider { --thumb: 20px; }
+
+  .srow-pair { gap: 8px; }
+  .srow-pair .srow { grid-template-columns: auto 1fr; }
+
+  .start-row { padding: 10px 12px; gap: 8px; }
+  .start-row .summary { font-size: 11px; }
+  .start-row .btn { width: 100%; justify-content: center; }
+  .data-row { margin-top: 8px; }
+  .data-row .data-row-label .hint, .data-row .data-row-label .sep { display: none; }
+}
