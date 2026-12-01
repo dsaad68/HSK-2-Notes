@@ -330,22 +330,30 @@ function renderLessonRow() {
   row.hidden = !show
   if (!show) return
   const chips = document.getElementById('lesson-chips')
+  const pick = async (v) => {
+    setup.lesson = v
+    ALL = await buildDeck(setup.deck)
+    goHome()
+  }
   if (!chips.children.length) {
-    for (const v of ['all', ...Array.from({ length: LESSONS }, (_, i) => i + 1)]) {
-      const c = document.createElement('span')
-      c.className = 'size-chip'
-      c.dataset.lesson = v
-      c.textContent = v === 'all' ? 'All' : v
-      c.addEventListener('click', async () => {
-        setup.lesson = v === 'all' ? 'all' : Number(v)
-        ALL = await buildDeck(setup.deck)
-        goHome()
-      })
+    for (let n = 1; n <= LESSONS; n++) {
+      const c = document.createElement('button')
+      c.type = 'button'
+      c.className = 'lesson-cell'
+      c.dataset.lesson = n
+      c.textContent = n
+      c.setAttribute('aria-label', `Lesson ${n}`)
+      c.addEventListener('click', () => pick(n))
       chips.appendChild(c)
     }
+    document.getElementById('lesson-all').addEventListener('click', () => pick('all'))
   }
-  chips.querySelectorAll('.size-chip').forEach((c) => {
-    c.setAttribute('aria-pressed', String(String(setup.lesson) === c.dataset.lesson))
+  document.getElementById('lesson-all').setAttribute('aria-pressed', String(setup.lesson === 'all'))
+  chips.querySelectorAll('.lesson-cell').forEach((c) => {
+    const n = Number(c.dataset.lesson)
+    c.setAttribute('aria-pressed', String(n === setup.lesson))
+    // "up to": tint every lesson inside the range, the picked one stays solid
+    c.classList.toggle('in-range', setup.lessonMode === 'upto' && setup.lesson !== 'all' && n < setup.lesson)
   })
   // the "Just / Up to" pill only means something once a lesson is picked
   document.getElementById('lesson-mode').style.display = setup.lesson === 'all' ? 'none' : ''

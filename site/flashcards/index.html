@@ -14,7 +14,7 @@
 </script>
 <title>Flashcards · HSK 2 Notes</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
-<link rel="stylesheet" href="./flashcards.css?v=2">
+<link rel="stylesheet" href="./flashcards.css?v=3">
 </head>
 <body>
 <button class="theme-toggle" aria-label="Toggle theme">
@@ -94,11 +94,14 @@
         <div class="srow" id="lesson-row" hidden>
           <div class="srow-label"><span class="l">Lesson</span><span class="srow-hint" id="lesson-hint">textbook lesson</span></div>
           <div class="srow-control lesson-control">
-            <div class="size-row" id="lesson-chips" role="radiogroup" aria-label="Lesson"></div>
-            <div class="seg-pill" id="lesson-mode" role="radiogroup" aria-label="Lesson range">
-              <label><input type="radio" name="lmode" value="exact" checked><span>Just lesson</span></label>
-              <label><input type="radio" name="lmode" value="upto"><span>Up to lesson</span></label>
+            <div class="lesson-top">
+              <span class="size-chip" id="lesson-all" role="radio" aria-pressed="true">All lessons</span>
+              <div class="seg-pill" id="lesson-mode" role="radiogroup" aria-label="Lesson range">
+                <label><input type="radio" name="lmode" value="exact" checked><span>Just this lesson</span></label>
+                <label><input type="radio" name="lmode" value="upto"><span>Up to this lesson</span></label>
+              </div>
             </div>
+            <div class="lesson-grid" id="lesson-chips" role="radiogroup" aria-label="Lesson"></div>
           </div>
         </div>
 
@@ -333,6 +336,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="./hsk-senses.js?v=2"></script>
-<script src="./flashcards.js?v=2"></script>
+<script src="./flashcards.js?v=3"></script>
 </body>
 </html>

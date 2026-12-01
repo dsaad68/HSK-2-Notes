@@ -1797,6 +1797,31 @@ h1 {
 html.embedded .theme-toggle { display: none; }
 html.embedded .app { padding-top: 40px; }
 
-/* Lesson picker (HSK 2 only) */
+/* Lesson picker (HSK 2 only): All + range switch on top, then a tidy grid of lesson numbers */
 .srow[hidden] { display: none; }
-.lesson-control { flex-direction: column; align-items: flex-start; gap: 8px; }
+.lesson-control { flex-direction: column; align-items: flex-start; gap: 10px; }
+.lesson-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lesson-top .size-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 31px; padding: 0 14px; box-sizing: border-box;
+  font-family: var(--display); font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--olive); background: var(--parchment);
+  border: .5px solid var(--border); border-radius: var(--radius-sm); cursor: pointer;
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+}
+.lesson-top .size-chip:not([aria-pressed="true"]):hover { color: var(--brand); border-color: var(--brand-pale); }
+.lesson-top .size-chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--ivory); }
+.lesson-grid { display: grid; grid-template-columns: repeat(8, 38px); gap: 6px; }
+.lesson-cell {
+  height: 38px; box-sizing: border-box; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
+  color: var(--olive); background: var(--parchment);
+  border: .5px solid var(--border); border-radius: var(--radius-sm); cursor: pointer;
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .15s ease;
+}
+.lesson-cell:hover { color: var(--brand); border-color: var(--brand-pale); transform: translateY(-1px); }
+.lesson-cell.in-range { background: var(--brand-wash); border-color: var(--brand-pale); color: var(--brand); }
+.lesson-cell[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--ivory); }
+.lesson-cell:focus-visible, .lesson-top .size-chip:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+@media (max-width: 480px) { .lesson-grid { grid-template-columns: repeat(5, 1fr); width: 100%; } }
