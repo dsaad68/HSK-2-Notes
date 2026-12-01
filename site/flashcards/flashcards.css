@@ -1811,17 +1811,38 @@ html.embedded .app { padding-top: 40px; }
 }
 .lesson-top .size-chip:not([aria-pressed="true"]):hover { color: var(--brand); border-color: var(--brand-pale); }
 .lesson-top .size-chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--ivory); }
-.lesson-grid { display: grid; grid-template-columns: repeat(8, 38px); gap: 6px; }
-.lesson-cell {
-  height: 38px; box-sizing: border-box; padding: 0;
-  display: inline-flex; align-items: center; justify-content: center;
-  font-family: var(--display); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
-  color: var(--olive); background: var(--parchment);
-  border: .5px solid var(--border); border-radius: var(--radius-sm); cursor: pointer;
-  transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .15s ease;
+/* Lesson slider: 1..15 with tick numbers; "up to" fills the track as far as the thumb */
+.lesson-slider { --thumb: 22px; --pct: 0%; width: min(100%, 420px); }
+.ls-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;
+  font-family: var(--display); font-size: 11px; color: var(--mute); letter-spacing: 0.04em; }
+.ls-value { font-size: 13px; font-weight: 700; color: var(--brand); letter-spacing: 0; }
+.lesson-slider input[type="range"] {
+  -webkit-appearance: none; appearance: none; display: block; width: 100%; height: var(--thumb);
+  margin: 0; background: transparent; cursor: pointer;
 }
-.lesson-cell:hover { color: var(--brand); border-color: var(--brand-pale); transform: translateY(-1px); }
-.lesson-cell.in-range { background: var(--brand-wash); border-color: var(--brand-pale); color: var(--brand); }
-.lesson-cell[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--ivory); }
-.lesson-cell:focus-visible, .lesson-top .size-chip:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-@media (max-width: 480px) { .lesson-grid { grid-template-columns: repeat(5, 1fr); width: 100%; } }
+.lesson-slider input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 6px; border: .5px solid var(--border);
+  background: linear-gradient(to right, var(--brand) 0 var(--pct), var(--parchment) var(--pct) 100%);
+}
+.lesson-slider:not(.is-upto) input[type="range"]::-webkit-slider-runnable-track { background: var(--parchment); }
+.lesson-slider input[type="range"]::-moz-range-track { height: 6px; border-radius: 6px; border: .5px solid var(--border); background: var(--parchment); }
+.lesson-slider.is-upto input[type="range"]::-moz-range-progress { height: 6px; border-radius: 6px; background: var(--brand); }
+.lesson-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: var(--thumb); height: var(--thumb); margin-top: calc((6px - var(--thumb)) / 2);
+  border-radius: 50%; background: var(--brand); border: 3px solid var(--ivory);
+  box-shadow: 0 0 0 1px var(--brand), var(--shadow-sm); transition: transform .15s ease;
+}
+.lesson-slider input[type="range"]::-moz-range-thumb {
+  width: calc(var(--thumb) - 6px); height: calc(var(--thumb) - 6px); border-radius: 50%; background: var(--brand);
+  border: 3px solid var(--ivory); box-shadow: 0 0 0 1px var(--brand), var(--shadow-sm);
+}
+.lesson-slider input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.12); }
+.lesson-slider input[type="range"]:focus-visible { outline: none; }
+.lesson-slider input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 1px var(--brand), 0 0 0 4px var(--brand-pale); }
+.lesson-slider.is-all input[type="range"] { opacity: .45; }
+.lesson-slider.is-all .ls-value { color: var(--mute); font-weight: 500; }
+.ls-ticks { position: relative; height: 16px; margin-top: 4px; }
+.ls-ticks span { position: absolute; top: 0; transform: translateX(-50%); font-family: var(--display); font-size: 11px;
+  font-weight: 600; font-variant-numeric: tabular-nums; color: var(--mute); }
+.ls-ticks span.on { color: var(--brand); }
+@media (max-width: 480px) { .ls-ticks span:nth-child(even) { display: none; } }

@@ -329,31 +329,40 @@ function renderLessonRow() {
   const show = lessonPicker()
   row.hidden = !show
   if (!show) return
-  const chips = document.getElementById('lesson-chips')
-  const pick = async (v) => {
-    setup.lesson = v
-    ALL = await buildDeck(setup.deck)
-    goHome()
-  }
-  if (!chips.children.length) {
+  const slider = document.getElementById('lesson-slider')
+  const wrap = document.getElementById('lesson-slider-wrap')
+  if (!slider.dataset.ready) {
+    slider.dataset.ready = '1'
+    const ticks = document.getElementById('lesson-ticks')
     for (let n = 1; n <= LESSONS; n++) {
-      const c = document.createElement('button')
-      c.type = 'button'
-      c.className = 'lesson-cell'
-      c.dataset.lesson = n
-      c.textContent = n
-      c.setAttribute('aria-label', `Lesson ${n}`)
-      c.addEventListener('click', () => pick(n))
-      chips.appendChild(c)
+      const t = document.createElement('span')
+      t.textContent = n
+      t.style.left = `calc(var(--thumb) / 2 + (100% - var(--thumb)) * ${(n - 1) / (LESSONS - 1)})`
+      t.dataset.n = n
+      ticks.appendChild(t)
     }
-    document.getElementById('lesson-all').addEventListener('click', () => pick('all'))
+    slider.addEventListener('input', async () => {
+      setup.lesson = Number(slider.value)
+      ALL = await buildDeck(setup.deck)
+      goHome()
+    })
+    document.getElementById('lesson-all').addEventListener('click', async () => {
+      setup.lesson = 'all'
+      ALL = await buildDeck(setup.deck)
+      goHome()
+    })
   }
-  document.getElementById('lesson-all').setAttribute('aria-pressed', String(setup.lesson === 'all'))
-  chips.querySelectorAll('.lesson-cell').forEach((c) => {
-    const n = Number(c.dataset.lesson)
-    c.setAttribute('aria-pressed', String(n === setup.lesson))
-    // "up to": tint every lesson inside the range, the picked one stays solid
-    c.classList.toggle('in-range', setup.lessonMode === 'upto' && setup.lesson !== 'all' && n < setup.lesson)
+  const all = setup.lesson === 'all'
+  document.getElementById('lesson-all').setAttribute('aria-pressed', String(all))
+  if (!all) slider.value = setup.lesson
+  const n = all ? Number(slider.value) : setup.lesson
+  wrap.classList.toggle('is-all', all) // not narrowing the deck yet: show the slider dimmed
+  wrap.classList.toggle('is-upto', !all && setup.lessonMode === 'upto')
+  wrap.style.setProperty('--pct', `${((n - 1) / (LESSONS - 1)) * 100}%`)
+  document.getElementById('lesson-value').textContent = all ? 'Drag to pick a lesson' : (setup.lessonMode === 'upto' ? `Lessons 1 to ${n}` : `Lesson ${n}`)
+  document.querySelectorAll('#lesson-ticks span').forEach((t) => {
+    const k = Number(t.dataset.n)
+    t.classList.toggle('on', !all && (k === n || (setup.lessonMode === 'upto' && k < n)))
   })
   // the "Just / Up to" pill only means something once a lesson is picked
   document.getElementById('lesson-mode').style.display = setup.lesson === 'all' ? 'none' : ''
