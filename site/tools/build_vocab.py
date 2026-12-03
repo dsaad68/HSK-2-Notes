@@ -58,6 +58,7 @@ PY_FIX = {
 
 # Typos, glosses that were wrong or unhelpfully vague, and the merged duplicates.
 EN_FIX = {
+    "车": "car; vehicle",
     "吧": "[suggestion particle: let's …]",
     "包": "bag; package",
     "包子": "steamed stuffed bun",

@@ -33,6 +33,7 @@ rows = {w: [row(w, s) for s in e["senses"]] for w, e in data.items()}
 # keyed by (word, level, pos as in the source). Each value replaces the meaning, or is a dict
 # of fields to replace: "def", "py", "pos".
 FIXES = {
+    ("车", 1, "noun"): "car; vehicle",
     # HSK 2
     ("上去", 2, "verb"): {"py": "shàng qù"},
     ("名", 2, "noun; measure word"): "[measure word for people, e.g. 三名学生]; name",
