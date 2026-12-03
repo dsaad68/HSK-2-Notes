@@ -68,6 +68,7 @@ a.vg-hub-ch:hover { background: var(--accent-soft); transform: scale(1.06); }
 .vg-py { font-size: var(--py); color: var(--ink-3); line-height: 1.25; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
 /* one syllable per character, with air between them */
 .vg-pyt, .vgp-spy, .vg-pop-py, .vgp-py, .vg-hub-py { word-spacing: 0.14em; }
+.vg-pyt { color: var(--indigo); }
 .vg-py b { color: var(--accent); font-weight: 600; }
 .vg-py .speak { width: 24px; height: 24px; margin: -4px 0; }
 .vg-py .speak svg { width: 14px; height: 14px; }
@@ -114,8 +115,6 @@ a.vg-hub-ch:hover { background: var(--accent-soft); transform: scale(1.06); }
 .vg-fan.is-step .vg-leaf { opacity: 0; transform: translateX(calc(var(--dir, 1) * -10px)); transition: opacity 0.35s var(--ease-out) 0.18s, transform 0.4s var(--ease-out) 0.18s; }
 .vg-fan.is-step .vg-leaf.is-shown { opacity: 0.45; transform: none; }
 .vg-fan.is-step .vg-leaf.is-current { opacity: 1; }
-.vg-leaf .vg-w { border-radius: 8px; transition: background 0.3s, box-shadow 0.3s; }
-.vg-fan.is-step .vg-leaf.is-current .vg-w { background: var(--accent-soft); box-shadow: 0 0 0 5px var(--accent-soft); }
 
 /* Ring: each side bent into half an ellipse (positions set by vocab.js). */
 .vg-fan.vg-ring { display: block; min-height: 0; }

@@ -303,8 +303,7 @@ async function buildDeck(deckId) {
   const cards = []
   for (const w of Object.keys(senses)) {
     const picked = senses[w].filter((s) =>
-      // the textbook-only words (★ extras, and HSK 1's 杯 and 前边) only join "just HSK 1" / "just HSK 2"
-      setup.scope === 'cumulative' ? !s.extra && !s.book && senseRank(s) <= band : String(s.lvl) === exactLabel
+      setup.scope === 'cumulative' ? senseRank(s) <= band : String(s.lvl) === exactLabel
     )
     // multiCard → the word yields >1 card (needs unique ids). posAmbig → those
     // cards differ in POS, so showing the POS on the front actually disambiguates

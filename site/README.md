@@ -130,8 +130,8 @@ Pick an HSK level (1 to 7–9, just that level or up to it), a source pool (all,
 and which side to show (character → meaning or meaning → character, pinyin and part of speech optional). Mark each card **Got it** or **Missed it**
 (`space` reveals / marks it right, `shift`+`space` or `backspace` marks it missed), then replay the missed ones.
 For just HSK 1 and just HSK 2, a **Lesson** row narrows the deck to one lesson of that level's textbook or to everything up to that lesson (a word taught in two lessons counts for both; words the book gives no lesson for, such as HSK 1's 中国, 中文, 汉字, 汉语, show only under *All*).
-Each book's ★ words, taught in its lessons but not on its list, join that level as extra cards marked ★ (meanings in `build_flashcards_data.py`): HSK 1's 病人, 服务员, 机场, 接, 斤, 售货员, 药, 医 in *just HSK 1* (`EXTRA_GLOSS_1`), and HSK 2's 爱情片, 蛋糕, 房子, 更, 好像, 画笔, 接, 礼物, 试, 新年 in *just HSK 2* (`EXTRA_GLOSS`).
-There is one card per meaning, so 花 is two cards (spend, flower). Progress is kept in `localStorage` (`hsk2-flashcards-progress`) and can be exported, imported or reset under *Your progress*.
+Each book's ★ words, taught in its lessons but not on its list, join that level as extra cards marked ★ (meanings in `build_flashcards_data.py`): HSK 1's 病人, 服务员, 机场, 接, 斤, 售货员, 药, 医 in HSK 1 (`EXTRA_GLOSS_1`), and HSK 2's 爱情片, 蛋糕, 房子, 更, 好像, 画笔, 接, 礼物, 试, 新年 in HSK 2 (`EXTRA_GLOSS`).
+Cumulative decks include these extras and the additional HSK 1 textbook cards 杯 and 前边. There is one card per meaning, so 花 is two cards (spend, flower). Progress is kept in `localStorage` (`hsk2-flashcards-progress`) and can be exported, imported or reset under *Your progress*.
 
 - `flashcards/index.html`, `flashcards.js`, `flashcards.css`: the page. A classic script, so it works from disk like the rest of the site.
 - `flashcards/hsk-senses.js`: the word lists (`window.HSK_SENSES`), generated with `python3 tools/build_flashcards_data.py path/to/hsk-data.json` (Zilense's `assets/hsk-vocab/hsk-data.json`).
