@@ -262,7 +262,7 @@ function allHskSenses() {
   if (!SENSES) {
     SENSES = {}
     const rows = window.HSK_SENSES || {}
-    for (const w of Object.keys(rows)) SENSES[w] = rows[w].map((r) => ({ lvl: r[0], pos: r[1], def: r[2], py: r[3], ls: r[4] || null, extra: r[5] === 1 }))
+    for (const w of Object.keys(rows)) SENSES[w] = rows[w].map((r) => ({ lvl: r[0], pos: r[1], def: r[2], py: r[3], ls: r[4] || null, extra: r[5] === 1, book: r[5] === 2 }))
   }
   return SENSES
 }
@@ -272,15 +272,17 @@ function allHskSenses() {
 // the rare sense whose list row had no pinyin. `idx` is the sense's position among
 // the word's picked senses — null when the word contributes a single card, so its
 // id stays the plain word.
+// how a word is written on the card when the list's form is not the usual one
+const SHOW_AS = { '点儿': '(一)点儿' }
 function senseCard(w, s, idx, ambig) {
   return {
     id: idx == null ? w : `${w}#${idx}`,
-    w,
+    w: SHOW_AS[w] || w,
     p: s.py || '',
     m: s.def,
     pos: s.pos || '',
-    ls: s.ls || null, // textbook lesson(s), HSK 2 only
-    extra: !!s.extra, // ★ word: taught in the HSK 2 textbook but not on the HSK 2 list
+    ls: s.ls || null, // textbook lesson(s), HSK 1 and HSK 2 only
+    extra: !!s.extra, // ★ word: taught in that level's textbook but not on its list
     ambig, // word has more than one meaning in this deck → POS shown on the front to disambiguate
   }
 }
@@ -301,8 +303,8 @@ async function buildDeck(deckId) {
   const cards = []
   for (const w of Object.keys(senses)) {
     const picked = senses[w].filter((s) =>
-      // the ★ textbook extras only join "just HSK 2" (they sit at a later level on the list)
-      setup.scope === 'cumulative' ? !s.extra && senseRank(s) <= band : String(s.lvl) === exactLabel
+      // the textbook-only words (★ extras, and HSK 1's 杯 and 前边) only join "just HSK 1" / "just HSK 2"
+      setup.scope === 'cumulative' ? !s.extra && !s.book && senseRank(s) <= band : String(s.lvl) === exactLabel
     )
     // multiCard → the word yields >1 card (needs unique ids). posAmbig → those
     // cards differ in POS, so showing the POS on the front actually disambiguates
@@ -314,11 +316,11 @@ async function buildDeck(deckId) {
   return lessonPicker() && setup.lesson !== 'all' ? cards.filter(inLesson) : cards
 }
 
-// ─── Lesson filter (just HSK 2) ──────────────────────────────────
-// The lesson picker only exists for the HSK 2 words (just that level, not "up to"),
-// because those are the words the textbook's word list gives lessons for.
+// ─── Lesson filter (just HSK 1 / just HSK 2) ─────────────────────
+// The lesson picker only exists for the HSK 1 and HSK 2 words (just that level, not "up to"),
+// because those are the words the two textbooks' word lists give lessons for.
 const LESSONS = 15
-function lessonPicker() { return setup.deck === 'hsk2' && setup.scope === 'exact' }
+function lessonPicker() { return (setup.deck === 'hsk1' || setup.deck === 'hsk2') && setup.scope === 'exact' }
 // "Just lesson n": the word is taught in lesson n (a few are taught in two lessons).
 // "Up to lesson n": it was first taught in lesson n or earlier. Words the book gives
 // no lesson for only show under "All".
@@ -398,7 +400,7 @@ function refreshDeckHint() {
 const setup = {
   deck: 'hsk2',
   scope: 'exact', // 'exact' (just this level) | 'cumulative' (up to this level)
-  lesson: 'all', // HSK 2, just that level: 'all' | 1..15
+  lesson: 'all', // HSK 1 or HSK 2, just that level: 'all' | 1..15
   lessonMode: 'exact', // 'exact' (just lesson n) | 'upto' (lessons 1..n)
   source: 'all', // 'all' | 'unseen' | 'unseen-wrong' | 'wrong-recent' | 'wrong-ever'
   size: 20, // number | 'all'
@@ -820,6 +822,30 @@ document.getElementById('new-btn').addEventListener('click', () => goHome())
 document.getElementById('home-btn').addEventListener('click', () => goHome())
 document.getElementById('results-home-btn').addEventListener('click', () => goHome())
 
+// The browser can restore the setup controls a page was left with (reload, or a phone
+// reopening a closed tab), while `setup` starts from its defaults. Copy what the controls
+// show into `setup`; returns true when anything changed.
+function syncSetupFromControls() {
+  const radio = (name) => (document.querySelector(`input[name="${name}"]:checked`) || {}).value
+  const next = {
+    scope: radio('scope') || setup.scope,
+    lessonMode: radio('lmode') || setup.lessonMode,
+    source: radio('source') || setup.source,
+    order: radio('order') || setup.order,
+    qmode: radio('qmode') || setup.qmode,
+    pinyin: document.getElementById('setup-pinyin').checked,
+    pos: document.getElementById('setup-pos').checked,
+  }
+  const custom = parseInt(document.getElementById('size-custom').value, 10)
+  if (Number.isFinite(custom) && custom > 0) {
+    next.size = custom
+    document.querySelectorAll('#size-row .size-chip').forEach((x) => x.setAttribute('aria-pressed', 'false'))
+  }
+  const changed = Object.keys(next).some((k) => next[k] !== setup[k])
+  Object.assign(setup, next)
+  return changed
+}
+
 // ============================================================
 // BOOT
 // ============================================================
@@ -833,8 +859,21 @@ updateToggleLabel()
     return
   }
   initSegIndicators()
+  syncSetupFromControls()
   const initialOpt = document.querySelector('#deck-dd-menu .dropdown-opt[aria-selected="true"]')
   await selectDeck(initialOpt ? initialOpt.dataset.value : 'hsk2')
+  // Some browsers (mobile ones especially, when a closed tab is reopened) put the radios back
+  // only after this script has run. Read them again once the page has loaded, and rebuild if
+  // they changed, so the counts match what the controls show.
+  const resync = async () => {
+    if (!syncSetupFromControls()) return
+    ALL = await buildDeck(setup.deck)
+    goHome()
+    document.querySelectorAll('.seg-pill').forEach((p) => updateSegIndicator(p))
+  }
+  if (document.readyState === 'complete') setTimeout(resync, 0)
+  else window.addEventListener('load', () => setTimeout(resync, 0), { once: true })
+  window.addEventListener('pageshow', (e) => { if (e.persisted) resync() })
 })()
 
 })()
