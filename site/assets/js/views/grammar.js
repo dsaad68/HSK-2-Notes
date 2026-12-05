@@ -116,7 +116,7 @@
     render(n, start) {
       const { LESSONS } = Gm(), L = Gm().lesson(n);
       this.L = null;
-      if (!L) return html(`<div class="wrap page-head"><span class="eyebrow">Grammar</span><h1 class="title-lg">Lesson ${n} isn't here yet</h1><p class="lede">So far the notes cover lessons ${LESSONS.map((x) => x.n).join(" and ")}.</p><div class="btn-row" style="margin-top:24px"><a class="btn btn-primary" href="#/grammar">All lessons ${App.icon.arrow}</a></div></div>`);
+      if (!L) return html(`<div class="wrap page-head"><span class="eyebrow">Grammar</span><h1 class="title-lg">Lesson ${n} isn't here yet</h1><p class="lede">So far the notes cover lessons ${LESSONS.map((x) => x.n).join(", ").replace(/, (\d+)$/, " and $1")}.</p><div class="btn-row" style="margin-top:24px"><a class="btn btn-primary" href="#/grammar">All lessons ${App.icon.arrow}</a></div></div>`);
       this.L = L;
       const i = LESSONS.indexOf(L), prev = LESSONS[i - 1], next = LESSONS[i + 1];
       const root = html(`<div class="page-xlesson page-glesson">
@@ -212,6 +212,7 @@
             <p class="g-rule-text">${p.rule}</p>
             <div class="x-note">${App.icon.bulb}<span>${p.note}</span></div>
           </div>
+          ${p.results ? `<h4 class="g-rt-h">Words that can be the result</h4>${Gm().resultTable(p.results)}` : ""}
         </section>
         <h3 class="g-h g-part-h"><span class="g-h-n">2</span>See it work <span class="muted">· the steps light up as it plays</span></h3>
         <div class="xs-body">
@@ -256,6 +257,13 @@
         perfectMsg: "Perfect! You've got this pattern.",
         retryMsg: "Read the pattern and the examples again, then try once more.",
         onDone: (score, total) => App.store.recordGrammar("p-" + p.id, score, total)
+      });
+      // tap a step to jump straight to it
+      steps.forEach((li) => {
+        li.tabIndex = 0; li.setAttribute("role", "button");
+        const go = () => { App.sfx.tick(); v.goto(+li.dataset.s, playOpts); };
+        li.addEventListener("click", go);
+        li.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
       });
       const playBtn = $(".g-play", el);
       playBtn.addEventListener("click", () => {

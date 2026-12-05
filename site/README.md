@@ -9,7 +9,7 @@ The landing page (`#/`) lists the parts in exam order, plus the flashcards. Thes
 | # | Part | Where | Status |
 | --- | --- | --- | --- |
 | 01 | 词汇 Vocabulary | `#/vocab` | **ready**: 109 character graphs from the 497-word list, quiz |
-| 02 | 语法 Grammar | `#/grammar` | **ready**: lessons 1–2, 6 patterns |
+| 02 | 语法 Grammar | `#/grammar` | **ready**: lessons 1–9, 27 patterns |
 | 03 | 词组 Expressions | `#/expressions` | **ready**: 14 lessons, 42 expressions |
 | 04 | 偏旁 Writing · Radicals | `#/radicals` | **ready**: 30 radicals, 15 exam sets |
 | 05 | 书写 Writing · Part 2 | | coming soon |
@@ -52,12 +52,12 @@ All corrections are listed in `tools/build_vocab.py`.
 
 ## Grammar 语法
 
-From the textbook's “小语讲堂 Xiaoyu's Classroom” pages, so far lessons 1 and 2: 吧 for a guess, 是……的, pivot sentences with 请 · 让 · 叫, 还是……吧, 多 for approximate numbers, and an action that describes a noun (……的 + noun).
+From the textbook's “小语讲堂 Xiaoyu's Classroom” pages, so far lessons 1 to 9: 吧 for a guess, 是……的, pivot sentences with 请 · 让 · 叫, 还是……吧, 多 for approximate numbers, an action that describes a noun (……的 + noun), the complement of result (学会, 做好, 没吃完, three ways to ask), and the two kinds of verb reduplication (想想 · 休息休息 · 帮帮忙, and 看了看 · 休息了一下 · 帮了帮忙), then 过 for “have done it before” (去过 · 没去过 · 去没去过), 因为……所以……, and the 的 phrase (红色的 · 买的 · 便宜的), then directions (出来 · 下去 · 买回, and 都……了), adjective doubling (大大的), 什么的, 地, 一……就……, the complement of state (跑得快, 游泳游得…), comparing with 比 and 没有, 虽然……但是……, 离, and the complement of duration (学了两年).
 
 | Page | What it does |
 |---|---|
 | **Lessons 学** (`#/grammar`) | A hero that plays every pattern's animation in turn, then each lesson's patterns as cards with the formula and a textbook example. |
-| **Lesson** (`#/grammar/N`, or `#/grammar/N/K` to open pattern K) | One pattern at a time (tabs, or `←` `→`). The formula in coloured chips, an animation whose numbered steps light up as it plays (a certainty meter for 吗 vs. 吧, the 是……的 frame spotlighting when / how / with whom and locking 是 after 不, the two arcs of a pivot, two options and the winner flying between 还是 and 吧, number lines for 二十多 and 五块多, Chinese vs. English word order with crossing lines), then the rule, a note, and the textbook's three examples with pinyin, English and audio. Then a **six-question quiz** built from the textbook's “complete the dialogues” exercises: fill the gap, pick the right sentence, or tap the pieces in order. |
+| **Lesson** (`#/grammar/N`, or `#/grammar/N/K` to open pattern K) | One pattern at a time (tabs, or `←` `→`). The formula in coloured chips, an animation whose numbered steps light up as it plays (tap a step to jump straight to it; a certainty meter for 吗 vs. 吧, the 是……的 frame spotlighting when / how / with whom and locking 是 after 不, the two arcs of a pivot, two options and the winner flying between 还是 and 吧, number lines for 二十多 and 五块多, Chinese vs. English word order with crossing lines, a sentence that adds the result, 没 and the three question forms of 结果补语, and rows that double each kind of verb: one syllable, two syllables, separable), then the rule, a note (for 结果补语 also a table of the result words 好 完 晚 对 懂 会 with meaning, example and translation), and the textbook's three examples with pinyin, English and audio. Then a **six-question quiz** built from the textbook's “complete the dialogues” exercises: fill the gap, pick the right sentence, or tap the pieces in order. |
 | **Review 练** (`#/grammar/review`) | Ten questions covering every pattern, a new mix every round. |
 
 ## Expressions 词组

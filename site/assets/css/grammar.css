@@ -3,7 +3,7 @@
    characters the grammar pages use (rebuild it with pyftsubset when the grammar data grows). */
 @font-face {
   font-family: "WingPinyin";
-  src: url("../font/wing-pinyin-grammar.woff2") format("woff2");
+  src: url("../font/wing-pinyin-grammar.woff2?v=4") format("woff2");
   font-display: swap;
 }
 .py-font { font-family: "WingPinyin", var(--font-han); line-height: 1; margin: 0 0.08em; white-space: nowrap; }
@@ -295,6 +295,80 @@
 .g-sent.is-en .g-chip[data-r="p"] { color: var(--jade); }
 .g-sent.is-en .g-chip[data-r="f"] { color: var(--gold); }
 .gv-attr .gv-switch { margin-top: 18px; }
+
+/* 过 — a bar on the timeline that ends before "now" */
+.gv-tl { display: grid; justify-items: center; gap: 4px; width: min(100%, 320px); }
+.gv-tl-line { position: relative; width: 100%; height: 10px; border-radius: 999px; background: var(--surface-3); }
+.gv-tl-bar { position: absolute; top: 0; bottom: 0; left: 8%; width: 44%; border-radius: inherit; background: var(--accent); transform: scaleX(0); transform-origin: left; opacity: 1; transition: transform 0.8s var(--ease-out), opacity 0.4s; }
+.gv-guo[data-bar="1"] .gv-tl-bar { transform: none; }
+.gv-guo[data-bar="2"] .gv-tl-bar { transform: none; opacity: 0.35; }
+.gv-tl-now { position: absolute; left: 78%; top: -6px; padding-top: 22px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.gv-tl-now::before { content: ""; position: absolute; left: 0; top: 0; width: 2px; height: 22px; background: var(--ink-3); border-radius: 2px; }
+.gv-tl-cap { display: none; }
+.gv-guo .g-sent { min-height: 74px; }
+.gv-guo .g-nb { margin-left: -8px; }
+.gv-guo .g-nb .g-fold:not(.is-in) { margin-left: -3px; }
+.gv-guo .gv-switch { max-width: 520px; }
+
+/* 因为……所以…… — reason and result flags */
+.gv-yinwei .g-sent { margin-top: 30px; align-items: flex-end; row-gap: 38px; }
+.gv-yinwei .gv-flag { background: var(--gold); }
+.gv-yinwei .c-e .gv-flag { background: var(--jade); }
+.gv-yinwei .c-e .gv-flag::after { border-top-color: var(--jade); }
+.gv-yinwei .c-c .han, .gv-yinwei .c-e .han { font-size: 24px; }
+
+/* 的 phrase — the noun that drops away */
+.gv-dephrase .g-sent { margin-top: 30px; }
+.gv-dephrase .c-n.is-ghost { opacity: 0.5; background: transparent; outline: 1.5px dashed var(--jade); outline-offset: -1.5px; box-shadow: none !important; }
+
+/* generic fold-in/fold-out sentence (lessons 5-9) */
+.gv-flag[hidden] { display: none; }
+.gv-forms .g-sent { margin-top: 30px; align-items: flex-end; row-gap: 38px; min-height: 74px; }
+.gv-forms .g-nb { margin-left: -8px; }
+.gv-forms .g-nb .g-fold:not(.is-in) { margin-left: -3px; }
+.gv-forms .gv-switch { max-width: 560px; }
+.gv-forms .is-jade .gv-flag { background: var(--jade); }
+.gv-forms .is-jade .gv-flag::after { border-top-color: var(--jade); }
+.gv-forms .g-fold.is-ghost { opacity: 0.5; background: transparent; outline: 1.5px dashed var(--accent); outline-offset: -1.5px; box-shadow: none !important; }
+
+/* table of result words */
+.g-rt-h { margin: 22px 0 10px; font: 600 12px/1 var(--font-ui); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.g-rtable { display: grid; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.g-rt-row { display: grid; grid-template-columns: 76px minmax(110px, 0.8fr) minmax(0, 2fr) minmax(0, 1.2fr); gap: 4px 16px; align-items: center; padding: 10px 16px; }
+.g-rt-row + .g-rt-row { border-top: 1px solid var(--line); }
+.g-rt-head { padding-top: 9px; padding-bottom: 9px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-4); background: var(--surface-3); }
+.g-rt-w { display: grid; justify-items: start; line-height: 1.15; }
+.g-rt-w .han { font-size: 30px; color: var(--gold); }
+.g-rt-w small { font-size: 12px; color: var(--ink-3); }
+.g-rt-m { font-size: 14.5px; color: var(--ink-2); }
+.g-rt-t { font-size: 14px; color: var(--ink-2); }
+.g-rt-ex .g-sent { justify-content: flex-start; }
+@media (max-width: 760px) {
+  .g-rt-head { display: none; }
+  .g-rt-row { grid-template-columns: 64px minmax(0, 1fr); padding: 12px 14px; }
+  .g-rt-m { align-self: end; font-weight: 600; }
+  .g-rt-ex, .g-rt-t { grid-column: 1 / -1; }
+}
+
+/* steps are tappable */
+.g-slide .xs-steps li { cursor: pointer; }
+.g-slide .xs-steps li:hover { opacity: 1; }
+.g-slide .xs-steps li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 结果补语 — result, negative, three questions */
+.gv-result .g-nb { margin-left: -8px; }
+.gv-result .g-nb .g-fold:not(.is-in) { margin-left: -3px; }
+.gv-result .g-sent { min-height: 74px; margin-top: 6px; }
+.gv-result .gv-switch { max-width: 520px; }
+
+/* verb reduplication — one row per kind of verb */
+.gv-rows { gap: 12px; }
+.gv-rows .gv-rows-head { margin: 0 0 -2px; font-size: 14px; }
+.gv-rows .gv-row { gap: 8px; }
+.g-chip.is-opt, .g-chip.is-opt[data-r="n"] { background: transparent; box-shadow: none !important; outline: 1.5px dashed var(--jade); outline-offset: -1.5px; }
+.g-chip.is-opt .han { font-size: 20px; color: var(--jade); }
+.g-chip.is-opt .py { color: var(--jade); }
+.g-fold.is-in.is-opt { box-shadow: none !important; }
 
 /* ---------------- quiz ---------------- */
 .g-qz { gap: 16px; }
