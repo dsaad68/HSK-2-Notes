@@ -303,7 +303,7 @@
   // the patterns grouped by what they do, not by lesson; every point id appears exactly once
   const SHEET_GROUPS = [
     { en: "Comparison", zh: "比较", py: "bǐjiào", desc: "Saying one thing is more, less or the most.",
-      ids: ["bi1", "bi2", "biduo", "binum", "bidian", "bide", "biobj", "meiyou", "zui"] },
+      ids: ["bi1", "bi2", "bide", "biobj", "biduo", "binum", "bidian", "meiyou", "zui"] },
     { en: "Result and manner", zh: "结果 · 状态", py: "jiéguǒ · zhuàngtài", desc: "What comes after the verb: how it ended, how well it went.",
       ids: ["result", "zhuang1", "zhuang2"] },
     { en: "Direction", zh: "趋向", py: "qūxiàng", desc: "Which way the action moves: towards you, away, up, in.",
@@ -331,13 +331,15 @@
       const { LESSONS, POINTS } = Gm();
       const where = {};
       LESSONS.forEach((L) => L.points.forEach((p, k) => { where[p.id] = { L, p, k }; }));
+      // the example as one plain sentence in the pinyin font; only the pattern's own words are coloured
+      const say = (zh) => Gm().parse(zh).map((t) => t.punct ? `<span class="gs-p">${t.zh}</span>` : `<span class="han py-font"${t.r ? ` data-r="${t.r}"` : ""}>${t.zh}</span>`).join("");
       const row = (g, { L, p, k }) => {
         const ex = p.examples[0];
         const q = fold([g.en, g.zh, p.zh, p.en, p.short, ex.zh.replace(/\|/g, " "), ex.en, p.formulas.map((f) => f.parts.map((x) => x[0]).join(" ")).join(" ")].join(" "));
         return `<a class="gs-row" href="#/grammar/${L.n}/${k + 1}" data-q="${q.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}">
-          <div class="gs-name"><span class="gs-n">${L.n}.${k + 1}</span><span class="han">${p.zh}</span><span class="gs-en">${p.en}</span></div>
+          <div class="gs-name"><span class="gs-n">${L.n}.${k + 1}</span><span class="gs-en">${p.en}</span><span class="han gs-tb">${p.zh}</span></div>
           <div class="gs-fx">${p.formulas.map(Gm().formula).join("")}</div>
-          <div class="gs-ex"><div class="g-sent is-sm">${Gm().chips(Gm().parse(ex.zh))}</div><p>${ex.en}</p></div>
+          <div class="gs-ex"><p class="gs-say" lang="zh">${say(ex.zh)}</p><p class="gs-say-en">${ex.en}</p></div>
         </a>`;
       };
       const root = html(`<div class="page-gsheet">

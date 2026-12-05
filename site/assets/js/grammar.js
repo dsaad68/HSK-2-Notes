@@ -43,7 +43,7 @@
   const isZh = (t) => /[一-鿿]/.test(t) && !/[a-z]/i.test(t);
 
   function formula(f) {
-    return `<div class="g-formula">${f.cap ? `<span class="g-fx-cap">${f.cap}</span>` : ""}${f.parts.map(([t, r]) => `<span class="g-fx" data-r="${r}">${isZh(t) ? `<span class="han py-font">${t}</span>` : t}</span>`).join('<span class="g-fx-plus">+</span>')}</div>`;
+    return `<div class="g-formula${/^(not allowed|never)$/.test(f.cap || "") ? " is-no" : ""}">${f.cap ? `<span class="g-fx-cap">${f.cap}</span>` : ""}${f.parts.map(([t, r]) => `<span class="g-fx" data-r="${r}">${isZh(t) ? `<span class="han py-font">${t}</span>` : t}</span>`).join('<span class="g-fx-plus">+</span>')}</div>`;
   }
 
 
