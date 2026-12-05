@@ -38,14 +38,14 @@
         n: 1, zh: "她请我们吃了北京烤鸭", py: "Tā qǐng wǒmen chīle Běijīng kǎoyā", en: "She treated us to Peking duck",
         points: [
           {
-            id: "ba", zh: "语气助词“吧”", en: "吧 for a guess", short: "吧？", vis: "ba",
-            formulas: [{ parts: [["a question you can guess", ""], ["吧？", "m"]] }],
-            rule: "Put <b class=\"han\">吧</b> at the end of a question when you already think you know the answer. The question becomes a guess: “…, right?” or “I suppose…?”",
-            note: "<b class=\"han\">吗</b> asks because you don't know. <b class=\"han\">吧</b> asks because you think you do, and you'd like the other person to say yes.",
+            id: "ba", zh: "语气助词“吧”", en: "吧 to check a guess", short: "吧？", vis: "ba",
+            formulas: [{ parts: [["statement", ""], ["吧？", "m"]] }],
+            rule: "Add <span class=\"han\">吧</span> to a statement when you think it is probably true and want to check. <span class=\"han\">你是老师吧？</span> means “You’re a teacher, right?”",
+            note: "<span class=\"han\">你是老师吗？</span> means “Are you a teacher?” <span class=\"han\">吗</span> forms a yes-or-no question. <span class=\"han\">吧</span> signals what you think the answer is likely to be.",
             steps: [
-              ["A statement", "<span class=\"han\">陈天中是泰国人。</span> You know it, so you just say it."],
-              ["吗: a real question", "Add <span class=\"han\">吗</span> when you have no idea. The answer could be yes or no."],
-              ["吧: a guess", "Add <span class=\"han\">吧</span> when you think it's true and just want to check: “He's Thai, right?”"]
+              ["Start with a statement", "<span class=\"han\">陈天中是泰国人。</span> means “Chen Tianzhong is Thai.”"],
+              ["Ask a yes-or-no question", "Add <span class=\"han\">吗</span> to ask “Is he Thai?”"],
+              ["Check what you think is true", "Add <span class=\"han\">吧</span> to ask “He’s Thai, right?”"]
             ],
             examples: [
               { zh: "你们|nǐmen · 就是|jiù shì · 她的|tā de · 学生|xuésheng · 吧|ba|m · ？", en: "So you must be her students?" },
@@ -55,7 +55,7 @@
             quiz: [
               { t: "pick", say: "A is fairly sure the phone is B's and just wants to check.", ctx: [["A", "这是你的手机＿＿？"], ["B", "对，是我的手机，谢谢你！"]], opts: ["吧", "吗", "呢"],
                 en: "A: This is your phone, right? · B: Yes, it's my phone. Thank you!",
-                why: "A already thinks it's B's phone, so the question is a guess: <b class=\"han\">吧</b>. (<span class=\"han\">吗</span> would mean A has no idea.)" },
+                why: "A thinks it is B’s phone and uses <span class=\"han\">吧</span> to check." },
               { t: "order", ctx: [["A", "很晚了，＿＿？"], ["B", "那我们明天再去学校找她。"]], parts: ["老师|lǎoshī", "回家|huí jiā", "了|le", "吧|ba"],
                 en: "A: It's late. The teacher has gone home, I guess? · B: Then let's go to the school to find her tomorrow.",
                 why: "It's late, so A guesses: <span class=\"han\">老师回家了<b>吧</b></span>. 吧 always goes at the very end." },
@@ -64,22 +64,22 @@
                 why: "First the whole question, then <b class=\"han\">吧</b>: <span class=\"han\">你是小雪吧？</span>" },
               { t: "pick", say: "Which one is a guess? (You think the answer is yes.)", ctx: [], opts: ["你是老师吧？", "你是老师吗？", "你是老师。"],
                 en: "You're a teacher, right?",
-                why: "<b class=\"han\">吧</b> at the end turns it into a guess. <span class=\"han\">吗</span> is a real question, and the last one is just a statement." },
+                why: "<span class=\"han\">吧</span> checks a guess. <span class=\"han\">吗</span> asks a yes-or-no question. The last option is a statement." },
               { t: "order", ctx: [["A", "＿＿？"], ["B", "是啊，我很喜欢唱歌。"]], parts: ["你|nǐ", "很|hěn", "喜欢|xǐhuan", "唱歌|chàng gē", "吧|ba"],
                 en: "A: You love singing, don't you? · B: Yes, I really like singing.",
                 why: "A has noticed and guesses: <span class=\"han\">你很喜欢唱歌<b>吧</b></span>, with 吧 at the very end." }
             ]
           },
           {
-            id: "shide", zh: "“是……的”句", en: "是……的 for the detail", short: "是……的", vis: "shide",
-            formulas: [{ parts: [["是", "m"], ["when · where · how · who · why", "f"], ["verb", ""], ["的", "m"]] }],
-            rule: "When something has <b>already happened</b>, <b class=\"han\">是……的</b> puts the spotlight on one detail of it: when, where, how, who or why. The detail goes straight after <span class=\"han\">是</span>, and <span class=\"han\">的</span> closes the sentence.",
-            note: "In statements and questions you can drop <span class=\"han\">是</span>. In a negative sentence you can't: it's always <b class=\"han\">不是……的</b>.",
+            id: "shide", zh: "“是……的”句", en: "是……的 to ask about or emphasise a detail", short: "是……的", vis: "shide",
+            formulas: [{ parts: [["（是）", "m"], ["detail", "f"], ["verb phrase", ""], ["的", "m"]] }],
+            rule: "When it is already clear that something happened, use <span class=\"han\">是……的</span> to ask about or emphasise a detail. <span class=\"han\">我是坐飞机来的</span> means “I came by plane.” The detail is how I came.",
+            note: "In many statements and questions, <span class=\"han\">是</span> can be left out: <span class=\"han\">你（是）怎么来的？</span>. To deny a detail with this pattern, use <span class=\"han\">不是……的</span>: <span class=\"han\">我们不是坐出租车去的</span> means “We didn’t go by taxi.”",
             steps: [
-              ["It already happened", "<span class=\"han\">我来北京了。</span> I came to Beijing. That part is old news."],
-              ["是 … 的 frames the detail", "Put the detail you want to talk about right after <span class=\"han\">是</span>, and <span class=\"han\">的</span> at the end."],
-              ["Swap the detail", "When, how, with whom: the frame stays the same."],
-              ["是 can go, except after 不", "In statements and questions <span class=\"han\">是</span> is optional. In <span class=\"han\">不是……的</span> it must stay."]
+              ["Start with the event", "<span class=\"han\">我来北京了。</span> means “I came to Beijing.” Now let’s say when I came."],
+              ["Focus on the detail", "In <span class=\"han\">我是昨天来的</span>, <span class=\"han\">昨天</span> comes after <span class=\"han\">是</span>. The focus is “yesterday.”"],
+              ["Change the detail", "Use the same pattern to ask when, where, how, or with whom something happened."],
+              ["Keep 是 in 不是", "You can often leave out <span class=\"han\">是</span> in positive examples. To deny the detail, keep <span class=\"han\">是</span> in <span class=\"han\">不是</span>."]
             ],
             examples: [
               { zh: "我们|wǒmen · 是|shì|m · 来旅游|lái lǚyóu|f · 的|de|m · 。", en: "We came here to travel.", tag: "why" },
@@ -95,7 +95,7 @@
                 why: "Ask about the place: <span class=\"han\"><b>是</b> + 在哪儿 + 看见安妮 + <b>的</b></span>." },
               { t: "pick", say: "Which sentence is correct?", ctx: [], opts: ["我们不是坐出租车去的。", "我们不坐出租车去的。", "我们没是坐出租车去的。"],
                 en: "We didn't go by taxi.",
-                why: "In the negative you can't drop <span class=\"han\">是</span>: always <b class=\"han\">不是……的</b>." },
+                why: "To deny the detail in this pattern, use <b class=\"han\">不是……的</b>." },
               { t: "order", ctx: [["A", "你今天是几点到学校的？"], ["B", "＿＿。"]], parts: ["我|wǒ", "是|shì", "八点|bā diǎn", "到|dào", "的|de"],
                 en: "A: What time did you get to school today? · B: I got here at eight.",
                 why: "The detail is the time: <span class=\"han\">我<b>是</b>八点到<b>的</b></span>." },
@@ -105,15 +105,15 @@
             ]
           },
           {
-            id: "pivot", zh: "兼语句", en: "请 · 让 · 叫 + someone + action", short: "请 · 让 · 叫", vis: "pivot",
+            id: "pivot", zh: "兼语句", en: "请、让 and 叫 with a person and an action", short: "请 · 让 · 叫", vis: "pivot",
             formulas: [{ parts: [["someone", ""], ["请 / 让 / 叫", "m"], ["someone else", "p"], ["does something", ""]] }],
-            rule: "One person in the middle does two jobs. They are the <b>object</b> of <span class=\"han\">请 / 让 / 叫</span> and the <b>subject</b> of the next verb. That's how you say “invite, let or tell someone to do something”.",
-            note: "<b class=\"han\">请</b> qǐng: invite, ask politely · <b class=\"han\">让</b> ràng: let, have someone do · <b class=\"han\">叫</b> jiào: tell someone to do.",
+            rule: "In <span class=\"han\">妈妈叫孩子们回家</span>, Mum tells the children to come home. <span class=\"han\">孩子们</span> are the people Mum tells and the ones who go home. Put them between <span class=\"han\">叫</span> and the action.",
+            note: "Use <span class=\"han\">请</span> to invite or ask politely. <span class=\"han\">让</span> can mean “let” or “have someone do something.” <span class=\"han\">叫</span> can mean “tell someone to do something.”",
             steps: [
-              ["Two actions", "<span class=\"han\">叫</span> tell, and <span class=\"han\">回家</span> go home, in one sentence."],
-              ["Tell whom?", "<span class=\"han\">孩子们</span>: they are the object of <span class=\"han\">叫</span>."],
-              ["Who goes home?", "<span class=\"han\">孩子们</span> again: now they are the subject of <span class=\"han\">回家</span>."],
-              ["One person, two jobs", "That middle person is the pivot. Swap <span class=\"han\">叫</span> for <span class=\"han\">请</span> or <span class=\"han\">让</span> to change the tone."]
+              ["Find the two verbs", "In <span class=\"han\">妈妈叫孩子们回家</span>, <span class=\"han\">叫</span> means “tell” and <span class=\"han\">回家</span> means “go home.”"],
+              ["Who does Mum tell?", "Mum tells <span class=\"han\">孩子们</span>, the children."],
+              ["Who goes home?", "The children go home. <span class=\"han\">孩子们</span> connects the two verbs."],
+              ["Change the first verb", "<span class=\"han\">请</span> can turn the instruction into a polite request. <span class=\"han\">让</span> can mean allowing someone to act or having them do it."]
             ],
             examples: [
               { zh: "我|wǒ · 想|xiǎng · 请|qǐng|m · 你|nǐ|p · 帮个忙|bāng ge máng · 。", en: "I'd like to ask you for a favour." },
@@ -144,14 +144,14 @@
         n: 2, zh: "还是打车去北大吧", py: "Háishi dǎchē qù Běi-Dà ba", en: "Let's take a taxi to Peking University instead",
         points: [
           {
-            id: "haishi", zh: "固定格式“还是……吧”", en: "还是……吧 for the better choice", short: "还是……吧", vis: "haishi",
+            id: "haishi", zh: "固定格式“还是……吧”", en: "还是……吧 to suggest a better option", short: "还是……吧", vis: "haishi",
             formulas: [{ parts: [["还是", "m"], ["the better option", "f"], ["吧", "m"]] }],
-            rule: "After weighing the options, use <b class=\"han\">还是……吧</b> to suggest the one that seems better: “we'd better…”, “let's just…”.",
-            note: "This isn't the “or” <span class=\"han\">还是</span> of questions (<span class=\"han\">你喝茶还是咖啡？</span>). Here it means “all things considered”.",
+            rule: "Use <span class=\"han\">还是……吧</span> to suggest the option that seems better in the situation. <span class=\"han\">我们还是打车去吧</span> means “Let’s take a taxi after all.”",
+            note: "The other option can be understood from the conversation. Put what you suggest after <span class=\"han\">还是</span> and use <span class=\"han\">吧</span> at the end to soften the suggestion.",
             steps: [
-              ["Two options", "Walk there, or take a taxi?"],
-              ["A reason", "<span class=\"han\">太远了</span>: it's too far."],
-              ["还是 + choice + 吧", "Put the better option between <span class=\"han\">还是</span> and <span class=\"han\">吧</span>: let's just take a taxi."]
+              ["Think of the options", "You could walk or take a taxi."],
+              ["Give a reason", "<span class=\"han\">太远了</span> means “It’s too far.”"],
+              ["Suggest what to do", "<span class=\"han\">我们还是打车去吧。</span> means “Let’s take a taxi after all.”"]
             ],
             examples: [
               { zh: "我们|wǒmen · 还是|háishi|m · 打车去|dǎ chē qù|f · 吧|ba|m · 。", en: "Let's just take a taxi." },
@@ -177,17 +177,17 @@
             ]
           },
           {
-            id: "duo", zh: "用“多”表达概数", en: "多 for “a bit more than”", short: "二十多 · 五块多", vis: "duo",
+            id: "duo", zh: "用“多”表达概数", en: "多 for approximate numbers", short: "二十多 · 五块多", vis: "duo",
             formulas: [
-              { cap: "10, 20, 100, 4万…", parts: [["round number", "n"], ["多", "m"], ["measure", "w"]] },
-              { cap: "1–9, 15, 22…", parts: [["other number", "n"], ["measure", "w"], ["多", "m"]] }
+              { cap: "rough count", parts: [["round number", "n"], ["多", "m"], ["measure word", "w"]] },
+              { cap: "part of another unit", parts: [["number", "n"], ["divisible unit", "w"], ["多", "m"]] }
             ],
-            rule: "<b class=\"han\">多</b> after a number means “and a bit more”: twenty-odd, just over five. Where it goes depends on the number.",
-            note: "A multiple of ten (10, 20, 100, 4万) takes <span class=\"han\">多</span> straight after the number: <b class=\"han\">二十多个</b>. Any other number takes it after the measure word: <b class=\"han\">五块多</b>.",
+            rule: "Use <span class=\"han\">多</span> to show that a quantity is above the stated number. <span class=\"han\">二十多个</span> is “twenty-something,” and <span class=\"han\">五块多</span> is “a little over five yuan.”",
+            note: "Put <span class=\"han\">多</span> before the measure word for a rough count like <span class=\"han\">二十多个</span>. Put it after the measure word to add part of a unit, as in <span class=\"han\">五块多</span> or <span class=\"han\">五个多小时</span>. The unit must be something you can divide, such as money or time.",
             steps: [
-              ["多 = a bit more", "Not exactly the number. A little over it."],
-              ["Round tens: number + 多 + measure", "<span class=\"han\">二十多个</span>: somewhere from 21 to 29."],
-              ["Other numbers: measure + 多", "<span class=\"han\">五块多</span>: five kuai and a bit of change."]
+              ["Start with a number", "<span class=\"han\">多</span> adds an unspecified amount above the number you say."],
+              ["Give a rough count", "In <span class=\"han\">二十多个</span>, <span class=\"han\">多</span> comes before <span class=\"han\">个</span>. The count is in the twenties and above twenty."],
+              ["Add part of a unit", "In <span class=\"han\">五块多</span>, <span class=\"han\">多</span> comes after <span class=\"han\">块</span>. The price is five yuan and some change."]
             ],
             examples: [
               { zh: "北京大学|Běijīng Dàxué · 有|yǒu · 四万|sìwàn|n · 多|duō|m · 名|míng|w · 学生|xuésheng · 呢|ne · ！", en: "Peking University has over forty thousand students!" },
@@ -200,27 +200,27 @@
                 why: "100 is a round number, so <b class=\"han\">多</b> goes right after it: <span class=\"han\">一百<b>多</b>块</span>." },
               { t: "pick", ctx: [["A", "你家的小狗几岁了？"], ["B", "＿＿。"]], opts: ["两岁多", "两多岁", "多两岁"],
                 en: "A: How old is your puppy? · B: A bit over two.",
-                why: "2 isn't a multiple of ten, so <b class=\"han\">多</b> goes after the measure word <span class=\"han\">岁</span>: <span class=\"han\">两岁<b>多</b></span>." },
+                why: "The meaning is two years and part of another year, so <b class=\"han\">多</b> goes after the measure word <span class=\"han\">岁</span>: <span class=\"han\">两岁<b>多</b></span>." },
               { t: "order", ctx: [["A", "家里还有苹果吗？"], ["B", "还有＿＿。"]], parts: ["十|shí", "多|duō", "个|ge"],
-                en: "A: Are there any apples left at home? · B: There are still ten or so.",
+                en: "A: Are there any apples left at home? · B: There are still more than ten.",
                 why: "10 is round: <span class=\"han\">十<b>多</b>个</span>." },
               { t: "pick", ctx: [["A", "你们学校有多少老师？"], ["B", "有＿＿老师。"]], opts: ["三十多个", "三十个多", "多三十个"],
                 en: "A: How many teachers are there at your school? · B: Thirty-odd.",
                 why: "30 is a multiple of ten, so <b class=\"han\">多</b> goes right after it: <span class=\"han\">三十<b>多</b>个</span>." },
               { t: "pick", ctx: [["A", "你学中文多长时间了？"], ["B", "＿＿了。"]], opts: ["一年多", "一多年", "多一年"],
                 en: "A: How long have you been learning Chinese? · B: A bit over a year.",
-                why: "1 isn't a multiple of ten, so <b class=\"han\">多</b> goes after <span class=\"han\">年</span>: <span class=\"han\">一年<b>多</b></span>." }
+                why: "The meaning is one year and part of another year, so <b class=\"han\">多</b> goes after <span class=\"han\">年</span>: <span class=\"han\">一年<b>多</b></span>." }
             ]
           },
           {
-            id: "attr", zh: "动词短语作定语", en: "An action that describes a noun", short: "……的 + noun", vis: "attr",
+            id: "attr", zh: "动词短语作定语", en: "Describing a noun with an action and 的", short: "……的 + noun", vis: "attr",
             formulas: [{ parts: [["(someone) does something", "f"], ["的", "m"], ["noun", "p"]] }],
-            rule: "To say <i>which</i> thing you mean, put a whole action (<span class=\"han\">学中文</span>) or “someone does something” (<span class=\"han\">朋友给我</span>) in front of the noun, joined by <b class=\"han\">的</b>.",
-            note: "English puts this after the noun: “the cup a friend gave me”. Chinese always puts it first: <b class=\"han\">朋友给我的杯子</b>.",
+            rule: "To say which person or thing you mean, put the action before the noun and link the two with <span class=\"han\">的</span>. <span class=\"han\">朋友给我的杯子</span> means “the cup a friend gave me.”",
+            note: "The full description is <span class=\"han\">朋友给我的</span>. It comes before <span class=\"han\">杯子</span> in Chinese. The English description “a friend gave me” comes after “the cup.”",
             steps: [
-              ["Start with the thing", "<span class=\"han\">杯子</span>: a cup. But which one?"],
-              ["Describe it in front", "<span class=\"han\">朋友给我</span> + <span class=\"han\">的</span>: the one a friend gave me."],
-              ["English is the mirror image", "English adds the description after the noun. Chinese puts it before."]
+              ["Start with the noun", "<span class=\"han\">杯子</span> means “cup.” Add a description to say which cup you mean."],
+              ["Put the description first", "<span class=\"han\">朋友给我的</span> describes the cup. Put it right before <span class=\"han\">杯子</span>."],
+              ["Read the whole phrase", "<span class=\"han\">朋友给我的杯子</span> means “the cup a friend gave me.” In English, the description follows “cup.”"]
             ],
             examples: [
               { zh: "他们卖|tāmen mài|f · 的|de|m · 电影票|diànyǐngpiào|p · 也|yě · 很|hěn · 便宜|piányi · 。", en: "The film tickets they sell are cheap too." },
@@ -251,15 +251,15 @@
         n: 3, zh: "我想去西安旅游", py: "Wǒ xiǎng qù Xī'ān lǚyóu", en: "I want to visit Xi'an",
         points: [
           {
-            id: "result", zh: "结果补语", en: "Complement of result", short: "学会 · 做好", vis: "result",
+            id: "result", zh: "结果补语", en: "What an action achieved", short: "学会 · 做好", vis: "result",
             formulas: [
-              { cap: "did it", parts: [["subject", ""], ["verb", ""], ["result", "f"], ["了", ""]] },
+              { cap: "show the result", parts: [["subject", ""], ["verb", ""], ["result", "f"], ["（了）", ""]] },
               { cap: "didn't", parts: [["subject", ""], ["没(有)", "m"], ["verb", ""], ["result", "f"]] },
               { cap: "ask 1", parts: [["verb + result", "f"], ["了吗 / (了)没有", "m"]] },
               { cap: "ask 2", parts: [["verb", ""], ["没", "m"], ["verb", ""], ["result", "f"]] }
             ],
-            rule: "Put a <b>verb or an adjective</b> right after the verb to say how the action turned out: <span class=\"han\">做<b>好</b></span> (cooked, so it's ready), <span class=\"han\">吃<b>完</b></span> (eaten, so it's finished), <span class=\"han\">来<b>晚</b></span> (came, and it was late).",
-            note: "The negative is <b class=\"han\">没(有)</b> before the verb, and the <span class=\"han\">了</span> has to go: <span class=\"han\">我没吃完饭</span>, not <span class=\"han\">我没吃完饭了</span>. There are three ways to ask: <b class=\"han\">……了吗</b>, <b class=\"han\">……了没有</b>, and <b class=\"han\">学没学会</b>.",
+            rule: "Put a result word directly after the verb to show what the action achieved or how it turned out. <span class=\"han\">学</span> means “study.” <span class=\"han\">学会</span> means you studied and successfully learned how to do it.",
+            note: "In <span class=\"han\">我没学会</span>, put <span class=\"han\">没</span> before the verb and keep the result word <span class=\"han\">会</span>. To ask whether someone learned it, try <span class=\"han\">学会了吗？</span>, <span class=\"han\">学会了没有？</span> or <span class=\"han\">学没学会？</span>.",
             results: [
               { zh: "好", py: "hǎo", en: "done, ready, properly", ex: "菜|cài · 都|dōu · 做|zuò · 好|hǎo|f · 了|le · 。", tr: "All the dishes are done." },
               { zh: "完", py: "wán", en: "finished, used up", ex: "我|wǒ · 吃|chī · 完|wán|f · 饭|fàn · 了|le · 。", tr: "I've finished eating." },
@@ -269,10 +269,10 @@
               { zh: "会", py: "huì", en: "have learned, can do it now", ex: "你|nǐ · 学|xué · 没|méi · 学|xué · 会|huì|f · ？", tr: "Have you learned it?" }
             ],
             steps: [
-              ["Just the action", "<span class=\"han\">我学了。</span> I studied. Did it work out? The sentence doesn't say."],
-              ["Add the result", "Right after the verb: <span class=\"han\">学 + 会</span>. Now it worked: I've learned it. The book's results: <span class=\"han\">好 完 晚 对 懂</span> (and <span class=\"han\">会</span>)."],
-              ["Negative: 没, and 了 drops", "<span class=\"han\">我没学会。</span> 没 goes before the verb and <span class=\"han\">了</span> disappears."],
-              ["Three ways to ask", "<span class=\"han\">……了吗？</span> · <span class=\"han\">……了没有？</span> · <span class=\"han\">学没学会？</span>"]
+              ["Start with the action", "<span class=\"han\">我学了。</span> means “I studied.” The sentence leaves the outcome open."],
+              ["Add what happened", "<span class=\"han\">学会</span> means you studied and learned how to do it. <span class=\"han\">会</span> goes directly after <span class=\"han\">学</span>."],
+              ["Say the result didn’t happen", "In <span class=\"han\">我没学会</span>, put <span class=\"han\">没</span> before <span class=\"han\">学</span> and keep <span class=\"han\">会</span>."],
+              ["Ask about the result", "Try <span class=\"han\">学会了吗？</span>, <span class=\"han\">学会了没有？</span> or <span class=\"han\">学没学会？</span>."]
             ],
             examples: [
               { zh: "菜|cài · 都|dōu · 做|zuò · 好|hǎo|f · 了|le · 。", en: "All the dishes are done.", tag: "做 + 好" },
@@ -308,19 +308,19 @@
             ]
           },
           {
-            id: "redup1", zh: "动词重叠（1）", en: "Verb reduplication: a short, casual try", short: "想想 · 休息休息", vis: "redup1",
+            id: "redup1", zh: "动词重叠（1）", en: "Repeating a verb for a brief or casual action", short: "想想 · 休息休息", vis: "redup1",
             formulas: [
               { cap: "1 syllable", parts: [["A", "f"], ["(一)", "m"], ["A", "f"]] },
               { cap: "2 syllables", parts: [["AB", "f"], ["AB", "m"]] },
               { cap: "separable", parts: [["A", "f"], ["A", "m"], ["B", ""]] }
             ],
-            rule: "Say an action twice to make it <b>short and light</b>: “have a go”, “a bit”, “just try it”. It sounds relaxed and is mostly spoken. It works for action verbs you can repeat or keep up, like <span class=\"han\">想 看 听 问 休息</span>.",
-            note: "One syllable: <b class=\"han\">想想</b> or <b class=\"han\">想一想</b>. Two syllables: the whole word, <b class=\"han\">休息休息</b>. A separable word like <span class=\"han\">帮忙</span> only doubles the verb half: <b class=\"han\">帮帮忙</b>.",
+            rule: "Repeat a verb to make an action sound brief, casual, or like a try. <span class=\"han\">看看</span> means “take a look.” In a request, this can make the wording gentler.",
+            note: "For one syllable, use <span class=\"han\">想想</span> or <span class=\"han\">想一想</span>. With a verb like <span class=\"han\">休息</span>, repeat the whole word: <span class=\"han\">休息休息</span>. With a verb–object word like <span class=\"han\">帮忙</span>, repeat the verb part: <span class=\"han\">帮帮忙</span>.",
             steps: [
-              ["An action you can repeat", "<span class=\"han\">想</span> think. A verb for something you do, so it can be said again."],
-              ["One syllable: A(一)A", "<span class=\"han\">想想</span> or <span class=\"han\">想一想</span>: think it over for a moment."],
-              ["Two syllables: ABAB", "<span class=\"han\">休息休息</span>: the whole word repeats. Have a little rest."],
-              ["Separable word: AAB", "<span class=\"han\">帮忙</span> becomes <span class=\"han\">帮帮忙</span>: only the verb half doubles, 忙 stays once."]
+              ["Start with the verb", "<span class=\"han\">想</span> means “think.” Repeat it to suggest thinking something over for a moment."],
+              ["Repeat one syllable", "Say <span class=\"han\">想想</span> or <span class=\"han\">想一想</span>."],
+              ["Repeat a two-syllable verb", "Say <span class=\"han\">休息休息</span> to suggest taking a short rest."],
+              ["Repeat the verb part", "In <span class=\"han\">帮帮忙</span>, only <span class=\"han\">帮</span> is repeated. <span class=\"han\">忙</span> stays at the end."]
             ],
             examples: [
               { zh: "那你|nà nǐ · 再|zài · 想|xiǎng|m · 一|yi|m · 想|xiǎng|m · ， · 你|nǐ · 想好了|xiǎng hǎo le · ， · 我来|wǒ lái · 买票|mǎi piào · 。", en: "Then think about it again. Once you've decided, I'll buy the ticket.", tag: "A 一 A" },
@@ -349,19 +349,19 @@
             ]
           },
           {
-            id: "redup2", zh: "动词重叠（2）", en: "Verb reduplication: it already happened", short: "看了看 · 休息了一下", vis: "redup2",
+            id: "redup2", zh: "动词重叠（2）", en: "Saying you did something briefly", short: "看了看 · 休息了一下", vis: "redup2",
             formulas: [
               { cap: "1 syllable", parts: [["A", "f"], ["了", "m"], ["A", "f"]] },
               { cap: "2 syllables", parts: [["AB", "f"], ["了", "m"], ["一下", "f"]] },
               { cap: "separable", parts: [["A", "f"], ["了", "m"], ["AB", "f"]] }
             ],
-            rule: "When the short action <b>already took place</b>, <b class=\"han\">了</b> slips into the middle: <span class=\"han\">看<b>了</b>看</span>, “took a look”. Two-syllable verbs usually can't double here, so they take <span class=\"han\">了一下</span> instead.",
-            note: "Not yet done: <span class=\"han\">看看</span>. Already done: <b class=\"han\">看了看</b>. Two syllables: <b class=\"han\">休息了一下</b>, never <span class=\"han\">休息休息了</span>. Separable: <b class=\"han\">帮了帮忙</b>.",
+            rule: "To say you already did something briefly, put <span class=\"han\">了</span> between two copies of a one-syllable verb. <span class=\"han\">看了看</span> means “took a look.”",
+            note: "With a verb–object word like <span class=\"han\">帮忙</span>, use <span class=\"han\">帮了帮忙</span>. For <span class=\"han\">休息</span>, a common way to say “rested for a bit” is <span class=\"han\">休息了一下</span>.",
             steps: [
-              ["It already happened", "<span class=\"han\">看看</span> is for a casual try that hasn't happened yet. Once it has, <span class=\"han\">了</span> has to come in."],
-              ["One syllable: A了A", "<span class=\"han\">看了看</span>: <span class=\"han\">了</span> sits between the two. I took a look."],
-              ["Two syllables: AB了一下", "<span class=\"han\">休息</span> doesn't double. Say <span class=\"han\">休息了一下</span>: I had a short rest."],
-              ["Separable word: A了AB", "<span class=\"han\">帮了帮忙</span>: the verb half doubles around <span class=\"han\">了</span>, and 忙 stays on the end."]
+              ["Compare a suggestion and a report", "<span class=\"han\">看看</span> can mean “take a look.” <span class=\"han\">看了看</span> reports that someone took a look."],
+              ["Put 了 in the middle", "With a one-syllable verb like <span class=\"han\">看</span>, use <span class=\"han\">看了看</span>."],
+              ["Use 一下 with 休息", "<span class=\"han\">休息了一下</span> is a common way to say “rested for a bit.”"],
+              ["Keep the object at the end", "In <span class=\"han\">帮了帮忙</span>, the verb part <span class=\"han\">帮</span> goes on both sides of <span class=\"han\">了</span>."]
             ],
             examples: [
               { zh: "我|wǒ · 看|kàn|f · 了|le|m · 看|kàn|f · 网上的|wǎng shàng de · 介绍|jièshào · 。", en: "I took a look at the introduction online.", tag: "A 了 A" },
@@ -395,20 +395,20 @@
         n: 4, zh: "你穿红色的很好看", py: "Nǐ chuān hóngsè de hěn hǎokàn", en: "You look pretty good in red",
         points: [
           {
-            id: "guo", zh: "动态助词“过”", en: "过 for “have done it before”", short: "去过 · 吃过", vis: "guo",
+            id: "guo", zh: "动态助词“过”", en: "过 for past experience", short: "去过 · 吃过", vis: "guo",
             formulas: [
               { cap: "did it", parts: [["subject", ""], ["verb", ""], ["过", "m"], ["object", ""]] },
-              { cap: "never", parts: [["subject", ""], ["没(有)", "f"], ["verb", ""], ["过", "m"], ["object", ""]] },
+              { cap: "negative", parts: [["subject", ""], ["没(有)", "f"], ["verb", ""], ["过", "m"], ["object", ""]] },
               { cap: "ask 1 · 2", parts: [["verb + 过 + object", ""], ["吗 / 没有", "f"]] },
               { cap: "ask 3", parts: [["verb", ""], ["没", "f"], ["verb", ""], ["过", "m"], ["object", ""]] }
             ],
-            rule: "Put <b class=\"han\">过</b> right after a verb to say that something <b>happened at some point in the past</b> and is over: “have been to”, “have eaten”, “have seen”. It is not still going on.",
-            note: "The negative is <b class=\"han\">没(有)</b> before the verb, and this time <span class=\"han\">过</span> <b>stays</b>: <span class=\"han\">她没去过中国</span>. There are three ways to ask: <b class=\"han\">……过……吗</b>, <b class=\"han\">……过……没有</b>, and <b class=\"han\">去没去过</b>.",
+            rule: "Put <span class=\"han\">过</span> directly after a verb to say you have done something before. <span class=\"han\">她去过中国</span> means “She’s been to China before.”",
+            note: "To say she has never been, add <span class=\"han\">没</span> before the verb and keep <span class=\"han\">过</span>: <span class=\"han\">她没去过中国</span>. To ask about the experience, use <span class=\"han\">她去过中国吗？</span>. To count the visits, add a phrase like <span class=\"han\">两次</span>.",
             steps: [
-              ["Just the verb", "<span class=\"han\">她去中国。</span> She goes to China. Nothing says it already happened."],
-              ["Add 过", "<span class=\"han\">她去过中国。</span> She has been to China: it happened once, and it's over."],
-              ["Negative: 没, and 过 stays", "<span class=\"han\">她没去过中国。</span> She has never been. 没 goes before the verb and <span class=\"han\">过</span> stays."],
-              ["Three ways to ask", "<span class=\"han\">……过……吗？</span> · <span class=\"han\">……过……没有？</span> · <span class=\"han\">去没去过？</span>"]
+              ["Start with the verb", "<span class=\"han\">她去中国</span> says that she goes to China. Add <span class=\"han\">过</span> to talk about her past experience."],
+              ["Add 过 after the verb", "<span class=\"han\">她去过中国</span> means “She’s been to China before.”"],
+              ["Say she has never been", "In <span class=\"han\">她没去过中国</span>, <span class=\"han\">没</span> comes before <span class=\"han\">去</span> and <span class=\"han\">过</span> stays."],
+              ["Ask about the experience", "Try <span class=\"han\">她去过中国吗？</span>, <span class=\"han\">她去过中国没有？</span> or <span class=\"han\">她去没去过中国？</span>."]
             ],
             examples: [
               { zh: "她|tā · 去|qù · 过|guo|m · 中国|Zhōngguó · 。", en: "She has been to China.", tag: "did it" },
@@ -443,19 +443,19 @@
             ]
           },
           {
-            id: "yinwei", zh: "因果复句“因为……，所以……”", en: "因为……所以……: because … so …", short: "因为……所以……", vis: "yinwei",
+            id: "yinwei", zh: "因果复句“因为……，所以……”", en: "Giving a reason and result with 因为 and 所以", short: "因为……所以……", vis: "yinwei",
             formulas: [
               { cap: "as a pair", parts: [["因为", "m"], ["reason", "f"], ["所以", "m"], ["result", "p"]] },
               { cap: "just 因为", parts: [["因为", "m"], ["reason", "f"], ["result", "p"]] },
               { cap: "just 所以", parts: [["reason", "f"], ["所以", "m"], ["result", "p"]] }
             ],
-            rule: "<b class=\"han\">因为</b> gives the <b>reason</b> and <b class=\"han\">所以</b> gives the <b>result</b>. Together they make a cause-and-effect sentence: “because …, so …”.",
-            note: "Chinese says both words. English only uses one, never “because … so …”. You can use the pair, or just one of them: <span class=\"han\">因为我生病了，今天没去上班</span> is fine too.",
+            rule: "<span class=\"han\">因为</span> introduces the reason and <span class=\"han\">所以</span> introduces what happened as a result. <span class=\"han\">因为我生病了，所以今天没去上班</span> means “I didn’t go to work today because I was ill.”",
+            note: "Chinese can use both words in the same sentence. You can also use just <span class=\"han\">因为</span> to introduce the reason or just <span class=\"han\">所以</span> to introduce the result when the connection is clear.",
             steps: [
-              ["A reason and a result", "<span class=\"han\">我生病了</span> (I was ill) and <span class=\"han\">今天没去上班</span> (I didn't go to work). One caused the other."],
-              ["因为 marks the reason", "<span class=\"han\">因为</span> goes in front of the reason."],
-              ["所以 marks the result", "<span class=\"han\">所以</span> goes in front of the result. Together they work as a pair."],
-              ["Both, or just one", "You can keep only <span class=\"han\">因为</span> or only <span class=\"han\">所以</span>. Tap a word to switch it off and on."]
+              ["Start with the two facts", "<span class=\"han\">我生病了</span> means “I was ill.” <span class=\"han\">今天没去上班</span> means “I didn’t go to work today.”"],
+              ["Mark the reason", "Put <span class=\"han\">因为</span> before <span class=\"han\">我生病了</span>."],
+              ["Mark the result", "Put <span class=\"han\">所以</span> before <span class=\"han\">今天没去上班</span>."],
+              ["Try it with one connector", "Leave either connector out when the connection is clear. Use the buttons to try both versions."]
             ],
             examples: [
               { zh: "就是|jiùshì · 因为|yīnwèi|m · 没穿过|méi chuān guo|f · ， · 所以|suǒyǐ|m · 要试试|yào shìshi|p · 啊|a · ！", en: "It's exactly because I've never worn it that I want to try it on!", tag: "the pair" },
@@ -484,18 +484,18 @@
             ]
           },
           {
-            id: "dephrase", zh: "“的”字短语", en: "的 phrase: “the … one”", short: "红色的 · 买的", vis: "dephrase",
+            id: "dephrase", zh: "“的”字短语", en: "Leaving out a noun after 的", short: "红色的 · 买的", vis: "dephrase",
             formulas: [
               { cap: "with noun", parts: [["describer", "f"], ["的", "m"], ["noun", "p"]] },
               { cap: "的 phrase", parts: [["noun · pronoun · verb · adjective", "f"], ["的", "m"]] }
             ],
-            rule: "Put <b class=\"han\">的</b> after a noun, pronoun, verb or adjective and you get a <b>“the … one”</b> phrase that works like a noun. When everyone knows what the thing is, you can leave the noun out.",
-            note: "<span class=\"han\">红色的</span> = <span class=\"han\">红色的书包</span> (the red one). <span class=\"han\">买的</span> = <span class=\"han\">买的面包</span> (the one that was bought). <span class=\"han\">便宜的</span> = <span class=\"han\">便宜的衣服</span> (the cheap one).",
+            rule: "When it is clear which kind of thing you are talking about, you can leave the noun out after <span class=\"han\">的</span>. <span class=\"han\">红色的书包</span> means “the red bag,” and <span class=\"han\">红色的</span> means “the red one.”",
+            note: "The same pattern works with descriptions like <span class=\"han\">我的</span> (“mine”), <span class=\"han\">妈妈买的</span> (“the one Mum bought”) and <span class=\"han\">便宜的</span> (“the cheap one”).",
             steps: [
-              ["Describer + 的 + noun", "<span class=\"han\">红色的书包</span>: the red school bag."],
-              ["Everybody knows the noun", "You are both looking at the bags, so saying <span class=\"han\">书包</span> again is a waste."],
-              ["Drop the noun", "<span class=\"han\">红色的</span>: the red one. <span class=\"han\">的</span> now stands in for the noun."],
-              ["Many kinds of words work", "Nouns, pronouns, verbs and adjectives: <span class=\"han\">红色的 · 我的 · 妈妈买的 · 便宜的</span>."]
+              ["Describe the noun", "<span class=\"han\">红色的书包</span> means “the red bag.”"],
+              ["Make the noun clear", "If you’re already talking about bags, everyone knows what <span class=\"han\">书包</span> refers to."],
+              ["Leave out the noun", "<span class=\"han\">红色的</span> can now mean “the red one.”"],
+              ["Try other descriptions", "<span class=\"han\">我的</span> means “mine” and <span class=\"han\">妈妈买的</span> means “the one Mum bought.”"]
             ],
             examples: [
               { zh: "红色|hóngsè|f · 的|de|m · 、 · 绿色|lǜsè|f · 的|de|m · 、 · 黑色|hēisè|f · 的|de|m · ， · 你|nǐ · 想|xiǎng · 买|mǎi · 哪个|nǎge · ？", en: "The red one, the green one, the black one: which would you like to buy?", tag: "= 红色的书包" },
@@ -529,20 +529,20 @@
   n: 5, zh: "第一次去中国朋友家", py: "Dì-yī cì qù Zhōngguó péngyou jiā", en: "Visiting a Chinese friend's home for the first time",
   points: [
     {
-      id: "qulai1", zh: "简单趋向补语（1）", en: "Verb + 来 / 去: which way it goes", short: "出来 · 下去", vis: "qulai1",
+      id: "qulai1", zh: "简单趋向补语（1）", en: "来 and 去 to show direction", short: "出来 · 下去", vis: "qulai1",
       formulas: [
         { cap: "toward me", parts: [["verb", ""], ["来", "m"]] },
         { cap: "away from me", parts: [["verb", ""], ["去", "m"]] },
         { cap: "special", parts: [["起", ""], ["来", "m"]] }
       ],
-      rule: "Put <b class=\"han\">来</b> or <b class=\"han\">去</b> right after a verb to say <b>which way the action goes, measured from the speaker</b>. <b class=\"han\">来</b> moves <b>toward</b> the speaker, <b class=\"han\">去</b> moves <b>away from</b> the speaker. The verbs used most are <span class=\"han\">上 下 进 出 回 过</span>.",
-      note: "Other verbs fit too: <span class=\"han\">叫 开 买 拿 请 送 要 找 走</span>, as in <span class=\"han\">她拿来一本中文书</span>. <b class=\"han\">起来</b> is a special case: it means <b>get up</b> (out of bed), or movement upward.",
+      rule: "Put <span class=\"han\">来</span> or <span class=\"han\">去</span> after a verb to show where the movement is headed. <span class=\"han\">出来</span> means “come out” towards the point of view, and <span class=\"han\">出去</span> means “go out” away from it.",
+      note: "The speaker’s location is often the reference point. In <span class=\"han\">我在外边呢，你出来吧</span>, the person is coming out towards the speaker. <span class=\"han\">起来</span> commonly expresses an upward movement, as in “get up.”",
       steps: [
-        ["Verb + 来 / 去", "<span class=\"han\">你进来吧。</span> Come in. A verb, then <span class=\"han\">来</span> or <span class=\"han\">去</span>."],
-        ["来: toward the speaker", "<span class=\"han\">我在外边呢，你出来吧。</span> I'm outside, so coming out moves toward me."],
-        ["去: away from the speaker", "<span class=\"han\">你下去接她吧。</span> I'm up here, so going down moves away from me."],
-        ["Other verbs fit too", "<span class=\"han\">她拿来一本中文书。</span> She brought a Chinese book. 叫, 开, 买, 拿, 请, 送, 要, 找 and 走 all work."],
-        ["起来 is special", "<span class=\"han\">你起来吧。</span> Get up. It means getting out of bed, or moving upward."]
+        ["Add a direction", "<span class=\"han\">你进来吧。</span> means “Come in.” <span class=\"han\">来</span> follows <span class=\"han\">进</span>."],
+        ["Move towards the speaker", "In <span class=\"han\">我在外边呢，你出来吧</span>, the speaker is outside. The person comes out towards them."],
+        ["Move away from the speaker", "<span class=\"han\">你下去接她吧。</span> means “Go downstairs and meet her.” The speaker is upstairs in this example."],
+        ["Use direction with another action", "<span class=\"han\">她拿来一本中文书。</span> means “She brought a Chinese book.” <span class=\"han\">来</span> shows where she brought it."],
+        ["Use 起来 for upward movement", "<span class=\"han\">你起来吧。</span> means “Get up.”"]
       ],
       examples: [
         { zh: "我|wǒ · 不|bù · 上|shàng · 去|qù|m · 了|le · ， · 就|jiù · 在|zài · 下面|xiàmian · 等|děng · 你|nǐ · 。", en: "I'm not going up. I'll wait for you down here.", tag: "away from me" },
@@ -578,19 +578,19 @@
       ]
     },
     {
-      id: "qulai2", zh: "简单趋向补语（2）", en: "Direction word + an object", short: "进教室来 · 买回", vis: "qulai2",
+      id: "qulai2", zh: "简单趋向补语（2）", en: "Where an object goes with a direction word", short: "进教室来 · 买回", vis: "qulai2",
       formulas: [
         { cap: "place", parts: [["verb", ""], ["place", "p"], ["来 / 去", "m"]] },
         { cap: "thing, before", parts: [["verb", ""], ["thing", "p"], ["来 / 去", "m"]] },
         { cap: "thing, after", parts: [["verb", ""], ["来 / 去", "m"], ["thing", "p"]] },
         { cap: "上 下 进 出 回 过", parts: [["verb", ""], ["direction", "m"], ["object", "p"]] }
       ],
-      rule: "When a verb has a direction word <b>and</b> an object, the object's position depends on what it is. A <b>place</b> goes <b>before</b> <span class=\"han\">来 / 去</span>: <span class=\"han\">进教室来</span>. A <b>thing</b> can go <b>before or after</b> it: <span class=\"han\">拿礼物来</span> or <span class=\"han\">送来一本书</span>.",
-      note: "Verbs like <span class=\"han\">开 买 拿 请 送 要 找 走</span> can also take <span class=\"han\">上 下 进 出 回 过</span>. Then the verb usually has an object, and the object goes <b>after</b> the direction word: <span class=\"han\">买回了很多水果</span>. Put <span class=\"han\">了</span> right behind the direction word.",
+      rule: "A place goes before <span class=\"han\">来</span> or <span class=\"han\">去</span> in this pattern: <span class=\"han\">进教室来</span> means “come into the classroom.” A thing can go before or after the direction word, as in <span class=\"han\">拿礼物来</span> and <span class=\"han\">送来一本书</span>.",
+      note: "With a direction word like <span class=\"han\">回</span> on its own, the object can follow it. In <span class=\"han\">买回了很多水果</span>, <span class=\"han\">买回</span> means “buy and bring back,” and <span class=\"han\">了</span> follows the verb and direction together.",
       steps: [
-        ["A place goes before 来 / 去", "<span class=\"han\">你们快进教室来吧。</span> Come into the classroom, quick! The place sits between 进 and 来."],
-        ["A thing can go either side", "<span class=\"han\">你们还拿这么多礼物来了！</span> or <span class=\"han\">家月给我送来了一本书。</span> The thing can come before or after 来."],
-        ["Verb + 上 / 下 / 进 / 出 / 回 / 过 + object", "<span class=\"han\">爸爸今天买回了很多水果。</span> Dad bought lots of fruit back. The object follows the direction word, and 了 sits right behind it."]
+        ["Put the place before 来 or 去", "In <span class=\"han\">进教室来</span>, <span class=\"han\">教室</span> goes between <span class=\"han\">进</span> and <span class=\"han\">来</span>."],
+        ["Put a thing before or after 来", "Compare <span class=\"han\">拿这么多礼物来了</span> with <span class=\"han\">送来了一本书</span>. The gifts come before <span class=\"han\">来</span> and the book comes after it."],
+        ["Use a direction word on its own", "In <span class=\"han\">买回了很多水果</span>, the fruit comes after <span class=\"han\">买回了</span>. Dad bought it and brought it back."]
       ],
       examples: [
         { zh: "你们|nǐmen · 太|tài · 客气|kèqi · 了|le · ， · 还|hái · 拿|ná · 这么|zhème · 多|duō · 礼物|lǐwù · 来|lái|m · ！", en: "You're too kind, bringing so many gifts!", tag: "thing before 来" },
@@ -626,18 +626,18 @@
       ]
     },
     {
-      id: "doule", zh: "固定格式“都……了”", en: "都……了: already", short: "都……了", vis: "doule",
+      id: "doule", zh: "固定格式“都……了”", en: "都……了 to emphasise “already”", short: "都……了", vis: "doule",
       formulas: [
         { cap: "time", parts: [["都", "m"], ["time", "f"], ["了", "m"]] },
         { cap: "action / state", parts: [["subject", ""], ["都", "m"], ["verb phrase", "f"], ["了", "m"]] }
       ],
-      rule: "<b class=\"han\">都……了</b> wraps a time, an amount or an action and says <b>“already”</b>: it has reached that point. It usually adds <b>emphasis</b>, often with a hint of impatience or dissatisfaction.",
-      note: "Put <span class=\"han\">都</span> in front and <span class=\"han\">了</span> at the end of what you are stressing: <span class=\"han\">都12点了</span>, <span class=\"han\">我都去过北京了</span>. This <span class=\"han\">都</span> means “already”, not “all”.",
+      rule: "Use <span class=\"han\">都……了</span> to emphasise that something has already happened or reached a certain point. <span class=\"han\">都12点了！</span> means “It’s already twelve!”",
+      note: "Put <span class=\"han\">都</span> before what you want to emphasise and <span class=\"han\">了</span> at the end. Depending on the situation, this pattern can sound surprised, impatient, or simply emphatic.",
       steps: [
-        ["Plain 了: it has become…", "<span class=\"han\">12点了。</span> It's twelve o'clock. A simple statement."],
-        ["Add 都: already!", "<span class=\"han\">都12点了！</span> It's <b>already</b> twelve. 都 and 了 wrap the time."],
-        ["Emphasis, often impatience", "<span class=\"han\">都8点半了，你还不起床吗？</span> It's already half past eight, still not up?"],
-        ["Actions and states too", "<span class=\"han\">我都去过北京了。</span> I've already been to Beijing. <span class=\"han\">你的病都好了。</span> You're already better."]
+        ["State the time", "<span class=\"han\">12点了。</span> means “It’s twelve o’clock.”"],
+        ["Emphasise “already”", "<span class=\"han\">都12点了！</span> means “It’s already twelve!”"],
+        ["Use the context to hear the tone", "In <span class=\"han\">都8点半了，你还不起床吗？</span>, the question shows that the speaker is impatient."],
+        ["Use it for actions and states too", "<span class=\"han\">我都去过北京了</span> means “I’ve already been to Beijing.” <span class=\"han\">你的病都好了</span> means “You’re already better.”"]
       ],
       examples: [
         { zh: "都|dōu|m · 12点|shí'èr diǎn · 了|le|m · ， · 我们|wǒmen · 吃饭|chīfàn · 吧|ba · 。", en: "It's already 12. Let's eat.", tag: "time" },
@@ -676,24 +676,24 @@
   n: 6, zh: "小雪，生日快乐！", py: "Xiǎoxuě, shēngrì kuàilè!", en: "Happy birthday, Xiaoxue!",
   points: [
     {
-      id: "adjredup", zh: "形容词重叠", en: "Adjective doubling: 大大的, 漂漂亮亮的", short: "大大的 · 漂漂亮亮", vis: "adjredup",
+      id: "adjredup", zh: "形容词重叠", en: "Repeating adjectives for a more vivid description", short: "大大的 · 漂漂亮亮", vis: "adjredup",
       formulas: [
         { cap: "one syllable", parts: [["A", ""], ["A", "m"], ["的", "m"]] },
         { cap: "two syllables", parts: [["A", ""], ["A", "m"], ["B", ""], ["B", "m"], ["的", "m"]] },
         { cap: "in a sentence", parts: [["subject", ""], ["AA / AABB", "f"], ["的", "m"]] }
       ],
-      rule: "Say an adjective twice to make it <b>stronger and warmer</b>. A one-syllable adjective <b>A</b> becomes <b class=\"han\">AA</b> (<span class=\"han\">小 → 小小</span>); a two-syllable adjective <b>AB</b> usually becomes <b class=\"han\">AABB</b> (<span class=\"han\">漂亮 → 漂漂亮亮</span>). It is often used to show <b>fondness</b>: you like what you are describing.",
-      note: "A doubled adjective normally ends in <b class=\"han\">的</b>: <span class=\"han\">小小的</span>, <span class=\"han\">漂漂亮亮的</span>. It can sit before a noun (<span class=\"han\">大大的生日蛋糕</span>) or after the subject (<span class=\"han\">猫小小的</span>). It already means “very”, so don't put <span class=\"han\">很</span> in front of it.",
+      rule: "Some adjectives can be repeated to make the description more vivid. <span class=\"han\">大大的生日蛋糕</span> is “a nice big birthday cake,” and <span class=\"han\">小小的猫</span> is “a tiny cat.”",
+      note: "A one-syllable example is <span class=\"han\">小 → 小小</span>. A common two-syllable pattern is <span class=\"han\">漂亮 → 漂漂亮亮</span>. The repeated form often takes <span class=\"han\">的</span> and is usually used on its own, without <span class=\"han\">很</span>.",
       steps: [
-        ["One syllable: A", "<span class=\"han\">我再给她买个大的生日蛋糕。</span> I'll buy her another big birthday cake."],
-        ["Say it twice: AA", "<span class=\"han\">我再给她买个大大的生日蛋糕。</span> A nice, big cake: stronger and warmer."],
-        ["Two syllables: AB", "<span class=\"han\">她是个漂亮的女孩。</span> She is a pretty girl."],
-        ["Double both: AABB", "<span class=\"han\">她是个漂漂亮亮的女孩。</span> A truly lovely girl."],
-        ["It shows fondness", "<span class=\"han\">这是只小小的猫。</span> What a tiny cat! You can hear that the speaker likes it."]
+        ["Start with a one-syllable adjective", "<span class=\"han\">大的生日蛋糕</span> means “a big birthday cake.”"],
+        ["Repeat one syllable", "<span class=\"han\">大大的生日蛋糕</span> means “a nice big birthday cake.”"],
+        ["Start with a two-syllable adjective", "<span class=\"han\">漂亮的女孩</span> means “a pretty girl.”"],
+        ["Repeat each syllable", "<span class=\"han\">漂漂亮亮的女孩</span> gives a more vivid description of the girl."],
+        ["Listen for the tone", "In <span class=\"han\">小小的猫</span>, the repeated form means “tiny” and can sound affectionate."]
       ],
       examples: [
         { zh: "我|wǒ · 再|zài · 给|gěi · 她|tā · 买|mǎi · 个|ge · 大大|dàdà|f · 的|de|m · 生日蛋糕|shēngrì dàngāo · 。", en: "I'll buy her another big birthday cake.", tag: "AA" },
-        { zh: "这只猫|zhè zhī māo · 小小|xiǎoxiǎo|f · 的|de|m · ， · 真|zhēn · 让|ràng · 人|rén · 喜欢|xǐhuan · 。", en: "This cat is so small. It really makes you love it.", tag: "AA · fondness" },
+        { zh: "这只猫|zhè zhī māo · 小小|xiǎoxiǎo|f · 的|de|m · ， · 真|zhēn · 让|ràng · 人|rén · 喜欢|xǐhuan · 。", en: "This cat is so small. It’s adorable.", tag: "AA · fondness" },
         { zh: "一雪|Yīxuě · 的|de · 女儿|nǚ'ér · 每天|měitiān · 都|dōu · 漂漂亮亮|piàopiàoliàngliàng|f · 的|de|m · 。", en: "Yixue's daughter looks lovely every day.", tag: "AABB" },
         { zh: "她|tā · 的|de · 眼睛|yǎnjing · 大大|dàdà|f · 的|de|m · 。", en: "Her eyes are big and round.", tag: "AA" },
         { zh: "我的|wǒ de · 房间|fángjiān · 干干净净|gānganjìngjìng|f · 的|de|m · 。", en: "My room is nice and clean.", tag: "AABB" },
@@ -705,7 +705,7 @@
           why: "Say the one-syllable adjective twice and end with <b class=\"han\">的</b>: <span class=\"han\">红 → 红红的</span>." },
         { t: "pick", ctx: [["A", "这家饭店的饺子＿＿，我一次能吃二十个。"], ["B", "吃吧，我知道你爱吃饺子。"]], opts: ["小小的", "小的小", "很小小的", "小小"],
           en: "A: The dumplings at this restaurant are nice and small, I can eat twenty at a time. · B: Go ahead, I know you love dumplings.",
-          why: "A doubled adjective takes <b class=\"han\">的</b> and shows fondness: <span class=\"han\">小小的</span>. No <span class=\"han\">很</span> in front." },
+          why: "A doubled adjective often takes <b class=\"han\">的</b> and gives a more vivid description: <span class=\"han\">小小的</span>. No <span class=\"han\">很</span> in front." },
         { t: "pick", ctx: [["A", "这几天你在家＿＿休息，别出去了。"], ["B", "好的，我也觉得太累了。"]], opts: ["好好", "好好的", "很好好", "好好好"],
           en: "A: Stay at home and have a proper rest these few days, don't go out. · B: OK, I feel too tired as well.",
           why: "<b class=\"han\">好好</b> is <span class=\"han\">好</span> doubled, “properly”. It sits right before the verb <span class=\"han\">休息</span>, with no <span class=\"han\">的</span>." },
@@ -724,18 +724,18 @@
       ]
     },
     {
-      id: "shenmede", zh: "固定短语“什么的”", en: "什么的: “… and so on”", short: "……什么的", vis: "shenmede",
+      id: "shenmede", zh: "固定短语“什么的”", en: "什么的 for “and things like that”", short: "……什么的", vis: "shenmede",
       formulas: [
         { cap: "a list", parts: [["item", ""], ["item", ""], ["item", ""], ["什么的", "m"]] },
         { cap: "with 和", parts: [["item", ""], ["item", ""], ["和", ""], ["item", ""], ["什么的", "m"]] }
       ],
-      rule: "<b class=\"han\">什么的</b> goes at the <b>end of a list</b> and means “… and so on”, “… and the like”. You name a few things and let it cover the rest.",
-      note: "The structure is <b class=\"han\">……什么的</b>. Separate the items with <span class=\"han\">、</span>, and you may join the last two with <span class=\"han\">和</span>. <span class=\"han\">什么的</span> always comes <b>after</b> the last item, never before the list.",
+      rule: "Put <span class=\"han\">什么的</span> after an example or a short list to mean “and things like that” or “or something like that.” <span class=\"han\">书、画笔什么的</span> means “books, paintbrushes and things like that.”",
+      note: "It works after activities too. In a written list, use <span class=\"han\">、</span> between items. You can join the last two with <span class=\"han\">和</span> before adding <span class=\"han\">什么的</span>.",
       steps: [
-        ["Name a few things", "<span class=\"han\">桌子上有电脑、杯子、书……</span> A computer, a cup, a book… and more."],
-        ["Close with 什么的", "<span class=\"han\">桌子上有电脑、杯子、书什么的。</span> A computer, a cup, a book and so on."],
-        ["和 can join the last two", "<span class=\"han\">桌子上有电脑、杯子、书和画笔什么的。</span> 什么的 still comes last."],
-        ["Any list works", "<span class=\"han\">她拿来了一些水、面包和苹果什么的。</span> She brought some water, bread, apples and so on."]
+        ["Name some examples", "<span class=\"han\">电脑、杯子、书</span> lists a computer, a cup and some books."],
+        ["Add 什么的", "<span class=\"han\">电脑、杯子、书什么的</span> means “a computer, a cup, books and things like that.”"],
+        ["Join the last two with 和", "In <span class=\"han\">书和画笔什么的</span>, <span class=\"han\">和</span> joins books and paintbrushes. <span class=\"han\">什么的</span> still comes last."],
+        ["Try a new list", "<span class=\"han\">水、面包和苹果什么的</span> means “water, bread, apples and things like that.”"]
       ],
       examples: [
         { zh: "画|huà · 我们的家|wǒmen de jiā · ！ · 有|yǒu · 爸爸|bàba · 、 · 妈妈|māma · 、 · 弟弟|dìdi · ， · 还有|háiyǒu · 黑色的狗|hēisè de gǒu · 、 · 白色的猫|báisè de māo · 什么的|shénme de|m · 。", en: "Draw our home! There's Dad, Mum, my little brother, and a black dog, a white cat and so on.", tag: "a long list" },
@@ -770,20 +770,20 @@
       ]
     },
     {
-      id: "dede", zh: "结构助词“地”", en: "地: how an action is done", short: "高高兴兴地玩", vis: "dede",
+      id: "dede", zh: "结构助词“地”", en: "地 to describe how someone does something", short: "高高兴兴地玩", vis: "dede",
       formulas: [
         { cap: "basic", parts: [["adjective", ""], ["地", "m"], ["verb", "f"]] },
         { cap: "doubled", parts: [["AA / AABB", ""], ["地", "m"], ["verb", "f"]] },
         { cap: "with 很", parts: [["很 + adjective", ""], ["地", "m"], ["verb", "f"]] }
       ],
-      rule: "<b class=\"han\">地</b> sits between an <b>adjective</b> and a <b>verb</b> to show <b>how</b>, or in what state, the action is done: <span class=\"han\">高高兴兴地玩</span>, “play happily”.",
-      note: "<b class=\"han\">地</b> sounds just like <span class=\"han\">的</span> (<i>de</i>) but has a different job: <b class=\"han\">的</b> comes before a <b>noun</b> (<span class=\"han\">高兴的孩子</span>), <b class=\"han\">地</b> comes before a <b>verb</b> (<span class=\"han\">高兴地玩</span>). It often follows a doubled adjective (<span class=\"han\">早早地</span>, <span class=\"han\">高高兴兴地</span>), but a plain phrase works too: <span class=\"han\">很快地</span>.",
+      rule: "Put <span class=\"han\">地</span> between a description and a verb to show how the action is done. <span class=\"han\">高高兴兴地玩</span> means “play happily.”",
+      note: "<span class=\"han\">的</span> and <span class=\"han\">地</span> both sound like “de” here. In <span class=\"han\">高兴的孩子</span>, the description is about the child. In <span class=\"han\">高兴地玩</span>, the description is about how the child plays.",
       steps: [
-        ["A plain action", "<span class=\"han\">老师到了教室。</span> The teacher got to the classroom."],
-        ["How? Add 地", "<span class=\"han\">老师早早地到了教室。</span> The teacher got to the classroom early."],
-        ["Not only doubled words", "<span class=\"han\">爸爸很快地吃完早饭。</span> Dad finished breakfast quickly."],
-        ["Two-syllable: AABB + 地", "<span class=\"han\">我们高高兴兴地玩。</span> We play happily."],
-        ["Before a verb 地, before a noun 的", "<span class=\"han\">高高兴兴的孩子</span> is “a happy child”, but <span class=\"han\">高高兴兴地玩</span> is “play happily”."]
+        ["Start with the action", "<span class=\"han\">老师到了教室。</span> means “The teacher arrived in the classroom.”"],
+        ["Say how it happened", "In <span class=\"han\">老师早早地到了教室</span>, <span class=\"han\">早早地</span> tells us the teacher arrived early."],
+        ["Use a phrase with 很", "<span class=\"han\">很快地吃完早饭</span> means “finish breakfast very quickly.”"],
+        ["Use a repeated adjective", "<span class=\"han\">高高兴兴地玩</span> means “play happily.”"],
+        ["Compare 地 and 的", "<span class=\"han\">高高兴兴的孩子</span> describes the child. <span class=\"han\">高高兴兴地玩</span> describes the way the child plays."]
       ],
       examples: [
         { zh: "过生日|guò shēngrì · 就|jiù · 要|yào · 吃|chī · 好吃的|hǎochī de · ， · 还|hái · 要|yào · 高高兴兴|gāogāoxìngxìng|f · 地|de|m · 玩|wán · 。", en: "On your birthday you must eat something tasty, and play happily too.", tag: "AABB + 地" },
@@ -823,18 +823,18 @@
   n: 7, zh: "他篮球打得很好", py: "Tā lánqiú dǎ de hěn hǎo", en: "He plays basketball very well",
   points: [
     {
-      id: "yijiu", zh: "紧缩复句“一……就……”", en: "一……就……: as soon as … then …", short: "一……就……", vis: "yijiu",
+      id: "yijiu", zh: "紧缩复句“一……就……”", en: "一……就…… for “as soon as” or “whenever”", short: "一……就……", vis: "yijiu",
       formulas: [
         { cap: "same subject", parts: [["subject", ""], ["一", "m"], ["action 1", ""], ["就", "m"], ["action 2", ""]] },
         { cap: "different subjects", parts: [["subject 1", ""], ["一", "m"], ["action 1", ""], ["subject 2", "p"], ["就", "m"], ["action 2", ""]] }
       ],
-      rule: "<b class=\"han\">一……就……</b> says the second action follows <b>right after</b> the first. It also makes the first action the condition or cause and the second the result: “as soon as …, then …”.",
-      note: "When the <b>subject is the same</b>, say it once: before <span class=\"han\">一</span> or before <span class=\"han\">就</span>. When the <b>subjects are different</b>, each one goes before its own word: <span class=\"han\">我一到家，妈妈就打来电话了</span>.",
+      rule: "Use <span class=\"han\">一……就……</span> when one thing leads straight to another. <span class=\"han\">我一到家，妈妈就打来电话了</span> means “As soon as I got home, Mum called.”",
+      note: "It can also describe what happens every time: <span class=\"han\">他一有时间就去打球</span>. A shared subject usually appears once. With different subjects, put the first before <span class=\"han\">一</span> and the second before <span class=\"han\">就</span>.",
       steps: [
-        ["Two actions in a row", "<span class=\"han\">他回家，看电视。</span> He gets home, then he watches TV. Two actions, one after the other."],
-        ["Frame them with 一 and 就", "<span class=\"han\">他一回家就看电视。</span> <b>As soon as</b> he gets home, he watches TV. <span class=\"han\">一</span> goes before the first action, <span class=\"han\">就</span> before the second."],
-        ["Same subject: say it once", "<span class=\"han\">他一回家就看电视。</span> or <span class=\"han\">一回家他就看电视。</span> Put the subject before <span class=\"han\">一</span> or before <span class=\"han\">就</span>, not both."],
-        ["Different subjects: one each", "<span class=\"han\">我一到家，妈妈就打来电话了。</span> As soon as I got home, Mum called. Each subject goes before its own word."]
+        ["Start with two actions", "<span class=\"han\">回家</span> means “get home” and <span class=\"han\">看电视</span> means “watch TV.”"],
+        ["Link the actions", "<span class=\"han\">他一回家就看电视。</span> means “He watches TV as soon as he gets home.”"],
+        ["Use one shared subject", "Both <span class=\"han\">他一回家就看电视</span> and <span class=\"han\">一回家他就看电视</span> work."],
+        ["Name two different subjects", "In <span class=\"han\">我一到家，妈妈就打来电话了</span>, I got home and Mum called."]
       ],
       examples: [
         { zh: "你|nǐ · 怎么|zěnme · 一|yī|m · 下课|xiàkè · 就|jiù|m · 往外|wǎngwài · 跑|pǎo · ？", en: "Why do you run outside as soon as class ends?", tag: "same subject" },
@@ -869,7 +869,7 @@
       ]
     },
     {
-      id: "zhuang1", zh: "状态补语（1）", en: "得: how well the action goes", short: "跑得快 · 玩得很高兴", vis: "zhuang1",
+      id: "zhuang1", zh: "状态补语（1）", en: "得 to describe how an action goes", short: "跑得快 · 玩得很高兴", vis: "zhuang1",
       formulas: [
         { cap: "describe", parts: [["subject", ""], ["verb", ""], ["得", "m"], ["adjective phrase", "f"]] },
         { cap: "negative", parts: [["subject", ""], ["verb", ""], ["得", "m"], ["不", "f"], ["adjective", ""]] },
@@ -877,12 +877,12 @@
         { cap: "ask 2", parts: [["verb", ""], ["得", "m"], ["adjective", ""], ["不", "f"], ["adjective", ""]] },
         { cap: "ask 3", parts: [["verb", ""], ["得", "m"], ["怎么样", "f"]] }
       ],
-      rule: "A <b>complement of state</b> comes after a verb and says <b>how the action goes</b>: how fast, how well, how happily. The structure is <b class=\"han\">verb + 得 + adjective phrase</b>.",
-      note: "The negative puts <b class=\"han\">不</b> before the adjective: <span class=\"han\">跑得不快</span>. There are three ways to ask: add <b class=\"han\">吗</b> at the end, say the adjective twice with <b class=\"han\">不</b> between (<span class=\"han\">来得早不早</span>), or use <b class=\"han\">怎么样</b> (<span class=\"han\">玩得怎么样</span>).",
+      rule: "Put <span class=\"han\">得</span> right after a verb to describe how someone does something. <span class=\"han\">他跑得快</span> means “He runs fast.”",
+      note: "To say “He doesn’t run fast,” use <span class=\"han\">他跑得不快</span>. Ask a yes-or-no question with <span class=\"han\">跑得快吗？</span> or <span class=\"han\">跑得快不快？</span>. To ask for a description, use <span class=\"han\">跑得怎么样？</span>.",
       steps: [
-        ["Verb + 得 + how it went", "<span class=\"han\">他跑得快。</span> He runs fast. <span class=\"han\">得</span> links the action to how it goes."],
-        ["Negative: 不 before the adjective", "<span class=\"han\">他跑得不快。</span> He doesn't run fast. <span class=\"han\">不</span> goes right before the adjective."],
-        ["Three ways to ask", "<span class=\"han\">跑得快吗？</span> · <span class=\"han\">来得早不早？</span> · <span class=\"han\">玩得怎么样？</span>"]
+        ["Put 得 after the verb", "<span class=\"han\">他跑得快</span> means “He runs fast.” <span class=\"han\">快</span> describes how he runs."],
+        ["Put 不 before the description", "<span class=\"han\">他跑得不快</span> means “He doesn’t run fast.”"],
+        ["Ask how he runs", "Use <span class=\"han\">跑得快吗？</span> or <span class=\"han\">跑得快不快？</span> to ask if he runs fast. Use <span class=\"han\">跑得怎么样？</span> to ask how he runs."]
       ],
       examples: [
         { zh: "我|wǒ · 踢|tī · 得|de|m · 还|hái · 可以|kěyǐ · 。", en: "I play (football) okay.", tag: "describe" },
@@ -918,18 +918,18 @@
       ]
     },
     {
-      id: "zhuang2", zh: "状态补语（2）", en: "得 with an object or a separable verb", short: "游泳游得 · 篮球打得", vis: "zhuang2",
+      id: "zhuang2", zh: "状态补语（2）", en: "Where 得 goes when the verb has an object", short: "游泳游得 · 篮球打得", vis: "zhuang2",
       formulas: [
         { cap: "repeat the verb", parts: [["subject", ""], ["verb + object", ""], ["verb again", "f"], ["得", "m"], ["adjective phrase", ""]] },
         { cap: "object first", parts: [["subject", ""], ["object", "p"], ["verb", ""], ["得", "m"], ["adjective phrase", ""]] }
       ],
-      rule: "<b class=\"han\">得</b> has to come <b>right after a verb</b>. If the verb already has an object, there are two ways to do it: say the verb again after the object (<span class=\"han\">打篮球打得</span>), or move the object in front of the verb (<span class=\"han\">篮球打得</span>).",
-      note: "A <b>separable verb</b> such as <span class=\"han\">游泳</span> or <span class=\"han\">唱歌</span> works the same way: repeat its verb part before <span class=\"han\">得</span>, as in <span class=\"han\">游泳<b>游</b>得不快</span>.",
+      rule: "<span class=\"han\">得</span> follows the verb directly. In <span class=\"han\">他打篮球打得很好</span>, the first <span class=\"han\">打</span> introduces basketball, and the second <span class=\"han\">打</span> takes <span class=\"han\">得很好</span>.",
+      note: "You can also put the object before the verb: <span class=\"han\">他篮球打得很好</span>. In the repeated form of a verb–object word like <span class=\"han\">游泳</span>, repeat only the verb part: <span class=\"han\">游泳游得快</span>.",
       steps: [
-        ["The verb already has an object", "<span class=\"han\">他打篮球……</span> 得 can't come after <span class=\"han\">篮球</span>, because 得 must sit right after a verb."],
-        ["Repeat the verb", "<span class=\"han\">他打篮球打得很好。</span> He plays basketball very well. The second <span class=\"han\">打</span> is the one that takes 得."],
-        ["Or put the object first", "<span class=\"han\">他篮球打得很好。</span> / <span class=\"han\">你篮球打得怎么样？</span> The object moves up and the verb is said once."],
-        ["Separable verbs repeat too", "<span class=\"han\">我游泳游得不快。</span> I don't swim fast. Repeat the verb part: <span class=\"han\">游</span> + 泳, then <span class=\"han\">游</span> + 得."]
+        ["Find the object", "In <span class=\"han\">他打篮球</span>, <span class=\"han\">篮球</span> is the object. <span class=\"han\">得</span> needs to follow the verb."],
+        ["Repeat the verb", "In <span class=\"han\">他打篮球打得很好</span>, the second <span class=\"han\">打</span> takes <span class=\"han\">得很好</span>."],
+        ["Or put the object first", "<span class=\"han\">他篮球打得很好</span> also means “He plays basketball very well.”"],
+        ["Repeat the verb part of 游泳", "In <span class=\"han\">游泳游得不快</span>, only <span class=\"han\">游</span> is repeated before <span class=\"han\">得</span>."]
       ],
       examples: [
         { zh: "我|wǒ · 游泳|yóuyǒng · 游|yóu|f · 得|de|m · 不|bù · 快|kuài · 。", en: "I don't swim fast.", tag: "separable verb" },
@@ -969,18 +969,18 @@
   n: 8, zh: "虽然你忘了，但是我记得", py: "Suīrán nǐ wàng le, dànshì wǒ jìde", en: "Even though you forgot, I remembered",
   points: [
     {
-      id: "bi1", zh: "比较句（1）", en: "比: A is more … than B", short: "今天比昨天冷", vis: "bi1",
+      id: "bi1", zh: "比较句（1）", en: "比 to say “more … than”", short: "今天比昨天冷", vis: "bi1",
       formulas: [
         { cap: "compare", parts: [["A", "p"], ["比", "m"], ["B", "p"], ["adjective", "f"]] },
         { cap: "with a phrase", parts: [["A", ""], ["比", "m"], ["B", ""], ["adjectival phrase", "f"]] }
       ],
-      rule: `Use the preposition <b class="han">比</b> to say that two things differ in a quality or state: <b>A 比 B + adjective</b>. <b class="han">比</b> sits between the two things, and the adjective comes last. <span class="han">今天比昨天冷</span> means “today is colder than yesterday”.`,
-      note: `The adjective can also be a short phrase like <span class="han">有意思</span>: <span class="han">踢足球比打篮球有意思</span>. A and B don't have to be single words: <span class="han">左边的比右边的好看</span> compares “the one on the left” with “the one on the right”.`,
+      rule: "Put <span class=\"han\">比</span> between the two things you are comparing and follow them with the quality you are comparing. <span class=\"han\">今天比昨天冷</span> means “Today is colder than yesterday.”",
+      note: "You can compare whole activities. In <span class=\"han\">踢足球比打篮球有意思</span>, playing football and playing basketball are the two activities, and <span class=\"han\">有意思</span> means “interesting” or “fun.”",
       steps: [
-        ["One thing has a quality", `<span class="han">今天冷。</span> It's cold today. Nothing is being compared yet.`],
-        ["Put 比 and B after it", `<span class="han">今天比昨天冷。</span> Today is colder than yesterday. 比 goes between A and B, and the adjective goes last.`],
-        ["The adjective can be a phrase", `<span class="han">踢足球比打篮球有意思。</span> Playing football is more fun than playing basketball.`],
-        ["A and B can be any two things", `<span class="han">左边的比右边的好看。</span> The one on the left looks nicer than the one on the right.`]
+        ["Start with the quality", "<span class=\"han\">今天冷</span> means “It’s cold today.”"],
+        ["Add what you compare it with", "<span class=\"han\">今天比昨天冷</span> means “Today is colder than yesterday.”"],
+        ["Compare two activities", "<span class=\"han\">踢足球比打篮球有意思</span> means “Playing football is more fun than playing basketball.”"],
+        ["Compare two things you can point to", "<span class=\"han\">左边的比右边的好看</span> means “The one on the left looks nicer than the one on the right.”"]
       ],
       examples: [
         { zh: "我|wǒ · 也|yě · 觉得|juéde · 左边的|zuǒbian de · 比|bǐ|m · 右边的|yòubian de · 好看|hǎokàn|f · 。", en: "I think the one on the left looks nicer than the one on the right, too.", tag: "pick one" },
@@ -1015,18 +1015,18 @@
       ]
     },
     {
-      id: "bi2", zh: "比较句（2）", en: "比 + 更 / 还: even more", short: "比……更 / 还……", vis: "bi2",
+      id: "bi2", zh: "比较句（2）", en: "更 and 还 for “even more” in comparisons", short: "比……更 / 还……", vis: "bi2",
       formulas: [
         { cap: "even more", parts: [["A", ""], ["比", "m"], ["B", ""], ["更 / 还", "f"], ["adjective", ""]] },
         { cap: "not allowed", parts: [["A", ""], ["比", "m"], ["B", ""], ["很 / 非常", "f"], ["adjective", ""]] }
       ],
-      rule: `In a <b class="han">比</b> sentence you <b>can't</b> put a degree adverb like <b class="han">很</b> or <b class="han">非常</b> before the adjective. To say “even more”, use <b class="han">更</b> or <b class="han">还</b> instead: <span class="han">今天比昨天更热</span>.`,
-      note: `Think of it as a second step: <span class="han">昨天很热</span> (yesterday was hot), <span class="han">今天更热</span> (today is hotter still). With <span class="han">比</span> and no extra word, the sentence already means “more than”: <span class="han">今天比昨天热</span>.`,
+      rule: "<span class=\"han\">今天比昨天热</span> already means “Today is hotter than yesterday.” Put <span class=\"han\">更</span> or <span class=\"han\">还</span> before <span class=\"han\">热</span> to emphasise that today is even hotter.",
+      note: "In this comparison pattern, use <span class=\"han\">更</span> or <span class=\"han\">还</span> before the adjective. <span class=\"han\">很</span> and <span class=\"han\">非常</span> describe degree without making this kind of comparison: <span class=\"han\">今天很热</span> means “It’s very hot today.”",
       steps: [
-        ["A plain 比 sentence", `<span class="han">今天比昨天热。</span> Today is hotter than yesterday. Nothing extra is needed.`],
-        ["很 and 非常 don't fit", `<span class="han">今天比昨天很热</span> ✗. After <span class="han">比</span>, you can't put <span class="han">很</span> or <span class="han">非常</span> before the adjective.`],
-        ["更 or 还 makes it stronger", `<span class="han">今天比昨天更热。</span> / <span class="han">今天比昨天还热。</span> Today is even hotter than yesterday.`],
-        ["B already has the quality", `<span class="han">牛奶很好喝，奶茶比牛奶还好喝。</span> Milk is already good; milk tea is even better.`]
+        ["Start with a comparison", "<span class=\"han\">今天比昨天热</span> means “Today is hotter than yesterday.”"],
+        ["Use 很 for a plain description", "<span class=\"han\">今天很热</span> means “It’s very hot today.” For the comparison, say <span class=\"han\">今天比昨天热</span>."],
+        ["Emphasise the comparison", "<span class=\"han\">今天比昨天更热</span> and <span class=\"han\">今天比昨天还热</span> both mean “Today is even hotter than yesterday.”"],
+        ["Use a strong comparison point", "In <span class=\"han\">牛奶很好喝，奶茶比牛奶还好喝</span>, milk tastes good and milk tea tastes even better."]
       ],
       examples: [
         { zh: "我|wǒ · 看|kàn · 网上|wǎngshang · 说|shuō · 这个电影|zhège diànyǐng · 比|bǐ|m · 那个|nàge · 爱情片|àiqíngpiàn · 更|gèng|f · 有意思|yǒu yìsi · 。", en: "I saw online that this film is even more interesting than that romance.", tag: "更" },
@@ -1038,7 +1038,7 @@
       quiz: [
         { t: "pick", ctx: [["A", "你想不想喝红茶？我家的红茶很好喝。"], ["B", "我喜欢绿茶，＿＿。"]], opts: ["绿茶比红茶更好喝", "绿茶比红茶很好喝", "绿茶比红茶非常好喝", "绿茶更比红茶好喝"],
           en: "A: Would you like some black tea? The black tea at my place is really good. · B: I like green tea. It's even better than black tea.",
-          why: `After <span class="han">比</span> use <b class="han">更</b> or <b class="han">还</b>, never <span class="han">很</span> or <span class="han">非常</span>: <span class="han">绿茶比红茶<b>更</b>好喝</span>.` },
+          why: `To say “even better,” put <b class="han">更</b> before <span class="han">好喝</span>: <span class="han">绿茶比红茶<b>更</b>好喝</span>.` },
         { t: "order", ctx: [["A", "今天晚上真冷啊！"], ["B", "＿＿，你明天早上起床后多穿点儿。"]], parts: ["今天|jīntiān", "比|bǐ", "昨天|zuótiān", "还|hái", "冷|lěng"],
           en: "A: It's so cold tonight! · B: It's even colder than yesterday. Wear more when you get up tomorrow morning.",
           why: `A 比 B + <b class="han">还</b> + adjective: <span class="han">今天比昨天还冷</span>.` },
@@ -1048,10 +1048,10 @@
         { t: "order", ctx: [["A", "哪个电影好看？"], ["B", "我看网上说＿＿。"]], parts: ["这个电影|zhège diànyǐng", "比|bǐ", "那个|nàge", "更|gèng", "有意思|yǒu yìsi"],
           en: "A: Which film is good? · B: I saw online that this one is even more interesting than that one.",
           why: `<span class="han">更</span> sits between B and the adjective: <span class="han">这个电影比那个更有意思</span>.` },
-        { t: "pick", say: "Which sentence is correct?", ctx: [], opts: ["我觉得奶茶比牛奶还好喝。", "我觉得奶茶比牛奶很好喝。", "我觉得奶茶比牛奶非常好喝。", "我觉得奶茶还比牛奶好喝。"],
+        { t: "pick", say: "Which sentence puts 还 directly before the description to mean ‘even better’?", ctx: [], opts: ["我觉得奶茶比牛奶还好喝。", "我觉得奶茶比牛奶很好喝。", "我觉得奶茶比牛奶非常好喝。", "我觉得奶茶还比牛奶好喝。"],
           en: "I think milk tea tastes even better than milk.",
-          why: `<span class="han">很</span> and <span class="han">非常</span> can't follow <span class="han">比</span>. Use <b class="han">还</b> or <b class="han">更</b>.` },
-        { t: "pick", ctx: [["A", "北京的冬天很冷。"], ["B", "我们那儿的冬天＿＿。"]], opts: ["比北京还冷", "比北京很冷", "比北京非常冷", "还比北京冷"],
+          why: `<span class="han">很</span> and <span class="han">非常</span> do not fit before the adjective in this comparison. <b class="han">还</b> before <span class="han">好喝</span> means “even better.”` },
+        { t: "pick", ctx: [["A", "北京的冬天很冷。"], ["B", "我们那儿的冬天＿＿。"]], opts: ["比北京还冷", "比北京很冷", "比北京非常冷", "比北京冷还"],
           en: "A: Winters in Beijing are very cold. · B: Winters where we live are even colder than Beijing.",
           why: `Beijing is already cold, so ours is <span class="han">比北京<b>还</b>冷</span> (even colder).` },
         { t: "order", ctx: [["A", "你高吗？"], ["B", "我很高，＿＿。"]], parts: ["哥哥|gēge", "比|bǐ", "我|wǒ", "更|gèng", "高|gāo"],
@@ -1060,19 +1060,19 @@
       ]
     },
     {
-      id: "suiran", zh: "转折复句“虽然……，但是……”", en: "虽然……但是……: although … but …", short: "虽然……但是……", vis: "suiran",
+      id: "suiran", zh: "转折复句“虽然……，但是……”", en: "虽然……但是…… to link contrasting ideas", short: "虽然……但是……", vis: "suiran",
       formulas: [
         { cap: "as a pair", parts: [["虽然", "m"], ["one side", "f"], ["但是", "m"], ["the other side", "p"]] },
         { cap: "just 但是", parts: [["one side", "f"], ["但是", "m"], ["the other side", "p"]] },
         { cap: "just 虽然", parts: [["虽然", "m"], ["one side", "f"], ["the other side", "p"]] }
       ],
-      rule: `<b class="han">虽然……，但是……</b> joins two ideas that pull against each other: “<b>although</b> …, <b>but</b> …”. <b class="han">虽然</b> introduces the thing you concede and <b class="han">但是</b> introduces the point that goes the other way.`,
-      note: `You can use both words as a pair, or just one of them: <span class="han">外边下雪了，但是不太冷</span> has only <span class="han">但是</span>, and <span class="han">虽然觉得有点儿累，我还是走回家了</span> has only <span class="han">虽然</span> (with <span class="han">还是</span> in the second part).`,
+      rule: "Use <span class=\"han\">虽然</span> to introduce a fact and <span class=\"han\">但是</span> to show what happens despite it. <span class=\"han\">虽然你忘了，但是我记得</span> means “Although you forgot, I remember.”",
+      note: "Chinese can use both words together. You can also keep just <span class=\"han\">虽然</span> or just <span class=\"han\">但是</span> when the relationship is clear. <span class=\"han\">外边下雪了，但是不太冷</span> means “It’s snowing outside, but it isn’t too cold.”",
       steps: [
-        ["Two ideas that clash", `<span class="han">你忘了，我记得。</span> You forgot; I remember. The two halves point opposite ways.`],
-        ["Use 虽然 and 但是 as a pair", `<span class="han">虽然你忘了，但是我记得。</span> Although you forgot, I remember.`],
-        ["Just 但是 is fine", `<span class="han">外边下雪了，但是不太冷。</span> It's snowing outside, but it's not too cold.`],
-        ["Or just 虽然", `<span class="han">虽然觉得有点儿累，我还是走回家了。</span> Although I felt a bit tired, I still walked home.`]
+        ["Start with two facts", "<span class=\"han\">你忘了，我记得。</span> means “You forgot. I remember.”"],
+        ["Join them with 虽然 and 但是", "<span class=\"han\">虽然你忘了，但是我记得。</span> means “Although you forgot, I remember.”"],
+        ["Use 但是 on its own", "<span class=\"han\">外边下雪了，但是不太冷。</span> means “It’s snowing outside, but it isn’t too cold.”"],
+        ["Use 虽然 without 但是", "<span class=\"han\">虽然觉得有点儿累，我还是走回家了。</span> means “Although I felt a bit tired, I still walked home.”"]
       ],
       examples: [
         { zh: "虽然|suīrán|m · 你|nǐ · 忘了|wàng le · ， · 但是|dànshì|m · 我|wǒ · 记得|jìde · 。", en: "Although you forgot, I remember.", tag: "pair" },
@@ -1112,18 +1112,18 @@
   n: 9, zh: "我去买杯奶茶", py: "Wǒ qù mǎi bēi nǎichá", en: "I'm going to buy a cup of bubble tea",
   points: [
     {
-      id: "meiyou", zh: "比较句（3）“没有”", en: "没有: “not as … as”", short: "没有 · 那么", vis: "meiyou",
+      id: "meiyou", zh: "比较句（3）“没有”", en: "没有 for “not as … as”", short: "没有 · 那么", vis: "meiyou",
       formulas: [
         { cap: "not as … as", parts: [["A", ""], ["没有", "m"], ["B", ""], ["adjective", "f"]] },
         { cap: "stress B", parts: [["A", ""], ["没有", "m"], ["B", ""], ["这么 / 那么", "f"], ["adjective", ""]] },
         { cap: "ask", parts: [["A", ""], ["有", "m"], ["B", ""], ["adjective", ""], ["吗", "f"]] }
       ],
-      rule: "<b class=\"han\">没有</b> says that A is <b>not as … as</b> B: <b class=\"han\">A没有B + adjective</b>. It means the same as <span class=\"han\">不如</span> and <span class=\"han\">不及</span>. B is the one that comes out ahead.",
-      note: "You can put <b class=\"han\">这么</b> or <b class=\"han\">那么</b> before the adjective to stress how high B is: <span class=\"han\">昨天没有今天这么冷</span>, <span class=\"han\">儿子的个子没有他那么高</span>. In a question the positive form <b class=\"han\">有</b> is used: <span class=\"han\">妹妹有姐姐高吗？</span>",
+      rule: "Use <span class=\"han\">A 没有 B</span> followed by the quality to say A falls short of B in that quality. <span class=\"han\">昨天没有今天冷</span> means “Yesterday wasn’t as cold as today.”",
+      note: "You can add <span class=\"han\">这么</span> or <span class=\"han\">那么</span> before the adjective to point to B’s degree. To ask whether two people are equally tall, you can say <span class=\"han\">妹妹有姐姐高吗？</span>.",
       steps: [
-        ["A 没有 B + adjective", "<span class=\"han\">昨天没有今天冷。</span> Yesterday wasn't as cold as today. B (today) comes out ahead."],
-        ["Add 这么 / 那么", "<span class=\"han\">昨天没有今天这么冷。</span> <span class=\"han\">这么</span> or <span class=\"han\">那么</span> stresses how high B is: <span class=\"han\">儿子的个子没有他那么高。</span>"],
-        ["Ask with 有", "<span class=\"han\">妹妹有姐姐高吗？</span> Is the younger sister as tall as the elder? A question uses <span class=\"han\">有</span>, not <span class=\"han\">没有</span>."]
+        ["Say “not as cold”", "<span class=\"han\">昨天没有今天冷。</span> means “Yesterday wasn’t as cold as today.”"],
+        ["Point to the degree", "In <span class=\"han\">昨天没有今天这么冷</span>, <span class=\"han\">这么冷</span> means “this cold.” In <span class=\"han\">儿子的个子没有他那么高</span>, <span class=\"han\">那么高</span> means “that tall.”"],
+        ["Ask whether the degree is the same", "<span class=\"han\">妹妹有姐姐高吗？</span> means “Is the younger sister as tall as her older sister?”"]
       ],
       examples: [
         { zh: "儿子的个子|érzi de gèzi · 没有|méiyǒu|m · 他|tā · 那么|nàme|f · 高|gāo · 。", en: "The son isn't as tall as him.", tag: "not as … as · 那么" },
@@ -1143,7 +1143,7 @@
           why: "A 没有 B + adjective: <span class=\"han\">没有那件白色的好看</span>. No <span class=\"han\">很</span> before the adjective, and 比 would say the opposite." },
         { t: "order", ctx: [["A", "今天＿＿吗？"], ["B", "没有，我觉得昨天更热。"]], parts: ["有|yǒu", "昨天|zuótiān", "那么|nàme", "热|rè"],
           en: "A: Is it as hot today as yesterday? · B: No, I think yesterday was hotter.",
-          why: "A question uses the positive <b class=\"han\">有</b>: <span class=\"han\">今天有昨天那么热吗？</span>" },
+          why: "Use <b class=\"han\">有</b> to ask whether today is as hot as yesterday: <span class=\"han\">今天有昨天那么热吗？</span>" },
         { t: "pick", ctx: [["A", "你妹妹有你高吗？"], ["B", "没有，她＿＿我高。"]], opts: ["没有", "比", "很"],
           en: "A: Is your younger sister as tall as you? · B: No, she isn't as tall as me.",
           why: "Not as tall: <span class=\"han\">她<b>没有</b>我高</span>. 比 would mean she is taller." },
@@ -1159,17 +1159,17 @@
       ]
     },
     {
-      id: "li", zh: "动词“离”", en: "离: how far from … to …", short: "离 · 远 · 近", vis: "li",
+      id: "li", zh: "动词“离”", en: "离 for distance in space or time", short: "离 · 远 · 近", vis: "li",
       formulas: [
         { cap: "distance", parts: [["A", ""], ["离", "m"], ["B", ""], ["how far", "f"]] },
         { cap: "time left", parts: [["现在", ""], ["离", "m"], ["event", ""], ["还有 + time", "f"]] }
       ],
-      rule: "<b class=\"han\">离</b> says how far apart two things are, in <b>space</b> or in <b>time</b>: <b class=\"han\">A离B……</b>, “A is … from B”.",
-      note: "For places you add how far it is: <span class=\"han\">学校离医院不远</span>, <span class=\"han\">咖啡店离这儿有点儿远</span>. For time, it counts what is left until B: <span class=\"han\">现在离我的生日还有三天</span>. B goes right after <span class=\"han\">离</span>.",
+      rule: "Use <span class=\"han\">离</span> to say how far something is from a reference point. <span class=\"han\">学校离医院不远</span> means “The school isn’t far from the hospital.”",
+      note: "Put the reference point right after <span class=\"han\">离</span> and give the distance next. The same order works for time: <span class=\"han\">现在离我的生日还有三天</span> means “There are three days until my birthday.”",
       steps: [
-        ["A 离 B + how far", "<span class=\"han\">咖啡店离这儿有点儿远。</span> The café is a bit far from here. <span class=\"han\">离</span> measures the gap between A and B."],
-        ["Places: far or near", "<span class=\"han\">学校离医院不远。</span> The school isn't far from the hospital. <span class=\"han\">不</span> goes before the adjective."],
-        ["Time: how long is left", "<span class=\"han\">现在离我的生日还有三天。</span> It's three days until my birthday. Here 离 counts time."]
+        ["Find the reference point", "In <span class=\"han\">咖啡店离这儿有点儿远</span>, <span class=\"han\">这儿</span> is the place you measure from."],
+        ["Say how far away it is", "<span class=\"han\">学校离医院不远</span> means “The school isn’t far from the hospital.”"],
+        ["Measure time the same way", "<span class=\"han\">现在离我的生日还有三天</span> means “There are three days until my birthday.”"]
       ],
       examples: [
         { zh: "咖啡店|kāfēidiàn · 离|lí|m · 这儿|zhèr · 有点儿远|yǒudiǎnr yuǎn|f · 。", en: "The café is a bit far from here.", tag: "space" },
@@ -1201,21 +1201,21 @@
       ]
     },
     {
-      id: "shiliang", zh: "时量补语（1）", en: "How long: 学了两年", short: "学了两年 · 等了一个小时", vis: "shiliang",
+      id: "shiliang", zh: "时量补语（1）", en: "Saying how long an action lasts", short: "学了两年 · 等了一个小时", vis: "shiliang",
       formulas: [
-        { cap: "how long", parts: [["subject", ""], ["verb", ""], ["了", "m"], ["time", "f"]] },
+        { cap: "how long", parts: [["subject", ""], ["verb", ""], ["（了）", "m"], ["duration", "f"]] },
         { cap: "thing object", parts: [["subject", ""], ["verb", ""], ["了", "m"], ["time", "f"], ["object", "p"]] },
         { cap: "pronoun / name", parts: [["subject", ""], ["verb", ""], ["了", "m"], ["pronoun / name", "p"], ["time", "f"]] },
         { cap: "repeat verb", parts: [["subject", ""], ["verb + object", "p"], ["verb", ""], ["了", "m"], ["time", "f"]] },
-        { cap: "still going", parts: [["verb", ""], ["了", "m"], ["time", "f"], ["了", "m"]] }
+        { cap: "up to now", parts: [["verb", ""], ["了", "m"], ["time", "f"], ["了", "m"]] }
       ],
-      rule: "A word for a <b>stretch of time</b> goes <b>right after the verb</b> and says how long an action or state lasts: <b class=\"han\">subject + verb + time</b>, as in <span class=\"han\">他们学了两年</span>.",
-      note: "With an object, a <b>thing</b> usually goes <b>after</b> the time (<span class=\"han\">看了一个晚上电视</span>), but a <b>pronoun or a name</b> goes <b>before</b> it (<span class=\"han\">等了她一个小时</span>). You can also repeat the verb: <span class=\"han\">学中文学了两年</span>. A separable word must repeat its verb: <span class=\"han\">游泳游了一个下午</span>. If <b class=\"han\">了</b> also comes at the end, the action is <b>still going on</b>: <span class=\"han\">跑步跑了两个小时了</span>.",
+      rule: "Put a length of time after the verb to say how long an action lasts. <span class=\"han\">休息十分钟</span> means “rest for ten minutes.” <span class=\"han\">他们学了两年</span> means “They studied for two years.”",
+      note: "With an object, compare <span class=\"han\">看了一个晚上电视</span>, <span class=\"han\">等了她一个小时</span> and <span class=\"han\">学中文学了两年</span>. The last pattern repeats the verb. With a verb–object word, you can also split it, as in <span class=\"han\">打了一下午球</span>. With a final <span class=\"han\">了</span>, the duration reaches up to the present and the action may still be going on.",
       steps: [
-        ["Verb + how long", "<span class=\"han\">他们学了两年。</span> They studied for two years. The time goes straight after the verb."],
-        ["Where the object goes", "<span class=\"han\">我看了一个晚上电视。</span> A thing goes after the time. <span class=\"han\">李文等了她一个小时。</span> A pronoun or name goes before it."],
-        ["Repeat the verb", "<span class=\"han\">他们学中文学了两年。</span> You can repeat the verb. A separable word must: <span class=\"han\">安妮游泳游了一个下午。</span>"],
-        ["Final 了: still going", "<span class=\"han\">陈天中跑步跑了两个小时。</span> It's over. Add <span class=\"han\">了</span> at the end and he's still running."]
+        ["Give the length of time", "<span class=\"han\">他们学了两年。</span> means “They studied for two years.”"],
+        ["Place the object", "Compare <span class=\"han\">看了一个晚上电视</span> with <span class=\"han\">等了她一个小时</span>. The pronoun <span class=\"han\">她</span> goes before the duration."],
+        ["Try repeating the verb", "In <span class=\"han\">学中文学了两年</span> and <span class=\"han\">游泳游了一个下午</span>, the repeated verb introduces the duration."],
+        ["Bring the duration up to now", "In <span class=\"han\">陈天中跑步跑了两个小时了</span>, final <span class=\"han\">了</span> brings the two hours up to now. In this example he is likely still running."]
       ],
       examples: [
         { zh: "走|zǒu · 半个多小时|bàn ge duō xiǎoshí|f · 就|jiù · 到了|dào le · 。", en: "It takes just over half an hour to walk there.", tag: "verb + time" },
@@ -1239,7 +1239,7 @@
           why: "The time goes right after the verb: <span class=\"han\">坐一会儿</span>. It hasn't happened yet, so no <span class=\"han\">了</span>." },
         { t: "pick", ctx: [["A", "你的小猫找到了吗？"], ["B", "没有，我都找＿＿。"]], opts: ["了一天了", "一天找了", "找了一天了"],
           en: "A: Have you found your cat? · B: No, I've been looking for it all day.",
-          why: "<span class=\"han\">了</span> after the verb and another <span class=\"han\">了</span> at the end: still going. <span class=\"han\">我都找了一天了</span>." },
+          why: "<span class=\"han\">了</span> after the verb and another <span class=\"han\">了</span> at the end brings the duration up to now. <span class=\"han\">我都找了一天了</span>." },
         { t: "order", ctx: [["A", "他学中文学了多长时间？"], ["B", "＿＿。"]], parts: ["他|tā", "学中文|xué Zhōngwén", "学|xué", "了|le", "两年|liǎng nián"],
           en: "A: How long has he studied Chinese? · B: He studied Chinese for two years.",
           why: "Repeat the verb: <span class=\"han\">学中文学了两年</span>." },
@@ -1248,7 +1248,7 @@
           why: "A pronoun goes <b>before</b> the time: <span class=\"han\">等了他半个小时</span>." },
         { t: "pick", ctx: [["A", "安妮昨天做什么了？"], ["B", "她游泳＿＿一个下午。"]], opts: ["游了", "游泳了", "了游"],
           en: "A: What did Annie do yesterday? · B: She swam for a whole afternoon.",
-          why: "A separable word repeats its verb: <span class=\"han\">游泳<b>游了</b>一个下午</span>." },
+          why: "In this version, repeat the verb part of the verb–object word: <span class=\"han\">游泳<b>游了</b>一个下午</span>." },
         { t: "pick", say: "Which sentence is correct?", ctx: [], opts: ["我们休息十分钟。", "我们十分钟休息。", "我们休息在十分钟。"],
           en: "We'll rest for ten minutes.",
           why: "The time goes after the verb: <span class=\"han\">休息十分钟</span>." }
@@ -1260,19 +1260,19 @@
   n: 10, zh: "就要考试了", py: "Jiù yào kǎoshì le", en: "The exam is coming",
   points: [
     {
-      id: "zhuwei", zh: "主谓谓语句", en: "Subject + a small subject-predicate", short: "弟弟手很小 · 这件事他知道", vis: "zhuwei",
+      id: "zhuwei", zh: "主谓谓语句", en: "Starting with a topic, then saying something about it", short: "弟弟手很小 · 这件事他知道", vis: "zhuwei",
       formulas: [
-        { cap: "basic structure", parts: [["subject", "p"], ["subject + predicate", "f"]] },
-        { cap: "a part of it", parts: [["subject", "p"], ["part of it", "f"], ["description", ""]] },
-        { cap: "related to it", parts: [["subject", "p"], ["someone", "f"], ["verb", ""]] }
+        { cap: "basic structure", parts: [["topic", "p"], ["comment", "f"]] },
+        { cap: "describe something about the topic", parts: [["topic", "p"], ["part or aspect", "f"], ["description", ""]] },
+        { cap: "say what someone knows about the topic", parts: [["topic", "p"], ["someone", "f"], ["verb", ""]] }
       ],
-      rule: "The predicate of a sentence can itself be a small <b>subject + predicate</b> that explains or describes the main subject: <b class=\"han\">subject + subject-predicate phrase</b>, as in <span class=\"han\">弟弟手很小</span>.",
-      note: "Generally the small subject is <b>a part of</b> the main subject (<span class=\"han\">弟弟</span> → his <span class=\"han\">手</span>) or is <b>related to it</b> (<span class=\"han\">这件事</span> → <span class=\"han\">他</span>, the one who knows it). The main subject comes first and says what the sentence is about: <span class=\"han\">我的书包你看见了吗？</span>",
+      rule: "Put what you are talking about first, then say something about it. In <span class=\"han\">弟弟手很小</span>, <span class=\"han\">弟弟</span> is the topic and <span class=\"han\">手很小</span> tells us that his hands are small.",
+      note: "The comment can have its own subject. In <span class=\"han\">我的书包你看见了吗？</span>, <span class=\"han\">我的书包</span> is the topic, and <span class=\"han\">你</span> is the subject of <span class=\"han\">看见</span>.",
       steps: [
-        ["Subject + subject-predicate", "<span class=\"han\">弟弟手很小。</span> My younger brother has small hands. <span class=\"han\">弟弟</span> is the subject; <span class=\"han\">手很小</span> is a subject + predicate that describes him."],
-        ["A part of the subject", "<span class=\"han\">刘明工作很忙。</span> Liu Ming is busy at work. The small subject <span class=\"han\">工作</span> belongs to <span class=\"han\">刘明</span>."],
-        ["Related to the subject", "<span class=\"han\">这件事他知道。</span> He knows about this. <span class=\"han\">他</span> isn't part of <span class=\"han\">这件事</span>, but it is related to it."],
-        ["In a question", "<span class=\"han\">我的书包你看见了吗？</span> Have you seen my schoolbag? The bag comes first; <span class=\"han\">你看见了吗</span> is about it."]
+        ["Start with the topic", "In <span class=\"han\">弟弟手很小</span>, <span class=\"han\">弟弟</span> tells you who we’re talking about. <span class=\"han\">手很小</span> says his hands are small."],
+        ["Describe something related to the topic", "In <span class=\"han\">刘明工作很忙</span>, the comment <span class=\"han\">工作很忙</span> says Liu Ming is busy at work."],
+        ["Put what you know first", "In <span class=\"han\">这件事他知道</span>, <span class=\"han\">这件事</span> is what he knows about. <span class=\"han\">他知道</span> is the comment."],
+        ["Use a topic in a question", "In <span class=\"han\">我的书包你看见了吗？</span>, the schoolbag is the topic and the question is whether you saw it."]
       ],
       examples: [
         { zh: "我的书包|wǒ de shūbāo|p · 你|nǐ|f · 看见|kànjiàn · 了|le · 吗|ma · ？", en: "Have you seen my schoolbag?", tag: "related · question" },
@@ -1286,40 +1286,40 @@
       quiz: [
         { t: "pick", ctx: [["A", "刘明工作忙吗？"], ["B", "＿＿。"]], opts: ["他工作很忙", "他很工作忙", "他工作忙很"],
           en: "A: Is Liu Ming busy at work? · B: He's very busy at work.",
-          why: "Main subject <span class=\"han\">他</span>, then the small subject-predicate <span class=\"han\">工作很忙</span>. <span class=\"han\">很</span> goes before <span class=\"han\">忙</span>." },
+          why: "<span class=\"han\">他</span> is the topic. The comment <span class=\"han\">工作很忙</span> says he is busy at work." },
         { t: "pick", ctx: [["A", "你知道哪个电影好看吗？"], ["B", "这个电影＿＿，很好看。"]], opts: ["我看过", "看过我", "我过看"],
           en: "A: Do you know which film is good? · B: I've seen this film. It's very good.",
-          why: "<span class=\"han\">这个电影</span> is the main subject; <span class=\"han\">我看过</span> is a subject + predicate about it." },
+          why: "<span class=\"han\">这个电影</span> is the topic. In the comment <span class=\"han\">我看过</span>, <span class=\"han\">我</span> is the subject and the film is what I saw." },
         { t: "order", ctx: [["A", "陈天中学习怎么样？"], ["B", "＿＿。"]], parts: ["他|tā", "学习|xuéxí", "很|hěn", "好|hǎo"],
           en: "A: How is Chen Tianzhong doing in his studies? · B: He does very well in his studies.",
           why: "<span class=\"han\">他</span> + <span class=\"han\">学习很好</span>: his studies are a part of him, described by <span class=\"han\">很好</span>." },
         { t: "pick", say: "Which sentence is correct?", ctx: [], opts: ["弟弟手很小。", "弟弟很手小。", "弟弟手小很。"],
           en: "My younger brother has small hands.",
-          why: "Main subject, then the small subject <span class=\"han\">手</span>, then its predicate <span class=\"han\">很小</span>." },
+          why: "<span class=\"han\">弟弟</span> is the topic. The comment <span class=\"han\">手很小</span> says his hands are small." },
         { t: "order", ctx: [["A", "＿＿？"], ["B", "看见了，在桌子上。"]], parts: ["我的书包|wǒ de shūbāo", "你|nǐ", "看见|kànjiàn", "了|le", "吗|ma"],
           en: "A: Have you seen my schoolbag? · B: Yes, it's on the table.",
-          why: "The bag comes first as the main subject; <span class=\"han\">你看见了吗</span> is the subject-predicate phrase about it." },
+          why: "The bag comes first as the topic. The comment <span class=\"han\">你看见了吗</span> asks whether you saw it." },
         { t: "pick", ctx: [["A", "这件事谁知道？"], ["B", "这件事＿＿知道。"]], opts: ["他", "很", "的"],
           en: "A: Who knows about this? · B: He knows about this.",
-          why: "<span class=\"han\">他知道</span> is a subject + predicate. <span class=\"han\">他</span> is related to <span class=\"han\">这件事</span>: he is the one who knows it." },
+          why: "<span class=\"han\">这件事</span> is the topic. The comment <span class=\"han\">他知道</span> tells you who knows about it." },
         { t: "pick", ctx: [["A", "你妈妈身体好吗？"], ["B", "＿＿。"]], opts: ["她身体很好", "她很身体好", "身体她很好"],
           en: "A: Is your mum in good health? · B: She's in very good health.",
           why: "<span class=\"han\">她</span> + <span class=\"han\">身体很好</span>: <span class=\"han\">身体</span> is a part of her." }
       ]
     },
     {
-      id: "xuanze", zh: "选择问句", en: "还是: A or B?", short: "A还是B · 是A还是B", vis: "xuanze",
+      id: "xuanze", zh: "选择问句", en: "还是 to ask “A or B?”", short: "A还是B · 是A还是B", vis: "xuanze",
       formulas: [
         { cap: "basic structure", parts: [["（是）", ""], ["A", "f"], ["还是", "m"], ["B", "f"]] },
         { cap: "more choices", parts: [["A", "f"], ["、B", "f"], ["还是", "m"], ["C", "f"]] }
       ],
-      rule: "The conjunction <b class=\"han\">还是</b> is used in a <b>question</b> to offer a <b>choice</b>: <b class=\"han\">（是）A还是B</b>, “A or B?”.",
-      note: "<span class=\"han\">是</span> in front of A is optional: <span class=\"han\">是您准备考试还是我准备考试？</span> With more than two choices, list them with <span class=\"han\">、</span> and put <span class=\"han\">还是</span> before the last one: <span class=\"han\">打篮球、踢足球还是游泳？</span> This is the “or” <span class=\"han\">还是</span>, not the “had better” <span class=\"han\">还是……吧</span> from lesson 2.",
+      rule: "Put <span class=\"han\">还是</span> between options when you ask someone to choose. <span class=\"han\">你喝茶还是咖啡？</span> means “Would you like tea or coffee?”",
+      note: "You can put <span class=\"han\">是</span> before the first option. With three or more options, list the earlier ones with <span class=\"han\">、</span> and put <span class=\"han\">还是</span> before the last one.",
       steps: [
-        ["A 还是 B", "<span class=\"han\">我们什么时候去看电影？今天还是明天？</span> Today or tomorrow? <span class=\"han\">还是</span> sits between the two choices."],
-        ["是 A 还是 B", "<span class=\"han\">妈妈，是您准备考试还是我准备考试？</span> Mum, is it you or me preparing for the exam? <span class=\"han\">是</span> can go in front of A."],
-        ["More than two choices", "<span class=\"han\">你更喜欢打篮球、踢足球还是游泳？</span> List the choices with <span class=\"han\">、</span> and put <span class=\"han\">还是</span> before the last one."],
-        ["Answer with one", "<span class=\"han\">你吃饺子还是包子？——饺子。</span> The answer picks one of the choices."]
+        ["Put 还是 between choices", "<span class=\"han\">今天还是明天？</span> means “Today or tomorrow?”"],
+        ["Put 是 before the first choice", "<span class=\"han\">是今天还是明天？</span> asks the same question with <span class=\"han\">是</span> up front."],
+        ["Give more than two options", "In <span class=\"han\">打篮球、踢足球还是游泳？</span>, <span class=\"han\">还是</span> introduces the last choice."],
+        ["Pick one in the answer", "Answer <span class=\"han\">你吃饺子还是包子？</span> with <span class=\"han\">饺子</span> if you want dumplings."]
       ],
       examples: [
         { zh: "妈妈|māma · ， · 是|shì|m · 您|nín|f · 准备|zhǔnbèi · 考试|kǎoshì · 还是|háishi|m · 我|wǒ|f · 准备|zhǔnbèi · 考试|kǎoshì · ？", en: "Mum, is it you preparing for the exam, or me?", tag: "是 A 还是 B" },
@@ -1355,18 +1355,18 @@
       ]
     },
     {
-      id: "jiuyao", zh: "固定格式“要/快/快要/就要……了”", en: "快 / 快要 / 就要……了: about to happen", short: "快……了 · 快要……了 · 就要……了", vis: "jiuyao",
+      id: "jiuyao", zh: "固定格式“要/快/快要/就要……了”", en: "Saying something is about to happen", short: "快……了 · 快要……了 · 就要……了", vis: "jiuyao",
       formulas: [
         { cap: "about to happen", parts: [["要 / 快 / 快要", "m"], ["action", "f"], ["了", "m"]] },
         { cap: "with a time word", parts: [["time", "p"], ["就要", "m"], ["action", "f"], ["了", "m"]] }
       ],
-      rule: "<b class=\"han\">要……了</b>, <b class=\"han\">快……了</b>, <b class=\"han\">快要……了</b> and <b class=\"han\">就要……了</b> all say that something is <b>about to happen</b>: <span class=\"han\">火车快开了</span>.",
-      note: "If the sentence has a <b>time word</b>, such as <span class=\"han\">下星期</span>, <b class=\"han\">就要……了</b> is generally used: <span class=\"han\">我们下星期就要考试了</span>. The action goes between the two parts, and <span class=\"han\">了</span> closes the pattern.",
+      rule: "Put <span class=\"han\">要</span>, <span class=\"han\">快</span>, <span class=\"han\">快要</span> or <span class=\"han\">就要</span> before an action and <span class=\"han\">了</span> at the end to say it is coming up. <span class=\"han\">火车快开了</span> means “The train is about to leave.”",
+      note: "When you mention a specific time, <span class=\"han\">就要……了</span> is a natural choice. <span class=\"han\">我们下星期就要考试了</span> means “Our exam is coming up next week.”",
       steps: [
-        ["快……了", "<span class=\"han\">火车快开了。</span> The train is about to leave. <span class=\"han\">快</span> and <span class=\"han\">了</span> wrap the action."],
-        ["快要……了", "<span class=\"han\">饭菜快要做好了。</span> The food is nearly ready. <span class=\"han\">快要</span> works the same way."],
-        ["要……了", "<span class=\"han\">要下雨了。</span> It's going to rain. <span class=\"han\">要</span> alone also says it is about to happen."],
-        ["Time word: 就要……了", "<span class=\"han\">我们下星期就要考试了。</span> We have the exam next week. With a time word like <span class=\"han\">下星期</span>, use <span class=\"han\">就要</span>."]
+        ["Use 快……了", "<span class=\"han\">火车快开了。</span> means “The train is about to leave.”"],
+        ["Try 快要……了", "<span class=\"han\">饭菜快要做好了。</span> means “The food is nearly ready.”"],
+        ["Try 要……了", "<span class=\"han\">要下雨了。</span> means “It’s about to rain.”"],
+        ["Name a time with 就要……了", "<span class=\"han\">我们下星期就要考试了。</span> means “Our exam is coming up next week.”"]
       ],
       examples: [
         { zh: "饭菜|fàncài · 快要|kuài yào|m · 做好|zuòhǎo|f · 了|le|m · 。", en: "The food is nearly ready.", tag: "快要……了" },
@@ -1411,17 +1411,17 @@
   n: 11, zh: "我最喜欢吃中国菜", py: "Wǒ zuì xǐhuan chī Zhōngguó cài", en: "I like Chinese food the most",
   points: [
     {
-      id: "zhe1", zh: "动态助词“着”（1）", en: "着: an action or state keeps going", short: "坐着 · 门开着 · 没开着", vis: "zhe1",
+      id: "zhe1", zh: "动态助词“着”（1）", en: "着 to describe a continuing state", short: "坐着 · 门开着 · 没开着", vis: "zhe1",
       formulas: [
         { cap: "keeps going", parts: [["subject", ""], ["verb", "f"], ["着", "m"]] },
         { cap: "negative", parts: [["subject", ""], ["没（有）", "m"], ["verb", "f"], ["着", "m"]] }
       ],
-      rule: "Put the aspect particle <b class=\"han\">着</b> <b>right after a verb</b> to show that an action or a state <b>keeps going</b>: <span class=\"han\">教室的门开着</span>, “the classroom door is open”.",
-      note: "The negative puts <b class=\"han\">没（有）</b> <b>before the verb</b> and keeps <span class=\"han\">着</span>: <span class=\"han\">教室的门没开着</span>. In the textbook's dialogues the sentence often ends with <span class=\"han\">呢</span>: <span class=\"han\">别找了，我拿着呢</span>.",
+      rule: "Put <span class=\"han\">着</span> after a verb to describe a state that continues. <span class=\"han\">门开着</span> means “The door is open.” <span class=\"han\">他坐着</span> means “He’s sitting.”",
+      note: "To make this pattern negative, put <span class=\"han\">没（有）</span> before the verb and keep <span class=\"han\">着</span>. At the end, <span class=\"han\">呢</span> can draw attention to what is happening now: <span class=\"han\">我拿着呢</span> means “I’m holding it.”",
       steps: [
-        ["An action keeps going", "<span class=\"han\">那你在这儿坐着。</span> Then you sit here. <span class=\"han\">着</span> right after <span class=\"han\">坐</span>: stay sitting."],
-        ["A state stays the same", "<span class=\"han\">教室的门开着。</span> The classroom door is open. Someone opened it, and it stays open."],
-        ["Negative: 没（有） before the verb", "<span class=\"han\">教室的门没开着。</span> The classroom door isn't open. <span class=\"han\">没</span> goes before the verb; <span class=\"han\">着</span> stays."]
+        ["Describe a position", "<span class=\"han\">那你在这儿坐着。</span> means “Then stay here and sit.” <span class=\"han\">着</span> shows that the sitting continues."],
+        ["Describe a state", "<span class=\"han\">教室的门开着。</span> means “The classroom door is open.”"],
+        ["Make it negative", "<span class=\"han\">教室的门没开着。</span> means “The classroom door isn’t open.”"]
       ],
       examples: [
         { zh: "那|nà · 你|nǐ · 在这儿|zài zhèr · 坐|zuò|f · 着|zhe|m · 。", en: "Then you sit here.", tag: "action keeps going" },
@@ -1457,20 +1457,20 @@
       ]
     },
     {
-      id: "zhe2", zh: "动态助词“着”（2）", en: "着: the object comes after 着; three ways to ask", short: "穿着白色的裤子 · 拿没拿着", vis: "zhe2",
+      id: "zhe2", zh: "动态助词“着”（2）", en: "Using 着 with an object or in a question", short: "穿着白色的裤子 · 拿没拿着", vis: "zhe2",
       formulas: [
         { cap: "with an object", parts: [["subject", ""], ["verb", "f"], ["着", "m"], ["object", "p"]] },
         { cap: "ask", parts: [["… verb", ""], ["着", "m"], ["(object)", "p"], ["吗 / 没有", "f"]] },
         { cap: "ask: verb 没 verb", parts: [["verb", "f"], ["没", "m"], ["verb", "f"], ["着", "m"], ["(object)", "p"]] }
       ],
-      rule: "When a sentence with <b class=\"han\">着</b> has an object, the object goes <b>after 着</b>: <b class=\"han\">verb + 着 + object</b>, as in <span class=\"han\">她穿着白色的裤子</span>.",
-      note: "This continues <span class=\"han\">动态助词“着”（1）</span>: the negative is still <span class=\"han\">没</span> + verb + <span class=\"han\">着</span>, as in <span class=\"han\">陈天中没拿着咖啡</span>. There are three ways to ask: add <b class=\"han\">吗</b> at the end (<span class=\"han\">教室的门开着吗？</span>), add <b class=\"han\">没有</b> at the end (<span class=\"han\">白家月坐着没有？</span>), or use <b class=\"han\">verb + 没 + verb + 着</b> (<span class=\"han\">她拿没拿着手机？</span>).",
+      rule: "When the verb has an object in this pattern, put it after <span class=\"han\">着</span>. <span class=\"han\">她穿着白色的裤子</span> means “She’s wearing white trousers.”",
+      note: "You can ask a question by adding <span class=\"han\">吗</span> or <span class=\"han\">没有</span> at the end, or by using the repeated verb pattern <span class=\"han\">拿没拿着</span>. In a statement like <span class=\"han\">他没拿着咖啡</span>, <span class=\"han\">没</span> comes before the verb.",
       steps: [
-        ["Verb + 着 + object", "<span class=\"han\">她穿着白色的裤子。</span> She is wearing white trousers. The object comes after <span class=\"han\">着</span>."],
-        ["Negative with an object", "<span class=\"han\">陈天中没拿着咖啡。</span> Chen Tianzhong isn't holding a coffee. <span class=\"han\">没</span> before the verb, the object still after <span class=\"han\">着</span>."],
-        ["Ask with 吗", "<span class=\"han\">教室的门开着吗？</span> Is the classroom door open? Add <span class=\"han\">吗</span> at the end."],
-        ["Ask with 没有", "<span class=\"han\">白家月坐着没有？</span> Is Bai Jiayue sitting down? Add <span class=\"han\">没有</span> at the end."],
-        ["Ask with verb 没 verb 着", "<span class=\"han\">她拿没拿着手机？</span> Does she have her phone with her? Say the verb, <span class=\"han\">没</span>, the verb again, then <span class=\"han\">着</span>."]
+        ["Put the object after 着", "In <span class=\"han\">她穿着白色的裤子</span>, the trousers come after <span class=\"han\">穿着</span>."],
+        ["Put 没 before the verb", "<span class=\"han\">陈天中没拿着咖啡</span> means “Chen Tianzhong isn’t holding a coffee.”"],
+        ["Ask with 吗", "<span class=\"han\">教室的门开着吗？</span> means “Is the classroom door open?”"],
+        ["Ask with 没有", "<span class=\"han\">白家月坐着没有？</span> means “Is Bai Jiayue sitting?”"],
+        ["Ask with verb + 没 + verb", "<span class=\"han\">她拿没拿着手机？</span> means “Is she holding her phone?” <span class=\"han\">着</span> follows the second <span class=\"han\">拿</span>."]
       ],
       examples: [
         { zh: "她|tā · 穿|chuān|f · 着|zhe|m · 白色的裤子|báisè de kùzi|p · 。", en: "She is wearing white trousers.", tag: "verb + 着 + object" },
@@ -1510,18 +1510,18 @@
       ]
     },
     {
-      id: "zui", zh: "程度副词“最”", en: "最: the most, above all the others", short: "最高 · 最喜欢", vis: "zui",
+      id: "zui", zh: "程度副词“最”", en: "最 for “the most” or “the best”", short: "最高 · 最喜欢", vis: "zui",
       formulas: [
         { cap: "adjective", parts: [["subject", ""], ["最", "m"], ["adjective", "f"]] },
         { cap: "feeling verb", parts: [["subject", ""], ["最", "m"], ["喜欢 / 想 …", "f"], ["…", "p"]] },
         { cap: "after 得", parts: [["verb", ""], ["得", ""], ["最", "m"], ["adjective", "f"]] }
       ],
-      rule: "The adverb of degree <b class=\"han\">最</b> goes <b>before an adjective</b> or a <b>verb of feeling</b> such as <span class=\"han\">喜欢</span> or <span class=\"han\">想</span>. It says that a quality goes beyond <b>everyone or everything else</b> of the same kind: <span class=\"han\">在我们家，爸爸最高</span>.",
-      note: "<span class=\"han\">比</span> (比较句) compares two things; <span class=\"han\">最</span> puts one above its whole group, which can be named first: <span class=\"han\">在我们家</span>, <span class=\"han\">你们班</span>. <span class=\"han\">最</span> + adjective can also come after <span class=\"han\">得</span> (状态补语): <span class=\"han\">你们班谁说中文说得最好？</span>",
+      rule: "Put <span class=\"han\">最</span> before an adjective or a verb like <span class=\"han\">喜欢</span> to mark the highest degree. <span class=\"han\">在我们家，爸爸最高</span> means “In our family, Dad is the tallest.”",
+      note: "Say the group if it helps. It can also be understood from context, as in <span class=\"han\">我最喜欢吃中国菜</span>. A description such as <span class=\"han\">最好</span> can follow <span class=\"han\">得</span>: <span class=\"han\">说得最好</span> means “speaks the best.”",
       steps: [
-        ["最 + adjective", "<span class=\"han\">在我们家，爸爸最高。</span> In our family, Dad is the tallest. Taller than everyone else in the family."],
-        ["最 + verb of feeling", "<span class=\"han\">你最喜欢吃中国菜。</span> You like Chinese food the most. <span class=\"han\">最</span> goes before <span class=\"han\">喜欢</span>."],
-        ["最 after 得", "<span class=\"han\">你们班谁说中文说得最好？</span> Who in your class speaks Chinese best? <span class=\"han\">最</span> + adjective comes after <span class=\"han\">得</span>."]
+        ["Name the group and the quality", "<span class=\"han\">在我们家，爸爸最高。</span> means “In our family, Dad is the tallest.”"],
+        ["Say what you like most", "<span class=\"han\">你最喜欢吃中国菜。</span> means “You like Chinese food best.” <span class=\"han\">最</span> goes before <span class=\"han\">喜欢</span>."],
+        ["Use 最 after 得", "<span class=\"han\">你们班谁说中文说得最好？</span> means “Who in your class speaks Chinese best?”"]
       ],
       examples: [
         { zh: "你|nǐ · 最|zuì|m · 喜欢|xǐhuan|f · 吃中国菜|chī Zhōngguó cài · 。", en: "You like Chinese food the most.", tag: "feeling verb" },
@@ -1562,18 +1562,18 @@
   n: 12, zh: "这里比北京冷多了", py: "Zhèlǐ bǐ Běijīng lěng duō le", en: "It's much colder here than in Beijing",
   points: [
     {
-      id: "biduo", zh: "比较句（4）", en: "多了 / 得多: much more than", short: "冷多了 · 快得多", vis: "biduo",
+      id: "biduo", zh: "比较句（4）", en: "多了 and 得多 for a big difference", short: "冷多了 · 快得多", vis: "biduo",
       formulas: [
         { cap: "much more", parts: [["A", ""], ["比", "m"], ["B", ""], ["adjective", "f"], ["多了", "m"]] },
         { cap: "same meaning", parts: [["A", ""], ["比", "m"], ["B", ""], ["adjective", "f"], ["得多", "m"]] }
       ],
-      rule: "In a <b class=\"han\">比</b> sentence, put <b class=\"han\">多了</b> or <b class=\"han\">得多</b> <b>after the adjective</b> to say the difference is <b>big</b>: <b class=\"han\">A比B + adjective + 多了 / 得多</b>. <span class=\"han\">我这里比北京冷多了</span> means “it's much colder here than in Beijing”.",
-      note: "This builds on the plain <span class=\"han\">比</span> sentence from lesson 8 (<span class=\"han\">今天比昨天冷</span>). <b class=\"han\">多了</b> and <b class=\"han\">得多</b> do the same job, and both go <b>after</b> the adjective, never before it: <span class=\"han\">快得多</span>, <span class=\"han\">冷多了</span>.",
+      rule: "Put <span class=\"han\">多了</span> or <span class=\"han\">得多</span> after the adjective to show that the difference is large. <span class=\"han\">今天比昨天冷多了</span> means “It’s much colder today than yesterday.”",
+      note: "<span class=\"han\">今天比昨天冷得多</span> gives the same comparison. Both endings come directly after <span class=\"han\">冷</span>.",
       steps: [
-        ["A plain 比 sentence", "<span class=\"han\">我这里比北京冷。</span> It's colder here than in Beijing. It doesn't say by how much."],
-        ["Add 多了: much more", "<span class=\"han\">我这里比北京冷多了。</span> It's <b>much</b> colder here than in Beijing. <span class=\"han\">多了</span> goes right after the adjective."],
-        ["Or add 得多", "<span class=\"han\">坐飞机比坐火车快得多。</span> Flying is much faster than taking the train. <span class=\"han\">得多</span> also goes after the adjective."],
-        ["多了 and 得多 mean the same", "<span class=\"han\">他觉得红茶比绿茶好喝得多。</span> = <span class=\"han\">……好喝多了。</span> Either one says the gap is big."]
+        ["Start with the comparison", "<span class=\"han\">我这里比北京冷。</span> means “It’s colder here than in Beijing.”"],
+        ["Add 多了 after the adjective", "<span class=\"han\">我这里比北京冷多了。</span> means “It’s much colder here than in Beijing.”"],
+        ["Use 得多 for a large difference too", "<span class=\"han\">坐飞机比坐火车快得多。</span> means “Flying is much faster than taking the train.”"],
+        ["Try both in the same sentence", "<span class=\"han\">红茶比绿茶好喝得多</span> and <span class=\"han\">红茶比绿茶好喝多了</span> both say black tea tastes much better than green tea."]
       ],
       examples: [
         { zh: "我这里|wǒ zhèlǐ · 比|bǐ|m · 北京|Běijīng · 冷|lěng|f · 多了|duō le|m · 。", en: "It's much colder here than in Beijing.", tag: "多了" },
@@ -1608,18 +1608,18 @@
       ]
     },
     {
-      id: "bide", zh: "比较句（5）", en: "比 with 得: before or after the verb", short: "比我睡得晚 · 跑得比我快", vis: "bide",
+      id: "bide", zh: "比较句（5）", en: "比 before the verb or after 得", short: "比我睡得晚 · 跑得比我快", vis: "bide",
       formulas: [
         { cap: "比 before the verb", parts: [["A", ""], ["比", "m"], ["B", ""], ["verb", ""], ["得", "f"], ["adjective", ""]] },
         { cap: "比 after 得", parts: [["A", ""], ["verb", ""], ["得", "f"], ["比", "m"], ["B", ""], ["adjective", ""]] }
       ],
-      rule: "When the verb has a <b>complement of state</b> (<span class=\"han\">verb + 得 + adjective</span>), <b class=\"han\">比</b> + B can go <b>before the verb</b> or <b>after 得</b>: <span class=\"han\">妈妈比我睡得晚</span>, <span class=\"han\">李文跑得比白家月快</span>.",
-      note: "The complement of state is the <span class=\"han\">跑得快</span> pattern from lesson 7. Both positions of <span class=\"han\">比</span> are correct. What can't change is <span class=\"han\">得</span>: it still sits right after the verb, and the adjective still comes last.",
+      rule: "When you compare how two people do something, you can place <span class=\"han\">比</span> and the person you compare with before the verb or after <span class=\"han\">得</span>.",
+      note: "<span class=\"han\">妈妈比我睡得晚</span> and <span class=\"han\">妈妈睡得比我晚</span> both mean “Mum goes to bed later than I do.” In both, <span class=\"han\">得</span> follows <span class=\"han\">睡</span>.",
       steps: [
-        ["Verb + 得 + adjective", "<span class=\"han\">妈妈睡得晚。</span> Mum goes to bed late. This is the complement of state."],
-        ["比 + B before the verb", "<span class=\"han\">妈妈比我睡得晚。</span> Mum goes to bed later than me. <span class=\"han\">昨天比今天下得大。</span> It rained harder yesterday than today."],
-        ["Or 比 + B after 得", "<span class=\"han\">李文跑得比白家月快。</span> Li Wen runs faster than Bai Jiayue. 比 + B sits between 得 and the adjective."],
-        ["Both say the same", "<span class=\"han\">妈妈比我睡得晚</span> = <span class=\"han\">妈妈睡得比我晚</span>. Pick either one."]
+        ["Start with 得 and a description", "<span class=\"han\">妈妈睡得晚。</span> means “Mum goes to bed late.”"],
+        ["Put 比 before the verb", "In <span class=\"han\">妈妈比我睡得晚</span>, <span class=\"han\">比我</span> comes before <span class=\"han\">睡</span>."],
+        ["Or put 比 after 得", "In <span class=\"han\">李文跑得比白家月快</span>, <span class=\"han\">比白家月</span> comes between <span class=\"han\">得</span> and <span class=\"han\">快</span>."],
+        ["Compare the two orders", "<span class=\"han\">妈妈比我睡得晚</span> and <span class=\"han\">妈妈睡得比我晚</span> both mean “Mum goes to bed later than I do.”"]
       ],
       examples: [
         { zh: "昨天|zuótiān · 比|bǐ|m · 今天|jīntiān · 下|xià · 得|de|f · 大|dà · 。", en: "It rained harder yesterday than today.", tag: "比 before the verb" },
@@ -1657,19 +1657,19 @@
       ]
     },
     {
-      id: "biobj", zh: "比较句（6）", en: "比 with verb + object + 得", short: "汉字写得比… · 跑步跑得比…", vis: "biobj",
+      id: "biobj", zh: "比较句（6）", en: "Comparing actions with an object and 得", short: "汉字写得比… · 跑步跑得比…", vis: "biobj",
       formulas: [
         { cap: "object first", parts: [["A", ""], ["object", "p"], ["verb", ""], ["得", "m"], ["比", "m"], ["B", ""], ["adjective", "f"]] },
         { cap: "repeat the verb", parts: [["A", ""], ["verb + object", "p"], ["比", "m"], ["B", ""], ["verb", ""], ["得", "m"], ["adjective", "f"]] },
         { cap: "separable word", parts: [["A", ""], ["跑步", "p"], ["跑", "f"], ["得", "m"], ["比", "m"], ["B", ""], ["adjective", ""]] }
       ],
-      rule: "When the verb has <b>both an object and a complement of state</b>, you can <b>move the object to the front</b> (<span class=\"han\">白家月汉字写得比陈天中好</span>) or <b>repeat the verb</b> (<span class=\"han\">他踢足球比我踢得好</span>).",
-      note: "This is the same fix as in lesson 7 (<span class=\"han\">他篮球打得很好</span>, <span class=\"han\">打篮球打得很好</span>), now with <span class=\"han\">比</span> added. If the verb is a <b>separable word</b> such as <span class=\"han\">跑步</span>, repeat its verb part: <span class=\"han\">你跑步<b>跑</b>得比我快</span>.",
+      rule: "To compare how well two people do something with an object, you can put the object before the verb. <span class=\"han\">白家月汉字写得比陈天中好</span> means “Bai Jiayue writes Chinese characters better than Chen Tianzhong.”",
+      note: "You can also repeat the verb. In <span class=\"han\">他踢足球比我踢得好</span>, <span class=\"han\">踢足球</span> tells you the activity and the second <span class=\"han\">踢</span> takes <span class=\"han\">得好</span>. With <span class=\"han\">跑步</span>, repeat just <span class=\"han\">跑</span> in this form.",
       steps: [
-        ["The verb has an object", "<span class=\"han\">他踢足球踢得很好。</span> 得 can't follow the object, so the verb is said again."],
-        ["Move the object to the front", "<span class=\"han\">白家月汉字写得比陈天中好。</span> Bai Jiayue writes characters better than Chen Tianzhong. The verb is said once."],
-        ["Or repeat the verb", "<span class=\"han\">他踢足球比我踢得好。</span> He plays football better than me. The second <span class=\"han\">踢</span> takes 得."],
-        ["Separable words repeat the verb part", "<span class=\"han\">你跑步跑得比我快。</span> You run faster than me. <span class=\"han\">跑步</span>, then <span class=\"han\">跑</span> + 得."]
+        ["Find the verb and object", "In <span class=\"han\">他踢足球踢得很好</span>, <span class=\"han\">踢足球</span> tells you the activity and <span class=\"han\">踢得很好</span> tells you how well he plays."],
+        ["Put the object before the verb", "In <span class=\"han\">白家月汉字写得比陈天中好</span>, <span class=\"han\">汉字</span> comes before <span class=\"han\">写</span>."],
+        ["Or repeat the verb", "In <span class=\"han\">他踢足球比我踢得好</span>, the second <span class=\"han\">踢</span> takes <span class=\"han\">得好</span>."],
+        ["Repeat the verb part of 跑步", "In <span class=\"han\">你跑步跑得比我快</span>, repeat <span class=\"han\">跑</span> before <span class=\"han\">得</span>."]
       ],
       examples: [
         { zh: "你|nǐ · 跑步|pǎobù|p · 跑|pǎo|f · 得|de|m · 比|bǐ|m · 我|wǒ · 快|kuài · 。", en: "You run faster than me.", tag: "separable word" },
@@ -1712,17 +1712,17 @@
   n: 13, zh: "我们爱上中文课", py: "Wǒmen ài shàng Zhōngwén kè", en: "We love attending Chinese class",
   points: [
     {
-      id: "songgei", zh: "双宾语句（2）", en: "拿给 / 送给 / 卖给: give someone something", short: "送给她花 · 拿给我一杯水", vis: "songgei",
+      id: "songgei", zh: "双宾语句（2）", en: "Putting the recipient first with 拿给, 送给 and 卖给", short: "送给她花 · 拿给我一杯水", vis: "songgei",
       formulas: [
         { cap: "two objects", parts: [["拿 / 送 / 卖", ""], ["给", "m"], ["person", "p"], ["thing", "f"]] }
       ],
-      rule: "A <b>double-object sentence</b> has one verb with <b>two objects</b>. Usually the first object is a <b>person</b> and the second is a <b>thing</b>. In this lesson the verb is <b class=\"han\">拿</b>, <b class=\"han\">送</b> or <b class=\"han\">卖</b> followed by <b class=\"han\">给</b>: <span class=\"han\">她拿给我一杯水</span>.",
-      note: "<span class=\"han\">给</span> comes right after the verb, then the person, then the thing: <span class=\"han\">送给她花</span>, <span class=\"han\">卖给我一本中文书</span>. The thing often has a number and a measure word (<span class=\"han\">一杯水</span>, <span class=\"han\">一本中文书</span>), but it doesn't have to: <span class=\"han\">送给她花</span>.",
+      rule: "Put the recipient right after <span class=\"han\">拿给</span>, <span class=\"han\">送给</span> or <span class=\"han\">卖给</span>, then say what they receive. <span class=\"han\">她拿给我一杯水</span> means “She brought me a glass of water.”",
+      note: "In <span class=\"han\">送给她花</span>, <span class=\"han\">她</span> is the recipient and <span class=\"han\">花</span> is what she gets. You can name just the thing or include an amount, as in <span class=\"han\">一本中文书</span>.",
       steps: [
-        ["Person first, thing second", "<span class=\"han\">王老师喜欢花，就送给她花吧。</span> Teacher Wang likes flowers, so let's give her flowers. <span class=\"han\">她</span> is the person, <span class=\"han\">花</span> is the thing."],
-        ["拿给: bring someone something", "<span class=\"han\">她拿给我一杯水。</span> She brought me a glass of water."],
-        ["卖给: sell someone something", "<span class=\"han\">他卖给我一本中文书。</span> He sold me a Chinese book."],
-        ["给 sits right after the verb", "<span class=\"han\">爸爸送给我一个手机。</span> Verb + <span class=\"han\">给</span>, then the person, then the thing."]
+        ["Find the recipient and the thing", "In <span class=\"han\">送给她花</span>, she receives the flowers. <span class=\"han\">她</span> comes before <span class=\"han\">花</span>."],
+        ["Use 拿给 for bringing something", "<span class=\"han\">她拿给我一杯水。</span> means “She brought me a glass of water.”"],
+        ["Use 卖给 for selling something", "<span class=\"han\">他卖给我一本中文书。</span> means “He sold me a Chinese book.”"],
+        ["Keep the same order", "In <span class=\"han\">爸爸送给我一个手机</span>, <span class=\"han\">送给</span> is followed by <span class=\"han\">我</span> and then the phone."]
       ],
       examples: [
         { zh: "王老师|Wáng lǎoshī · 喜欢|xǐhuan · 花|huā · ， · 就|jiù · 送给|sòng gěi|m · 她|tā|p · 花|huā|f · 吧|ba · 。", en: "Teacher Wang likes flowers, so let's give her flowers.", tag: "送给" },
@@ -1761,17 +1761,17 @@
       ]
     },
     {
-      id: "binum", zh: "比较句（7）", en: "比 + amount: how much more", short: "大三岁 · 多了十个", vis: "binum",
+      id: "binum", zh: "比较句（7）", en: "Putting the size of the difference after the adjective", short: "大三岁 · 多了十个", vis: "binum",
       formulas: [
         { cap: "exact difference", parts: [["A", ""], ["比", "m"], ["B", ""], ["adjective", ""], ["number + measure word", "f"]] }
       ],
-      rule: "In a <b class=\"han\">比</b> sentence, put a <b>number + measure word</b> <b>after the adjective</b> to say exactly how big the difference is: <b>A 比 B + adjective + amount</b>, as in <span class=\"han\">姐姐比我大三岁</span>.",
-      note: "This builds on <span class=\"han\">比较句（1）</span>: <span class=\"han\">姐姐比我大</span> says who is older, and <span class=\"han\">三岁</span> after the adjective says by how much. The amount never goes before the adjective (<span class=\"han\">比我三岁大</span> ✗). The amount can be rough, too: <span class=\"han\">五个多小时</span> is “over five hours”. In <span class=\"han\">今天的词比昨天多了十个</span>, <span class=\"han\">了</span> follows the adjective.",
+      rule: "In a <span class=\"han\">比</span> sentence, put the amount after the adjective to say how big the difference is. <span class=\"han\">姐姐比我大三岁</span> means “My older sister is three years older than me.”",
+      note: "The amount can be exact, like <span class=\"han\">三岁</span>, or approximate, like <span class=\"han\">五个多小时</span>. In <span class=\"han\">比昨天多了十个</span>, the amount <span class=\"han\">十个</span> follows <span class=\"han\">多了</span>.",
       steps: [
-        ["A plain 比 sentence", "<span class=\"han\">姐姐比我大。</span> My older sister is older than me. It says who is older, not by how much."],
-        ["Amount after the adjective", "<span class=\"han\">姐姐比我大三岁。</span> She is three years older than me. <span class=\"han\">三岁</span> comes after <span class=\"han\">大</span>."],
-        ["Number + measure word", "<span class=\"han\">今天的词比昨天多了十个。</span> Today there are ten more new words than yesterday."],
-        ["A rough amount works too", "<span class=\"han\">坐飞机比坐火车快五个多小时。</span> Flying is over five hours faster than taking the train."]
+        ["Start with the comparison", "<span class=\"han\">姐姐比我大。</span> means “My older sister is older than me.”"],
+        ["Give the size of the difference", "<span class=\"han\">姐姐比我大三岁。</span> means “My older sister is three years older than me.”"],
+        ["Put the count after 多了", "<span class=\"han\">今天的词比昨天多了十个。</span> means “There are ten more words today than yesterday.”"],
+        ["Give an approximate difference", "<span class=\"han\">坐飞机比坐火车快五个多小时。</span> means “Flying saves over five hours compared with taking the train.”"]
       ],
       examples: [
         { zh: "今天的词|jīntiān de cí · 比|bǐ|m · 昨天|zuótiān · 多|duō · 了|le · 十个|shí ge|f · 。", en: "Today there are ten more new words than yesterday.", tag: "number + measure word" },
@@ -1806,17 +1806,17 @@
       ]
     },
     {
-      id: "bidian", zh: "比较句（8）", en: "比 + 一点儿 / 一些: a little more", short: "高一点儿 · 大一些", vis: "bidian",
+      id: "bidian", zh: "比较句（8）", en: "一点儿 and 一些 for a small difference", short: "高一点儿 · 大一些", vis: "bidian",
       formulas: [
         { cap: "small difference", parts: [["A", ""], ["比", "m"], ["B", ""], ["adjective", ""], ["一点儿 / 一些", "f"]] }
       ],
-      rule: "In a <b class=\"han\">比</b> sentence, put <b class=\"han\">一点儿</b> or <b class=\"han\">一些</b> <b>after the adjective</b> to say the difference is <b>small</b>: <b>A 比 B + adjective + 一点儿 / 一些</b>, as in <span class=\"han\">姐姐比我高一点儿</span>.",
-      note: "<span class=\"han\">一点儿</span> and <span class=\"han\">一些</span> take the same place as the exact amount in <span class=\"han\">比较句（7）</span>: after the adjective, never before it (<span class=\"han\">比我一点儿高</span> ✗). In conversation, A is often left out when it is clear: <span class=\"han\">比我们一起买的那个本子贵一点儿</span>.",
+      rule: "Put <span class=\"han\">一点儿</span> or <span class=\"han\">一些</span> after the adjective to mean “a little more.” <span class=\"han\">姐姐比我高一点儿</span> means “My older sister is a little taller than me.”",
+      note: "<span class=\"han\">那间教室比这间大一些</span> means “That classroom is a bit bigger than this one.” In conversation, you can leave out the thing you are describing if it is already clear.",
       steps: [
-        ["A plain 比 sentence", "<span class=\"han\">姐姐比我高。</span> My older sister is taller than me."],
-        ["一点儿 after the adjective", "<span class=\"han\">姐姐比我高一点儿。</span> She is a little taller than me. The difference isn't big."],
-        ["一些 works the same way", "<span class=\"han\">那间教室比这间大一些。</span> That classroom is a little bigger than this one."],
-        ["In conversation", "<span class=\"han\">比我们一起买的那个本子贵一点儿。</span> (It's) a bit more expensive than the notebook we bought together."]
+        ["Start with the comparison", "<span class=\"han\">姐姐比我高。</span> means “My older sister is taller than me.”"],
+        ["Add 一点儿", "<span class=\"han\">姐姐比我高一点儿。</span> means “My older sister is a little taller than me.”"],
+        ["Use 一些 in the same position", "<span class=\"han\">那间教室比这间大一些。</span> means “That classroom is a bit bigger than this one.”"],
+        ["Leave out what is already clear", "<span class=\"han\">比我们一起买的那个本子贵一点儿。</span> means “It’s a little more expensive than the notebook we bought together.”"]
       ],
       examples: [
         { zh: "比|bǐ|m · 我们一起买的那个本子|wǒmen yìqǐ mǎi de nàge běnzi · 贵|guì · 一点儿|yìdiǎnr|f · 。", en: "(It's) a bit more expensive than the notebook we bought together.", tag: "一点儿" },
@@ -1856,17 +1856,17 @@
   n: 14, zh: "一个人过年多没意思啊", py: "Yí ge rén guònián duō méi yìsi a", en: "It's boring to celebrate the Spring Festival alone",
   points: [
     {
-      id: "cunxian", zh: "存现句（2）", en: "Place + verb + 着: what is there", short: "楼下站着一个人 · 坐着", vis: "cunxian",
+      id: "cunxian", zh: "存现句（2）", en: "Using 着 to say what is in a place", short: "楼下站着一个人 · 坐着", vis: "cunxian",
       formulas: [
         { cap: "basic structure", parts: [["location", "p"], ["verb", ""], ["着", "m"], ["person / thing", "f"]] }
       ],
-      rule: "Put <b class=\"han\">着</b> after a verb to make an <b>existential sentence</b>: it says what is at a place. The <b>place</b> comes before the verb, and a <b>person or thing that isn't specific</b> usually comes after it: <span class=\"han\">你家楼下站着一个人。</span>",
-      note: "The structure is location + verb + <span class=\"han\">着</span> + person / thing. The part after <span class=\"han\">着</span> is usually not a specific person or thing: <span class=\"han\">一个人</span>, <span class=\"han\">一杯咖啡</span>, <span class=\"han\">不少学生</span>. In the textbook's examples the place ends in a word like <span class=\"han\">上 里 下</span>: <span class=\"han\">椅子上</span>, <span class=\"han\">手里</span>, <span class=\"han\">楼下</span>. This is the same <span class=\"han\">着</span> as in lesson 11.",
+      rule: "Start with the place, then use a verb with <span class=\"han\">着</span> to say who or what is there. <span class=\"han\">椅子上坐着一个人</span> means “Someone is sitting on the chair.”",
+      note: "The person or thing usually comes last and is often being introduced, as in <span class=\"han\">一个人</span> or <span class=\"han\">不少学生</span>. The verb describes the position or state, such as sitting or standing.",
       steps: [
-        ["Start with the place", "<span class=\"han\">你家楼下……</span> Downstairs at your place… The sentence opens with where it is."],
-        ["Verb + 着", "<span class=\"han\">爸爸手里拿着……</span> Dad is holding… <span class=\"han\">着</span> goes right after the verb."],
-        ["Then someone or something, not specific", "<span class=\"han\">那间教室里坐着不少学生。</span> Quite a few students are sitting in that classroom. Who or what is there comes last."],
-        ["Location + verb + 着 + person / thing", "<span class=\"han\">天中，你的椅子上坐着一个人，你认识他吗？</span> Tianzhong, someone is sitting on your chair. Do you know him?"]
+        ["Start with the place", "<span class=\"han\">你家楼下</span> tells you the scene is downstairs at your place."],
+        ["Describe the position or state", "In <span class=\"han\">爸爸手里拿着</span>, <span class=\"han\">拿着</span> tells you Dad is holding something."],
+        ["Introduce who or what is there", "<span class=\"han\">那间教室里坐着不少学生。</span> means “Quite a few students are sitting in that classroom.”"],
+        ["Read the full pattern", "In <span class=\"han\">你的椅子上坐着一个人</span>, the chair is the place, <span class=\"han\">坐着</span> describes the position, and <span class=\"han\">一个人</span> says who is there."]
       ],
       examples: [
         { zh: "你家楼下|nǐ jiā lóuxià|p · 站|zhàn · 着|zhe|m · 一|yí|n · 个|ge|w · 人|rén|f · 。", en: "Someone is standing downstairs at your place.", tag: "站着" },
@@ -1905,18 +1905,18 @@
       ]
     },
     {
-      id: "duoexcl", zh: "程度副词“多”", en: "多 in an exclamation: how …!", short: "多好啊 · 多没意思啊", vis: "duoexcl",
+      id: "duoexcl", zh: "程度副词“多”", en: "多 in exclamations", short: "多好啊 · 多没意思啊", vis: "duoexcl",
       formulas: [
-        { cap: "exclamation", parts: [["多", "m"], ["adjective", "f"], ["啊！", ""]] },
-        { cap: "with a subject", parts: [["subject", ""], ["多", "m"], ["adjective phrase", "f"], ["啊！", ""]] }
+        { cap: "exclamation", parts: [["多", "m"], ["adjective", "f"], ["（啊）！", ""]] },
+        { cap: "with a subject", parts: [["subject", ""], ["多", "m"], ["adjective phrase", "f"], ["（啊）！", ""]] }
       ],
-      rule: "In an <b>exclamation</b>, <b class=\"han\">多</b> goes before an adjective and shows a <b>very high degree</b>, like English “how …!” or “so …!”: <span class=\"han\">多好看啊！</span>",
-      note: "In the textbook's examples the sentence ends with <span class=\"han\">啊</span> and an exclamation mark. The part after <span class=\"han\">多</span> can be a phrase, even a negative one: <span class=\"han\">多没意思啊</span>. This is not the <span class=\"han\">多</span> of lesson 2 (<span class=\"han\">二十多</span>, “a bit more than”).",
+      rule: "Put <span class=\"han\">多</span> before a description to express a strong reaction. <span class=\"han\">多好看啊！</span> means “How nice it looks!”",
+      note: "You can use a longer description such as <span class=\"han\">多没意思啊！</span> (“How boring!”). <span class=\"han\">啊</span> often comes at the end of the exclamation.",
       steps: [
-        ["多 + adjective + 啊!", "<span class=\"han\">多好看啊！</span> How nice it looks! 多 makes the degree very high."],
-        ["A phrase fits too", "<span class=\"han\">你一个人在这儿多没意思啊！</span> It's so boring for you here on your own! Even <span class=\"han\">没意思</span> can follow 多."],
-        ["Judging an action", "<span class=\"han\">我们一起去多好啊！</span> How great if we went together! The subject can be a whole action."],
-        ["In conversation", "<span class=\"han\">别买了，这块手表多贵啊！</span> Don't buy it, this watch is so expensive!"]
+        ["React with 多", "<span class=\"han\">多好看啊！</span> means “How nice it looks!”"],
+        ["Use a longer description", "<span class=\"han\">你一个人在这儿多没意思啊！</span> means “It’s so boring for you here on your own!”"],
+        ["React to an idea", "<span class=\"han\">我们一起去多好啊！</span> means “How nice it would be to go together!”"],
+        ["Use it in conversation", "<span class=\"han\">别买了，这块手表多贵啊！</span> means “Don’t buy it. This watch is so expensive!”"]
       ],
       examples: [
         { zh: "你|nǐ · 一个人|yí ge rén · 在这儿|zài zhèr · 多|duō|m · 没意思|méi yìsi|f · 啊|a · ！", en: "It's so boring for you to be here on your own!", tag: "多没意思" },
@@ -1955,20 +1955,21 @@
       ]
     },
     {
-      id: "fuhequ", zh: "复合趋向补语", en: "Verb + 上 / 下 / 进 … + 来 / 去: compound direction", short: "走上去 · 拿出来 · 站起来", vis: "fuhequ",
+      id: "fuhequ", zh: "复合趋向补语", en: "Combining direction words with 来 and 去", short: "走上去 · 拿出来 · 站起来", vis: "fuhequ",
       formulas: [
         { cap: "compound direction", parts: [["verb", ""], ["上 下 进 出 回 过", "f"], ["来 / 去", "m"]] },
         { cap: "place", parts: [["verb", ""], ["direction", "f"], ["place", "p"], ["来 / 去", "m"]] },
-        { cap: "thing", parts: [["verb", ""], ["direction", "f"], ["thing", "p"], ["来 / 去", "m"], ["thing", "p"]] }
+        { cap: "thing before", parts: [["verb", ""], ["direction", "f"], ["thing", "p"], ["来 / 去", "m"]] },
+        { cap: "thing after", parts: [["verb", ""], ["direction", "f"], ["来 / 去", "m"], ["thing", "p"]] }
       ],
-      rule: "Join <span class=\"han\">上 下 进 出 回 过</span> with <span class=\"han\">来 / 去</span>, or use <span class=\"han\">起来</span>, and put it <b>after a verb</b>. This <b>compound complement of direction</b> shows which way the action goes: <span class=\"han\">跑上来</span>, <span class=\"han\">走上去</span>, <span class=\"han\">站起来</span>.",
-      note: "It builds on lesson 5: <span class=\"han\">来</span> still moves toward the speaker and <span class=\"han\">去</span> away. When the verb has an object: a <b>place</b> goes <b>before</b> <span class=\"han\">来 / 去</span> (<span class=\"han\">走出教室去了</span>); a <b>thing</b> can go <b>before or after</b> it (<span class=\"han\">买回一些菜来</span>, <span class=\"han\">找出来一个本子</span>).",
+      rule: "Use two direction words after a verb to show both the path and the point of view. In <span class=\"han\">跑上来</span>, <span class=\"han\">上</span> shows upward movement and <span class=\"han\">来</span> shows movement towards the point of view.",
+      note: "A place goes before <span class=\"han\">来</span> or <span class=\"han\">去</span>, as in <span class=\"han\">走出教室去</span>. A thing can appear before or after, as in <span class=\"han\">买回一些菜来</span> and <span class=\"han\">找出来一个本子</span>. <span class=\"han\">站起来</span> means “stand up.”",
       steps: [
-        ["Verb + direction + 来 / 去", "<span class=\"han\">她经常跑上来找我玩。</span> She often runs up to play with me. 跑, then 上, then 来."],
-        ["来 or 去: toward or away", "<span class=\"han\">楼不高，我们走上去吧。</span> The building isn't tall, let's walk up. Going up moves away from where we are now."],
-        ["起来", "<span class=\"han\">一听到老师叫他的名字，他就站起来了。</span> As soon as he heard the teacher call his name, he stood up."],
-        ["A place goes before 来 / 去", "<span class=\"han\">同学们都走出教室去了。</span> The students have all walked out of the classroom."],
-        ["A thing can go either side", "<span class=\"han\">妈妈让我买回一些菜来。</span> or <span class=\"han\">白家月从书包里找出来一个漂亮的本子。</span> The thing can come before or after 来."]
+        ["Put two directions after the verb", "In <span class=\"han\">跑上来</span>, <span class=\"han\">跑</span> is the action, <span class=\"han\">上</span> is the path, and <span class=\"han\">来</span> points towards the speaker in this example."],
+        ["Use 去 to move away", "<span class=\"han\">我们走上去吧。</span> means “Let’s walk up.” The movement is away from where the speakers are now."],
+        ["Use 起来 for getting up", "<span class=\"han\">他就站起来了。</span> means “He stood up right away.”"],
+        ["Put a place before 来 or 去", "In <span class=\"han\">走出教室去了</span>, <span class=\"han\">教室</span> goes between <span class=\"han\">出</span> and <span class=\"han\">去</span>."],
+        ["Place a thing on either side", "In <span class=\"han\">买回一些菜来</span>, the vegetables come before <span class=\"han\">来</span>. In <span class=\"han\">找出来一个本子</span>, the notebook comes after <span class=\"han\">来</span>."]
       ],
       examples: [
         { zh: "她|tā · 经常|jīngcháng · 跑|pǎo · 上|shàng|f · 来|lái|m · 找|zhǎo · 我|wǒ · 玩|wán · 。", en: "She often runs up to play with me.", tag: "toward me" },
@@ -2015,18 +2016,18 @@
   n: 15, zh: "我想再去一次中国", py: "Wǒ xiǎng zài qù yí cì Zhōngguó", en: "I want to go to China again",
   points: [
     {
-      id: "cishu1", zh: "动量补语（1）", en: "Verb + 一次: how many times", short: "去过一次 · 见了两次", vis: "cishu1",
+      id: "cishu1", zh: "动量补语（1）", en: "Counting how many times with 次", short: "去过一次 · 见了两次", vis: "cishu1",
       formulas: [
         { cap: "how many times", parts: [["verb", ""], ["number + 次", "f"]] },
         { cap: "place / name after", parts: [["verb", ""], ["number + 次", "f"], ["place / name", "p"]] },
         { cap: "place / name before", parts: [["verb", ""], ["place / name", "p"], ["number + 次", "f"]] }
       ],
-      rule: "<b class=\"han\">number + 次</b> goes <b>after the verb</b> and says <b>how many times</b> an action happens: <span class=\"han\">去过一次</span>, <span class=\"han\">见了两次</span>.",
-      note: "If the verb also has an object that is a <b>person's name</b> or a <b>place name</b>, it can go <b>before or after</b> the <span class=\"han\">次</span> phrase: <span class=\"han\">安妮去过一次北京</span> = <span class=\"han\">安妮去过北京一次</span>, and <span class=\"han\">李文见了杨同乐两次</span> = <span class=\"han\">李文见了两次杨同乐</span>.",
+      rule: "Use a number plus <span class=\"han\">次</span> to count occurrences. The count often follows the verb and any <span class=\"han\">了</span> or <span class=\"han\">过</span> attached to it: <span class=\"han\">见了两次</span> means “met twice,” and <span class=\"han\">去过一次</span> means “have been once.”",
+      note: "With some names and place names, both orders work. <span class=\"han\">去过一次北京</span> and <span class=\"han\">去过北京一次</span> both mean “have been to Beijing once.”",
       steps: [
-        ["Verb + number + 次", "<span class=\"han\">我想去中国，虽然去过一次，但是很想再去一次。</span> <span class=\"han\">一次</span> comes right after the verb and counts the times."],
-        ["A place name: either side", "<span class=\"han\">安妮去过一次北京。</span> = <span class=\"han\">安妮去过北京一次。</span> A place name can go after or before <span class=\"han\">一次</span>."],
-        ["A person's name: either side", "<span class=\"han\">李文见了杨同乐两次。</span> = <span class=\"han\">李文见了两次杨同乐。</span> A person's name works the same way."]
+        ["Count the occurrences", "In <span class=\"han\">去过一次</span>, <span class=\"han\">一次</span> tells you the person has been there once."],
+        ["Try two orders with a place name", "<span class=\"han\">安妮去过一次北京</span> and <span class=\"han\">安妮去过北京一次</span> both mean “Annie has been to Beijing once.”"],
+        ["Try two orders with a person’s name", "<span class=\"han\">李文见了杨同乐两次</span> and <span class=\"han\">李文见了两次杨同乐</span> both say Li Wen met Yang Tongle twice."]
       ],
       examples: [
         { zh: "我|wǒ · 想|xiǎng · 去|qù · 中国|Zhōngguó · ， · 虽然|suīrán · 去过|qùguo · 一次|yí cì|f · ， · 但是|dànshì · 很|hěn · 想|xiǎng · 再|zài · 去|qù · 一次|yí cì|f · 。", en: "I want to go to China. I've been once, but I really want to go again.", tag: "verb + 一次" },
@@ -2049,7 +2050,7 @@
           why: "<span class=\"han\">吃过<b>一次</b></span>: the number comes first, then <span class=\"han\">次</span>, right after the verb." },
         { t: "pick", say: "李文见了杨同乐两次。 Which other order is also correct?", ctx: [], opts: ["李文见了两次杨同乐。", "李文两次见了杨同乐。", "李文见两次了杨同乐。"],
           en: "Li Wen met Yang Tongle twice.",
-          why: "杨同乐 is a person's name, so it can go before or after <span class=\"han\">两次</span>. The <span class=\"han\">次</span> phrase always stays after the verb and <span class=\"han\">了</span>." },
+          why: "杨同乐 is a person's name, so it can go before or after <span class=\"han\">两次</span>. In both orders here, <span class=\"han\">两次</span> comes after <span class=\"han\">见了</span>." },
         { t: "order", ctx: [["A", "你去过中国吗？"], ["B", "去过一次，＿＿。"]], parts: ["我|wǒ", "很|hěn", "想|xiǎng", "再|zài", "去|qù", "一次|yí cì"],
           en: "A: Have you been to China? · B: Once, and I really want to go again.",
           why: "<span class=\"han\">我很想再去<b>一次</b></span>: <span class=\"han\">一次</span> goes after the verb <span class=\"han\">去</span>." },
@@ -2062,17 +2063,17 @@
       ]
     },
     {
-      id: "cishu2", zh: "动量补语（2）", en: "次 + object: where the object goes", short: "吃一次烤鸭 · 找他一次", vis: "cishu2",
+      id: "cishu2", zh: "动量补语（2）", en: "Where the object goes when you count with 次", short: "吃一次烤鸭 · 找他一次", vis: "cishu2",
       formulas: [
-        { cap: "thing", parts: [["verb", ""], ["number + 次", "f"], ["thing", "p"]] },
+        { cap: "thing", parts: [["verb", ""], ["number + 次", "f"], ["noun object", "p"]] },
         { cap: "pronoun", parts: [["verb", ""], ["pronoun", "p"], ["number + 次", "f"]] }
       ],
-      rule: "When a verb has both a <span class=\"han\">次</span> phrase and an object, a <b>thing</b> usually goes <b>after</b> the <span class=\"han\">次</span> phrase (<span class=\"han\">吃一次烤鸭</span>), and a <b>pronoun</b> goes <b>before</b> it (<span class=\"han\">找他一次</span>).",
-      note: "<span class=\"han\">这儿</span> and <span class=\"han\">那儿</span> are pronouns too, so they go before: <span class=\"han\">安妮来过这儿两次</span>. Names and places can go on either side (see 动量补语（1）). The object goes in the same places as with the how-long complement in lesson 9: <span class=\"han\">看了一个晚上电视</span>, <span class=\"han\">等了她一个小时</span>.",
+      rule: "A noun like <span class=\"han\">电话</span> usually follows the count: <span class=\"han\">打两次电话</span> means “make two phone calls.” A personal pronoun normally comes before the count: <span class=\"han\">找他一次</span> means “go and see him once.”",
+      note: "Place words like <span class=\"han\">这儿</span> and <span class=\"han\">那儿</span> normally come before the count too: <span class=\"han\">来过这儿两次</span>. Place names like <span class=\"han\">北京</span> can appear on either side in examples from this lesson.",
       steps: [
-        ["A thing goes after", "<span class=\"han\">因为我想再吃一次烤鸭，再喝一次奶茶。</span> 烤鸭 and 奶茶 are things, so they come after <span class=\"han\">一次</span>."],
-        ["A pronoun goes before", "<span class=\"han\">我想找他一次。</span> <span class=\"han\">他</span> is a pronoun, so it comes before <span class=\"han\">一次</span>."],
-        ["这儿 is a pronoun too", "<span class=\"han\">安妮来过这儿两次。</span> <span class=\"han\">这儿</span> goes before <span class=\"han\">两次</span>, like any pronoun."]
+        ["Put a noun like 烤鸭 after the count", "<span class=\"han\">再吃一次烤鸭</span> means “have roast duck one more time.”"],
+        ["Put a personal pronoun before the count", "In <span class=\"han\">找他一次</span>, <span class=\"han\">他</span> comes before <span class=\"han\">一次</span>."],
+        ["Put 这儿 before the count", "In <span class=\"han\">安妮来过这儿两次</span>, <span class=\"han\">这儿</span> comes before <span class=\"han\">两次</span>. It means “Annie has been here twice.”"]
       ],
       examples: [
         { zh: "因为|yīnwèi · 我|wǒ · 想|xiǎng · 再|zài · 吃|chī · 一次|yí cì|f · 烤鸭|kǎoyā|p · ， · 再|zài · 喝|hē · 一次|yí cì|f · 奶茶|nǎichá|p · 。", en: "Because I want to have roast duck and bubble tea once more.", tag: "thing after" },
@@ -2100,7 +2101,7 @@
           why: "<span class=\"han\">他</span> is a pronoun, so it goes before the <span class=\"han\">次</span> phrase: <span class=\"han\">找他一次</span>." },
         { t: "pick", say: "Which sentence is correct?", ctx: [], opts: ["安妮来过这儿两次。", "安妮来过两次这儿。", "安妮两次来过这儿。"],
           en: "Annie has been here twice.",
-          why: "<span class=\"han\">这儿</span> is a pronoun, so it goes before <span class=\"han\">两次</span>." },
+          why: "<span class=\"han\">这儿</span> is a place word and comes before <span class=\"han\">两次</span>." },
         { t: "order", ctx: [["A", "你喝过奶茶吗？"], ["B", "＿＿，很好喝。"]], parts: ["我|wǒ", "喝过|hēguo", "两次|liǎng cì", "奶茶|nǎichá"],
           en: "A: Have you had bubble tea? · B: I've had bubble tea twice. It's very nice.",
           why: "奶茶 is a thing, so it goes after the <span class=\"han\">次</span> phrase: <span class=\"han\">喝过两次奶茶</span>." },
@@ -2110,18 +2111,18 @@
       ]
     },
     {
-      id: "youshu", zh: "“有”字句（2）", en: "有 + amount: reaching a number", short: "有10岁 · 有一年", vis: "youshu",
+      id: "youshu", zh: "“有”字句（2）", en: "有 to ask about an amount or say how long it has been", short: "有10岁 · 有一年", vis: "youshu",
       formulas: [
         { cap: "reach an amount", parts: [["subject", ""], ["有", "m"], ["number + measure word", "f"]] },
         { cap: "ask", parts: [["subject", ""], ["有", "m"], ["number + measure word", "f"], ["吗", ""]] },
         { cap: "this long without", parts: [["subject", ""], ["有", "m"], ["time", "f"], ["没 + verb", "p"], ["了", ""]] }
       ],
-      rule: "<b class=\"han\">有 + number + measure word</b> says that something <b>reaches a certain amount</b>: <span class=\"han\">你女儿今年有10岁了吗？</span> Has your daughter reached ten this year?",
-      note: "It is used for ages, prices and lengths of time. The textbook's examples include <span class=\"han\">有</span> + a length of time + <span class=\"han\">没</span> + verb + <span class=\"han\">了</span>, for something not done for that long: <span class=\"han\">我有一个月没给家里打电话了</span>. When the amount isn't reached, the short answer is <span class=\"han\">没有</span>.",
+      rule: "Use <span class=\"han\">有</span> with an amount to ask whether something reaches that number. <span class=\"han\">你女儿今年有10岁了吗？</span> means “Has your daughter turned ten yet?”",
+      note: "If the amount has not been reached, you can answer <span class=\"han\">没有</span>. With a length of time followed by <span class=\"han\">没</span> and a verb, <span class=\"han\">有</span> can say how long something hasn’t happened. <span class=\"han\">我有一个月没给家里打电话了</span> means “It’s been a month since I last called home.”",
       steps: [
-        ["有 + number + measure word", "<span class=\"han\">你女儿今年有10岁了吗？</span> <span class=\"han\">有10岁</span> means “has reached ten”."],
-        ["Ages and prices", "<span class=\"han\">飞北京的机票有8000块钱吗？</span> — <span class=\"han\">没有，现在机票便宜。</span> If the amount isn't reached, answer <span class=\"han\">没有</span>."],
-        ["有 + time + 没 + verb", "<span class=\"han\">你有一年没回国了吧？</span> A whole year has gone by without going home. <span class=\"han\">我有一个月没给家里打电话了。</span>"]
+        ["Use 有 to ask if an age has been reached", "<span class=\"han\">你女儿今年有10岁了吗？</span> means “Has your daughter turned ten yet?”"],
+        ["Use 有 to ask about a price", "<span class=\"han\">飞北京的机票有8000块钱吗？</span> means “Does a plane ticket to Beijing cost as much as 8,000 yuan?” Answer <span class=\"han\">没有</span> if it costs less."],
+        ["Say how long it has been since something happened", "<span class=\"han\">我有一个月没给家里打电话了。</span> means “It’s been a month since I last called home.”"]
       ],
       examples: [
         { zh: "你|nǐ · 有|yǒu|m · 一年|yì nián|f · 没|méi · 回国|huí guó · 了|le · 吧|ba · ？", en: "It must be a year since you went back to your home country?", tag: "time" },

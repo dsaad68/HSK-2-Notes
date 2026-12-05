@@ -118,7 +118,7 @@
   VIS.ba = () => {
     const ENDS = [
       { zh: "", py: "", p: "。", x: 1, lab: "I know", en: "Chen Tianzhong is from Thailand." },
-      { zh: "吗", py: "ma", p: "？", x: 0.08, lab: "No idea", en: "Is Chen Tianzhong from Thailand?" },
+      { zh: "吗", py: "ma", p: "？", x: 0.08, lab: "Ask a question", en: "Is Chen Tianzhong from Thailand?" },
       { zh: "吧", py: "ba", p: "？", x: 0.74, lab: "I think so", en: "Chen Tianzhong is from Thailand, right?" }
     ];
     const el = html(`<div class="gv gv-ba">
@@ -126,7 +126,7 @@
       <p class="gv-en"></p>
       <div class="gv-meter" aria-hidden="true">
         <div class="gv-track"><i class="gv-fill"></i><span class="gv-dot"><b></b></span></div>
-        <div class="gv-scale"><span>no idea</span><span>sure</span></div>
+        <div class="gv-scale"><span>ask</span><span>state</span></div>
       </div>
       ${switchRow(["<span class=\"han\">。</span> say it", "<span class=\"han\">吗？</span> ask", "<span class=\"han\">吧？</span> guess"])}
     </div>`);
@@ -391,16 +391,16 @@
     };
     const el = html(`<div class="gv gv-duo">
       <div class="gv-row" data-k="0">
-        <span class="gv-rule">Round ten <small>number + 多 + measure</small></span>
+        <span class="gv-rule">Rough count <small>number + 多 + measure</small></span>
         ${line("20", "30", 10, "21 … 29")}
         <div class="g-sent">${T("二十", "èrshí", "n")}${T("多", "duō", "m", "gv-duo g-fold")}${T("个", "ge", "w")}${T("学生", "xuésheng")}</div>
         <p class="gv-en"><span class="a">20 students</span><span class="b">twenty-odd students</span></p>
       </div>
       <div class="gv-row" data-k="1">
-        <span class="gv-rule">Other number <small>number + measure + 多</small></span>
+        <span class="gv-rule">Part of another unit <small>number + measure + 多</small></span>
         ${line("5", "6", 10, "5.1 … 5.9")}
         <div class="g-sent">${T("五", "wǔ", "n")}${T("块", "kuài", "w")}${T("多", "duō", "m", "gv-duo g-fold")}${T("钱", "qián")}</div>
-        <p class="gv-en"><span class="a">5 kuai</span><span class="b">just over 5 kuai</span></p>
+        <p class="gv-en"><span class="a">5 yuan</span><span class="b">just over 5 yuan</span></p>
       </div>
     </div>`);
     const rows = $$(".gv-row", el);
@@ -634,14 +634,14 @@
     { rule: "One syllable", small: "A了A", a: "look", b: "took a look", chips: [["看", "kàn"], ["了", "le", "m", "", 1], ["看", "kàn", "f", "", 1]] },
     { rule: "Two syllables", small: "AB了一下", a: "rest", b: "had a short rest", chips: [["休息", "xiūxi"], ["了", "le", "m", "", 1], ["一下", "yíxià", "f", "", 1]] },
     { rule: "Separable word", small: "A了AB", a: "help", b: "helped out a bit", chips: [["帮", "bāng"], ["了", "le", "m", "", 1], ["帮", "bāng", "f", "", 1], ["忙", "máng"]] }
-  ], "It already happened: <span class=\"han\">了</span> goes in the middle");
+  ], "Ways to say you did something briefly");
 
   /* 过 — an experience in the past; 没 keeps 过; three ways to ask */
   VIS.guo = () => {
     const HER = ["她", "tā"], YOU = ["你", "nǐ"];
     const FORMS = [
       { lab: "action", who: HER, en: "She's going to China.", sub: "Just the verb. Nothing says it already happened.", on: {}, p: "。", bar: 0, step: 1 },
-      { lab: "+ 过", who: HER, en: "She <b>has been</b> to China.", sub: "<span class=\"han\">过</span> right after the verb: it happened once, and it's over.", on: { guo: 1 }, p: "。", bar: 1, step: 2 },
+      { lab: "+ 过", who: HER, en: "She <b>has been</b> to China.", sub: "<span class=\"han\">过</span> right after the verb: she has had this experience before.", on: { guo: 1 }, p: "。", bar: 1, step: 2 },
       { lab: "没", who: HER, en: "She has <b>never</b> been to China.", sub: "<span class=\"han\">没</span> goes before the verb, and <span class=\"han\">过</span> stays.", on: { neg: 1, guo: 1 }, p: "。", bar: 0, step: 3 },
       { lab: "…吗？", who: YOU, en: "Have you been to China?", sub: "Ask 1: add <span class=\"han\">吗</span> at the end.", on: { guo: 1, q: 1 }, q: ["吗", "ma"], p: "？", bar: 2, step: 4 },
       { lab: "…没有？", who: YOU, en: "Have you been to China?", sub: "Ask 2: add <span class=\"han\">没有</span> at the end.", on: { guo: 1, q: 1 }, q: ["没有", "méiyǒu"], p: "？", bar: 2, step: 4 },
@@ -882,10 +882,10 @@
     ],
     forms: [
       { lab: "大", step: 1, on: "pre a1 de n", p: "。", en: "I'll buy her another <b>big</b> birthday cake.", sub: "One syllable: <b>A</b>." },
-      { lab: "大大的", step: 2, on: "pre a1 a2 de n", flag: { a2: "AA" }, p: "。", en: "I'll buy her another nice <b>big</b> birthday cake.", sub: "Say it twice: <span class=\"han\">大 → 大大</span>. Stronger, and warmer." },
+      { lab: "大大的", step: 2, on: "pre a1 a2 de n", flag: { a2: "AA" }, p: "。", en: "I'll buy her another nice <b>big</b> birthday cake.", sub: "Say it twice: <span class=\"han\">大 → 大大</span>. The repetition makes the description more vivid." },
       { lab: "漂亮", step: 3, on: "pre a1 b1 de n", set: { pre: ["她是个", "tā shì ge"], a1: ["漂", "piào"], b1: ["亮", "liang"], n: ["女孩", "nǚhái"] }, flag: { a1: "A", b1: "B" }, p: "。", en: "She is a <b>pretty</b> girl.", sub: "Two syllables: <b>AB</b>." },
       { lab: "漂漂亮亮的", step: 4, on: "pre a1 a2 b1 b2 de n", set: { pre: ["她是个", "tā shì ge"], a1: ["漂", "piào"], a2: ["漂", "piào"], n: ["女孩", "nǚhái"] }, flag: { a2: "AA", b2: "BB" }, p: "。", en: "She is a lovely, <b>truly pretty</b> girl.", sub: "Double both: <span class=\"han\">漂亮 → 漂漂亮亮</span>." },
-      { lab: "小小的猫", step: 5, on: "pre a1 a2 de n", set: { pre: ["这是只", "zhè shì zhī"], a1: ["小", "xiǎo"], a2: ["小", "xiǎo"], n: ["猫", "māo"] }, flag: { a2: "AA" }, p: "。", en: "What a <b>tiny</b> cat, so sweet!", sub: "Doubling often carries <b>fondness</b>: you like what you describe." }
+      { lab: "小小的猫", step: 5, on: "pre a1 a2 de n", set: { pre: ["这是只", "zhè shì zhī"], a1: ["小", "xiǎo"], a2: ["小", "xiǎo"], n: ["猫", "māo"] }, flag: { a2: "AA" }, p: "。", en: "What a <b>tiny</b> cat, so sweet!", sub: "The repeated adjective means “tiny” here and can sound affectionate." }
     ]
   });
   
@@ -1109,9 +1109,9 @@
       { lab: "时间 + 电视", step: 2, on: "s v le x end", set: { s: ["我", "wǒ"], v: ["看", "kàn"], x: ["一个晚上", "yí ge wǎnshang"], end: ["电视", "diànshì"] }, flag: { x: "how long", end: "thing" }, p: "。", en: "I watched TV for <b>a whole evening</b>.", sub: "A thing (<span class=\"han\">电视</span>) goes <b>after</b> the time." },
       { lab: "等了她…", step: 2, on: "s v le x end", set: { s: ["李文", "Lǐ Wén"], v: ["等", "děng"], x: ["她", "tā"], end: ["一个小时", "yí ge xiǎoshí"] }, flag: { x: "pronoun", end: "how long" }, p: "。", en: "Li Wen waited <b>for her</b> for an hour.", sub: "A pronoun or a name goes <b>before</b> the time." },
       { lab: "学中文学了", step: 3, on: "s vo v le end", flag: { vo: "verb + object", v: "verb again", end: "how long" }, p: "。", en: "They studied Chinese for <b>two years</b>.", sub: "Say the verb with its object, then repeat the verb and add the time." },
-      { lab: "游泳游了", step: 3, on: "s vo v le end", set: { s: ["安妮", "Ānnī"], vo: ["游泳", "yóuyǒng"], v: ["游", "yóu"], end: ["一个下午", "yí ge xiàwǔ"] }, flag: { vo: "separable word", v: "verb again", end: "how long" }, p: "。", en: "Annie swam for <b>the whole afternoon</b>.", sub: "A separable word <b>must</b> repeat its verb before the time." },
-      { lab: "跑了两个小时", step: 4, on: "s vo v le end", set: { s: ["陈天中", "Chén Tiānzhōng"], vo: ["跑步", "pǎobù"], v: ["跑", "pǎo"], end: ["两个小时", "liǎng ge xiǎoshí"] }, flag: { end: "how long" }, p: "。", en: "Chen Tianzhong ran for <b>two hours</b>. (It's over.)", sub: "One <span class=\"han\">了</span>, after the verb: finished." },
-      { lab: "…了 + 了", step: 4, on: "s vo v le x end", set: { s: ["陈天中", "Chén Tiānzhōng"], vo: ["跑步", "pǎobù"], v: ["跑", "pǎo"], x: ["两个小时", "liǎng ge xiǎoshí"], end: ["了", "le"] }, flag: { x: "how long", end: "still going" }, p: "。", en: "Chen Tianzhong <b>has been running</b> for two hours. (He still is.)", sub: "A second <span class=\"han\">了</span> at the end: the action is still going on." }
+      { lab: "游泳游了", step: 3, on: "s vo v le end", set: { s: ["安妮", "Ānnī"], vo: ["游泳", "yóuyǒng"], v: ["游", "yóu"], end: ["一个下午", "yí ge xiàwǔ"] }, flag: { vo: "separable word", v: "verb again", end: "how long" }, p: "。", en: "Annie swam for <b>the whole afternoon</b>.", sub: "In this pattern, repeat the verb part <span class=\"han\">游</span> before the duration." },
+      { lab: "跑了两个小时", step: 4, on: "s vo v le end", set: { s: ["陈天中", "Chén Tiānzhōng"], vo: ["跑步", "pǎobù"], v: ["跑", "pǎo"], end: ["两个小时", "liǎng ge xiǎoshí"] }, flag: { end: "how long" }, p: "。", en: "Chen Tianzhong ran for <b>two hours</b>.", sub: "This version reports the length of the run." },
+      { lab: "…了 + 了", step: 4, on: "s vo v le x end", set: { s: ["陈天中", "Chén Tiānzhōng"], vo: ["跑步", "pǎobù"], v: ["跑", "pǎo"], x: ["两个小时", "liǎng ge xiǎoshí"], end: ["了", "le"] }, flag: { x: "how long", end: "up to now" }, p: "。", en: "Chen Tianzhong <b>has been running</b> for two hours.", sub: "Final <span class=\"han\">了</span> brings the duration up to now." }
     ]
   });
 
@@ -1119,17 +1119,17 @@
   /* 主谓谓语句 — the predicate is itself a small subject + predicate */
   VIS.zhuwei = () => formsVis("gv-zhuwei", {
     all: [
-      ["s", "弟弟", "dìdi", "p", "", "subject"],
-      ["s2", "手", "shǒu", "f", "", "small subject"],
-      ["pred", "很小", "hěn xiǎo", "", "", "its predicate"],
+      ["s", "弟弟", "dìdi", "p", "", "topic"],
+      ["s2", "手", "shǒu", "f", "", "subject"],
+      ["pred", "很小", "hěn xiǎo", "", "", "predicate"],
       ["q", "吗", "ma", "m"]
     ],
     forms: [
       { lab: "弟弟手很小", step: 1, on: "s s2 pred", p: "。", en: "My younger brother has <b>small hands</b>.", sub: "<span class=\"han\">手很小</span> is a subject + predicate of its own. Together it describes <span class=\"han\">弟弟</span>." },
-      { lab: "刘明工作很忙", step: 2, on: "s s2 pred", set: { s: ["刘明", "Liú Míng"], s2: ["工作", "gōngzuò"], pred: ["很忙", "hěn máng"] }, flag: { s2: "part of 刘明" }, p: "。", en: "Liu Ming is <b>very busy at work</b>.", sub: "The small subject <span class=\"han\">工作</span> is a part of the main subject." },
-      { lab: "陈天中学习很好", step: 2, on: "s s2 pred", set: { s: ["陈天中", "Chén Tiānzhōng"], s2: ["学习", "xuéxí"], pred: ["很好", "hěn hǎo"] }, flag: { s2: "part of him" }, p: "。", en: "Chen Tianzhong <b>does very well in his studies</b>.", sub: "Same shape: main subject, then a part of it, then what it is like." },
-      { lab: "这件事他知道", step: 3, on: "s s2 pred", set: { s: ["这件事", "zhè jiàn shì"], s2: ["他", "tā"], pred: ["知道", "zhīdào"] }, flag: { s2: "related to it" }, p: "。", en: "<b>He knows</b> about this.", sub: "<span class=\"han\">他</span> isn't part of <span class=\"han\">这件事</span>, but it is related to it." },
-      { lab: "我的书包你看见了吗", step: 4, on: "s s2 pred q", set: { s: ["我的书包", "wǒ de shūbāo"], s2: ["你", "nǐ"], pred: ["看见了", "kànjiàn le"] }, flag: { s2: "related to it" }, p: "？", en: "Have you seen <b>my schoolbag</b>?", sub: "The bag comes first; <span class=\"han\">你看见了吗</span> asks about it." }
+      { lab: "刘明工作很忙", step: 2, on: "s s2 pred", set: { s: ["刘明", "Liú Míng"], s2: ["工作", "gōngzuò"], pred: ["很忙", "hěn máng"] }, p: "。", en: "Liu Ming is <b>very busy at work</b>.", sub: "The comment <span class=\"han\">工作很忙</span> tells you what his work is like." },
+      { lab: "陈天中学习很好", step: 2, on: "s s2 pred", set: { s: ["陈天中", "Chén Tiānzhōng"], s2: ["学习", "xuéxí"], pred: ["很好", "hěn hǎo"] }, p: "。", en: "Chen Tianzhong <b>does very well in his studies</b>.", sub: "His studies are what the comment describes." },
+      { lab: "这件事他知道", step: 3, on: "s s2 pred", set: { s: ["这件事", "zhè jiàn shì"], s2: ["他", "tā"], pred: ["知道", "zhīdào"] }, p: "。", en: "<b>He knows</b> about this.", sub: "<span class=\"han\">这件事</span> is the topic. The comment says who knows about it." },
+      { lab: "我的书包你看见了吗", step: 4, on: "s s2 pred q", set: { s: ["我的书包", "wǒ de shūbāo"], s2: ["你", "nǐ"], pred: ["看见了", "kànjiàn le"] }, p: "？", en: "Have you seen <b>my schoolbag</b>?", sub: "The bag comes first; <span class=\"han\">你看见了吗</span> asks about it." }
     ]
   });
 
@@ -1166,7 +1166,7 @@
       { lab: "快……了", step: 1, on: "s m v le", p: "。", en: "The train is <b>about to</b> leave.", sub: "<span class=\"han\">快</span> and <span class=\"han\">了</span> wrap the action." },
       { lab: "快要……了", step: 2, on: "s m v le", set: { s: ["饭菜", "fàncài"], m: ["快要", "kuài yào"], v: ["做好", "zuòhǎo"] }, p: "。", en: "The food is <b>nearly</b> ready.", sub: "<span class=\"han\">快要</span> works the same way." },
       { lab: "要……了", step: 3, on: "m v le", set: { m: ["要", "yào"], v: ["下雨", "xià yǔ"] }, p: "。", en: "It's <b>going to</b> rain.", sub: "<span class=\"han\">要</span> alone says it too." },
-      { lab: "下星期就要……了", step: 4, on: "s t m v le", set: { s: ["我们", "wǒmen"], m: ["就要", "jiù yào"], v: ["考试", "kǎoshì"] }, flag: { m: "with a time word" }, p: "。", en: "We have the exam <b>next week</b>.", sub: "With a time word like <span class=\"han\">下星期</span>, use <span class=\"han\">就要</span>." },
+      { lab: "下星期就要……了", step: 4, on: "s t m v le", set: { s: ["我们", "wǒmen"], m: ["就要", "jiù yào"], v: ["考试", "kǎoshì"] }, flag: { m: "with a time word" }, p: "。", en: "We have the exam <b>next week</b>.", sub: "<span class=\"han\">就要</span> works well with a specific time like <span class=\"han\">下星期</span>." },
       { lab: "明天就要……了", step: 4, on: "s t m v le", set: { s: ["我", "wǒ"], t: ["明天", "míngtiān"], m: ["就要", "jiù yào"], v: ["回国", "huí guó"] }, flag: { m: "with a time word" }, p: "。", en: "I'm going back to my country <b>tomorrow</b>.", sub: "Same pattern: time word, <span class=\"han\">就要</span>, action, <span class=\"han\">了</span>." }
     ]
   });
@@ -1433,7 +1433,7 @@
       { lab: "打两次电话", step: 1, on: "s v cnt obj", set: { s: ["我每个星期给家里", "wǒ měi ge xīngqī gěi jiāli"], v: ["打", "dǎ"], cnt: ["两次", "liǎng cì"], obj: ["电话", "diànhuà"] }, flag: { cnt: "how many times", obj: "thing" }, p: "。", en: "I phone home <b>twice</b> a week.", sub: "Thing after: <span class=\"han\">打两次电话</span>." },
       { lab: "找他一次", step: 2, on: "s v pro cnt", set: { s: ["我想", "wǒ xiǎng"], v: ["找", "zhǎo"] }, flag: { pro: "pronoun", cnt: "how many times" }, p: "。", en: "I want to go and see him <b>once</b>.", sub: "A pronoun goes <b>before</b> the <span class=\"han\">次</span> phrase." },
       { lab: "见了她两次", step: 2, on: "s v pro cnt", set: { s: ["我们", "wǒmen"], v: ["见了", "jiànle"], pro: ["她", "tā"], cnt: ["两次", "liǎng cì"] }, flag: { pro: "pronoun", cnt: "how many times" }, p: "。", en: "We saw her <b>twice</b>.", sub: "<span class=\"han\">她</span> comes before <span class=\"han\">两次</span>." },
-      { lab: "来过这儿两次", step: 3, on: "s v pro cnt", set: { s: ["安妮", "Ānnī"], v: ["来过", "láiguo"], pro: ["这儿", "zhèr"], cnt: ["两次", "liǎng cì"] }, flag: { pro: "pronoun", cnt: "how many times" }, p: "。", en: "Annie has been here <b>twice</b>.", sub: "<span class=\"han\">这儿</span> is a pronoun, so it goes before <span class=\"han\">两次</span>." }
+      { lab: "来过这儿两次", step: 3, on: "s v pro cnt", set: { s: ["安妮", "Ānnī"], v: ["来过", "láiguo"], pro: ["这儿", "zhèr"], cnt: ["两次", "liǎng cì"] }, flag: { pro: "place word", cnt: "how many times" }, p: "。", en: "Annie has been here <b>twice</b>.", sub: "Put <span class=\"han\">这儿</span> before <span class=\"han\">两次</span>." }
     ]
   });
 
