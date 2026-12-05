@@ -18,17 +18,11 @@
         <section class="hero wrap">
           <div class="hero-grid">
             <div class="hero-copy">
-              <span class="eyebrow">HSK 2 · 书写 Writing · Part I</span>
-              <h1 class="title-xl">Every character is built from <em>pieces</em>. Learn the pieces.</h1>
+              <h1 class="title-xl">Writing Part 1: the 30 radicals</h1>
               <p class="lede">In the HSK Exam Writing Section, Part 1, you see a character with one piece missing, and you pick the radical (偏旁) that completes it. This course covers the 30 radicals from your textbook, animated stroke by stroke, and then drills all 15 exam sets.</p>
               <div class="btn-row">
                 <a class="btn btn-primary" href="#/course">Start the course ${App.icon.arrow}</a>
                 <a class="btn" href="#/learn">Browse the 30 radicals</a>
-              </div>
-              <div class="hero-stats">
-                <div><b>30</b><span>radicals · 偏旁</span></div>
-                <div><b>15</b><span>exam sets</span></div>
-                <div><b>45</b><span>exam questions</span></div>
               </div>
             </div>
             <div class="stage" aria-label="Animated character assembly">
@@ -45,7 +39,7 @@
 
         <section class="section wrap">
           <div class="section-head reveal">
-            <div><span class="eyebrow">How Part I works</span><h2 class="title-lg" style="margin-top:12px">Read, match, eliminate.</h2></div>
+            <h2 class="title-lg">How Part 1 works: read, match, eliminate</h2>
             <button class="btn btn-sm btn-ghost demo-replay">${App.icon.replay} Replay demo</button>
           </div>
           <div class="demo reveal">
@@ -65,14 +59,14 @@
 
         <section class="section wrap">
           <div class="section-head reveal">
-            <div><span class="eyebrow">Where radicals live</span><h2 class="title-lg" style="margin-top:12px">Radicals by position</h2></div>
+            <h2 class="title-lg">Radicals by position</h2>
             <p class="muted" style="max-width:420px">The position of a radical is a clue in itself. Names end in 旁 (side), 头 (top), 底 (bottom) or 框 (frame).</p>
           </div>
           <div class="posmap"></div>
         </section>
 
         <section class="section wrap">
-          <div class="section-head reveal"><div><span class="eyebrow">Your progress</span><h2 class="title-lg" style="margin-top:12px">Keep the streak going</h2></div></div>
+          <div class="section-head reveal"><h2 class="title-lg">Your progress</h2></div>
           <div class="progress-grid">
             <a class="card prog-card reveal" href="#/course">${App.ring(st.lessons / 8, st.lessons + "<small style='font-size:12px;color:var(--ink-4)'>/8</small>")}<div><h4>Course checks</h4><p>Nine short lessons on how radicals work.</p></div></a>
             <a class="card prog-card reveal" style="--d:60ms" href="#/learn">${App.ring(st.studied / 30, st.studied + "<small style='font-size:12px;color:var(--ink-4)'>/30</small>")}<div><h4>Radicals studied</h4><p>Open a radical to watch its strokes and practise writing it.</p></div></a>

@@ -80,7 +80,6 @@
       const root = this.root, cfg = this.cfg;
       const view = html(`<div>
         <header class="page-head">
-          <span class="eyebrow">测 · Challenge</span>
           <h1 class="title-lg">Mixed drill<span class="zh-sub">综合练习</span></h1>
           <p class="lede">A fast, shuffled mix of the 45 exam questions plus 59 textbook examples. Wrong answers are explained, and the mastery map tracks every radical you've answered.</p>
         </header>
@@ -326,7 +325,6 @@
       this.log.forEach(({ it, ok }) => { const b = (byComp[it.comp] = byComp[it.comp] || { ok: 0, bad: 0 }); ok ? b.ok++ : b.bad++; });
       const missed = this.log.filter((l) => !l.ok).map((l) => l.it);
       const view = html(`<div class="ch-run"><div class="card ch-result">
-        <span class="eyebrow">Results</span>
         ${App.ring(acc, n ? pct + "%" : "–", acc >= 0.8 ? "jade" : acc >= 0.6 ? "gold" : "")}
         <h2 class="title-md">${title}</h2>
         <p class="sub">${this.correct} of ${n} correct · best streak ${this.best}</p>

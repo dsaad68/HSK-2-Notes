@@ -10,7 +10,7 @@
 
   const dots = (L) => {
     const b = best(L.n), total = Gm().lessonQuestions(L).length;
-    if (!b) return `<span class="xl-new">New</span>`;
+    if (!b) return "";
     return `<span class="xl-dots" aria-label="Best ${b.best} of ${total}">${Array.from({ length: total }, (_, k) => `<i class="${k < b.best ? "on" : ""}"></i>`).join("")}</span>`;
   };
   const pills = (cur) => `<nav class="lesson-pills" aria-label="Lessons">${Gm().LESSONS.map((L) => {
@@ -28,28 +28,21 @@
     render() {
       const { LESSONS, POINTS } = Gm(), st = Gm().stats();
       const next = LESSONS.find((L) => !best(L.n)) || LESSONS[0];
-      const nq = POINTS.reduce((a, p) => a + p.quiz.length, 0);
       const root = html(`<div class="page-gram">
         <section class="hero wrap g-hero">
           <div class="hero-grid">
             <div class="hero-copy">
-              <span class="eyebrow">HSK 2 · 语法 Grammar</span>
-              <h1 class="title-xl">Sentence patterns, <em>one at a time</em>.</h1>
+              <h1 class="title-xl">${POINTS.length} sentence patterns from your textbook</h1>
               <p class="lede">The grammar notes from each textbook lesson. Watch each pattern build itself, read the textbook's examples, then answer questions taken from the textbook dialogues.</p>
               <div class="btn-row">
                 <a class="btn btn-primary" href="#/grammar/${next.n}">${st.tried ? "Continue with" : "Start"} lesson ${next.n} ${App.icon.arrow}</a>
                 <a class="btn" href="#/grammar/review">Mixed review</a>
               </div>
-              <div class="hero-stats">
-                <div><b>${LESSONS.length}</b><span>lessons · 课</span></div>
-                <div><b>${POINTS.length}</b><span>patterns · 语法点</span></div>
-                <div><b>${nq}</b><span>practice questions</span></div>
-              </div>
             </div>
             <div class="g-stage card" aria-label="Animated grammar patterns">
               <div class="g-stage-top"><span class="g-stage-name"></span><a class="g-stage-go" href="#/grammar">Open ${App.icon.arrow}</a></div>
               <div class="g-stage-vis"></div>
-              <div class="g-stage-tabs" role="tablist">${POINTS.map((p, k) => `<button role="tab" aria-label="${p.en}"><span class="han">${p.short}</span></button>`).join("")}</div>
+              <div class="g-stage-nav"><button class="ctrl" data-d="-1" aria-label="Previous pattern">${App.icon.prev}</button><span class="g-stage-n" aria-live="polite"></span><button class="ctrl" data-d="1" aria-label="Next pattern">${App.icon.next}</button></div>
             </div>
           </div>
         </section>
@@ -67,7 +60,6 @@
               ${p.formulas.map(Gm().formula).join("")}
               <div class="g-sent is-sm">${Gm().chips(Gm().parse(p.examples[0].zh))}</div>
               <p class="g-pt-en">${p.examples[0].en}</p>
-              <span class="xl-go">Learn it ${App.icon.arrow}</span>
             </a>`).join("")}
           </div>
         </section>`).join("")}
@@ -80,14 +72,14 @@
     /* Hero: play each pattern's visual in turn. */
     stage(el) {
       const alive = App.alive(), P = Gm().POINTS;
-      const vis = $(".g-stage-vis", el), name = $(".g-stage-name", el), go = $(".g-stage-go", el), tabs = $$(".g-stage-tabs button", el);
+      const vis = $(".g-stage-vis", el), name = $(".g-stage-name", el), go = $(".g-stage-go", el), num = $(".g-stage-n", el);
       let i = 0, run = 0;
-      tabs.forEach((t, k) => t.addEventListener("click", () => { App.sfx.tick(); i = k; loop(); }));
+      $$(".g-stage-nav button", el).forEach((b) => b.addEventListener("click", () => { App.sfx.tick(); i = (i + +b.dataset.d + P.length) % P.length; loop(); }));
       const loop = async () => {
         const my = ++run, ok = () => alive() && my === run;
         while (ok()) {
           const p = P[i];
-          tabs.forEach((t, k) => { t.classList.toggle("is-on", k === i); t.setAttribute("aria-selected", k === i); });
+          num.textContent = `${i + 1} of ${P.length}`;
           name.innerHTML = `<span class="han">${p.zh}</span> ${p.en}`;
           go.href = `#/grammar/${p.L.n}/${p.i + 1}`;
           const v = Gm().visual(p);

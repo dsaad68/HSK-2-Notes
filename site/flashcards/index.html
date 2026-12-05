@@ -14,7 +14,7 @@
 </script>
 <title>Flashcards · HSK 2 Notes</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
-<link rel="stylesheet" href="./flashcards.css?v=10">
+<link rel="stylesheet" href="./flashcards.css?v=11">
 </head>
 <body>
 <button class="theme-toggle" aria-label="Toggle theme">
@@ -39,7 +39,7 @@
        ════════════════════════════════════════════════════════════ -->
   <section class="screen" id="screen-home">
     <div class="home-head">
-    <h1>Set up a round.</h1>
+    <h1>Set up a round</h1>
     <!-- Live stats for the current deck -->
     <section class="stats" id="home-stats">
       <div class="stat hero"><span class="v" id="hs-seen">0</span><div class="l">Reviewed</div></div>
@@ -56,7 +56,6 @@
       <div class="setup-col">
       <!-- ░ DECK ░ -->
       <div class="setup-section">
-        <div class="set-head">Deck</div>
 
         <div class="srow">
           <div class="srow-label"><span class="l">Deck</span><span class="srow-hint" id="deck-hint">HSK level</span></div>
@@ -123,7 +122,6 @@
       <div class="setup-col">
       <!-- ░ ROUND ░ -->
       <div class="setup-section">
-        <div class="set-head">Round</div>
 
         <div class="srow">
           <div class="srow-label"><span class="l">Size</span></div>
@@ -152,7 +150,6 @@
 
       <!-- ░ QUESTION ░ -->
       <div class="setup-section">
-        <div class="set-head">Question</div>
 
         <div class="srow">
           <div class="srow-label"><span class="l">Side</span></div>
@@ -193,8 +190,8 @@
     </div>
 
     <div class="start-row">
-      <span class="summary" id="round-summary">— 20 cards · random · character → meaning</span>
-      <button class="btn solid lg" id="start-btn" type="button">Start round →</button>
+      <span class="summary" id="round-summary">20 cards in random order, character → meaning</span>
+      <button class="btn solid lg" id="start-btn" type="button">Start round</button>
     </div>
 
     <!-- Data row · export / import / reset for the local progress -->
@@ -339,6 +336,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="./hsk-senses.js?v=6"></script>
-<script src="./flashcards.js?v=9"></script>
+<script src="./flashcards.js?v=10"></script>
 </body>
 </html>

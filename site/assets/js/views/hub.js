@@ -16,38 +16,32 @@
       const rs = App.stats(), xs = App.expr.stats(), vs = App.vocab.stats(), gs = App.grammar.stats();
       const meta = {
         vocab: `<div class="toc-meta">
-            <span class="chip chip-accent">${vs.hubs} graphs</span><span class="chip">${App.vocab.WORDS.size} words</span>
+            <span class="toc-count">${vs.hubs} graphs, ${App.vocab.WORDS.size} words</span>
             <span class="toc-prog"><i style="--w:${((vs.seen / vs.hubs) * 100).toFixed(1)}%"></i></span><span class="toc-prog-l">${vs.seen}/${vs.hubs} graphs opened${vs.quiz ? ` · quiz best ${vs.quiz.best}/${vs.quiz.total || 10}` : ""}</span>
           </div>`,
         grammar: `<div class="toc-meta">
-            <span class="chip chip-accent">${gs.lessons} lessons</span><span class="chip">${gs.points} patterns</span>
+            <span class="toc-count">${gs.lessons} lessons, ${gs.points} patterns</span>
             <span class="toc-prog"><i style="--w:${((gs.tried / gs.lessons) * 100).toFixed(1)}%"></i></span><span class="toc-prog-l">${gs.tried}/${gs.lessons} lesson quizzes tried${gs.perfect ? ` · ${gs.perfect} perfect` : ""}</span>
           </div>`,
         expressions: `<div class="toc-meta">
-            <span class="chip chip-accent">${xs.lessons} lessons</span><span class="chip">${App.expr.ALL.length} expressions</span>
+            <span class="toc-count">${xs.lessons} lessons, ${App.expr.ALL.length} expressions</span>
             <span class="toc-prog"><i style="--w:${((xs.tried / xs.lessons) * 100).toFixed(1)}%"></i></span><span class="toc-prog-l">${xs.tried}/${xs.lessons} lessons tried${xs.perfect ? ` · ${xs.perfect} perfect` : ""}</span>
           </div>`,
         radicals: `<div class="toc-meta">
-            <span class="chip chip-accent">30 radicals</span><span class="chip">15 exam sets</span>
+            <span class="toc-count">30 radicals, 15 exam sets</span>
             <span class="toc-prog"><i style="--w:${((rs.studied / 30) * 100).toFixed(1)}%"></i></span><span class="toc-prog-l">${rs.studied}/30 studied · ${rs.setsDone}/15 sets done</span>
           </div>`
       };
-      meta.flashcards = `<div class="toc-meta"><span class="chip chip-accent">HSK 1–9</span><span class="chip">one card per meaning</span></div>`;
-      const live = S.filter((s) => s.status === "live");
+      meta.flashcards = `<div class="toc-meta"><span class="toc-count">HSK 1–9, one card per meaning</span></div>`;
+      const live = S.filter((s) => s.status === "live"), soon = S.filter((s) => s.status !== "live");
       const root = html(`<div class="page-hub">
         <section class="hero wrap hub-hero">
           <div class="hero-grid">
             <div class="hero-copy">
-              <span class="eyebrow">HSK 2 · 二级 · Version 3.0</span>
-              <h1 class="title-xl">HSK 2, <em>one piece</em> at a time.</h1>
-              <p class="lede">Study notes for the HSK 2 exam, built from your textbook pages and practice exams. Each part has animated lessons and practice questions, so you can pick a part and start.</p>
+              <h1 class="title-xl">Study notes for the HSK 2 exam</h1>
+              <p class="lede">Built from your textbook pages and practice exams. Each part has animated lessons and practice questions. Pick a part and start.</p>
               <div class="btn-row">
                 ${live.map((s, k) => `<a class="btn${k === 0 ? " btn-primary" : ""}" href="${s.href}">${s.en}${k === 0 ? " " + App.icon.arrow : ""}</a>`).join("")}
-              </div>
-              <div class="hero-stats">
-                <div><b>${S.length}</b><span>parts · 部分</span></div>
-                <div><b>${live.length}</b><span>ready now</span></div>
-                <div><b>${App.vocab.WORDS.size}</b><span>HSK 2 words</span></div>
               </div>
             </div>
             <div class="hub-stage card" aria-label="The parts of the notes, written stroke by stroke">
@@ -61,15 +55,14 @@
         </section>
 
         <section class="section wrap">
-          <div class="section-head reveal">
-            <div><span class="eyebrow">Contents · 目录</span><h2 class="title-lg" style="margin-top:12px">The parts of HSK 2</h2></div>
-            <p class="muted" style="max-width:420px">${live.length} parts are ready. The others are on their way and will appear here.</p>
+          <div class="section-head">
+            <h2 class="title-lg">All parts</h2>
+            ${soon.length ? `<p class="muted" style="max-width:420px">${soon.map((s) => s.en).join(" and ")} ${soon.length > 1 ? "are" : "is"} coming soon.</p>` : ""}
           </div>
           <ol class="hub-toc">
             ${S.map((s, k) => s.status === "live" ? `
-            <li class="reveal" style="--d:${k * 60}ms">
+            <li>
               <a class="toc-row card is-live" href="${s.href}" data-id="${s.id}">
-                <span class="toc-n">${pad(s.n)}</span>
                 <span class="toc-seal han" aria-hidden="true">${s.glyph}</span>
                 <div class="toc-body">
                   <div class="toc-zh"><span class="han">${s.zh}</span><span class="py">${s.py}</span></div>
@@ -81,9 +74,8 @@
                 <div class="toc-vis" aria-hidden="true"></div>
               </a>
             </li>` : `
-            <li class="reveal" style="--d:${k * 60}ms">
+            <li>
               <div class="toc-row card is-soon" aria-disabled="true">
-                <span class="toc-n">${pad(s.n)}</span>
                 <span class="toc-seal han" aria-hidden="true">${s.glyph}</span>
                 <div class="toc-body">
                   <div class="toc-zh"><span class="han">${s.zh}</span><span class="py">${s.py}</span></div>

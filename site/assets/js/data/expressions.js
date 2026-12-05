@@ -53,7 +53,7 @@
       formula: ["好 · 请 · 下", "word"],
       ends: { "好": ["hǎo", "nice to …"], "请": ["qǐng", "please …"], "下": ["xià", "next …"] },
       desc: "A small helper word in front changes the meaning: 好 nice to …, 请 please …, 下 next ….",
-      icon: "spark"
+      icon: "plus"
     }
   };
 

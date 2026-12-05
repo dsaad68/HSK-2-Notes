@@ -32,9 +32,9 @@
   --info:       #85796a;  --info-soft:   #f3ead9;
 
   --display: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --body:    "Satoshi", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --mono:    "FiraCode Nerd Font Mono", "FiraCode NFM", "Fira Code",
-             "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --body:    var(--display);
+  /* numbers and the round summary use the UI font with equal-width digits, not a code font */
+  --mono:    var(--display);
   --cn:      "Noto Sans SC", "PingFang SC", "Hiragino Sans GB",
              "Microsoft YaHei", "Source Han Sans SC", sans-serif;
 
@@ -116,7 +116,7 @@ body {
   display: inline-flex; align-items: center; gap: 8px;
   font-family: var(--display);
   font-size: 11px; font-weight: 600;
-  letter-spacing: 0.14em; text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--mute);
   padding: 5px 10px 5px 9px;
   border: 1px solid var(--border);
@@ -155,8 +155,7 @@ body {
   font-family: var(--display);
   font-size: 11.5px; font-weight: 700;
   color: var(--brand);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   display: inline-flex; align-items: center; gap: 8px;
 }
 .topbar .brand-mark::before {
@@ -164,7 +163,7 @@ body {
   width: 22px; height: 1px; background: var(--brand);
 }
 .topbar .brand-mark code {
-  font-family: var(--mono);
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 600;
   color: var(--near-black);
@@ -179,7 +178,7 @@ body {
   font-family: var(--display);
   font-size: 11px; font-weight: 600;
   color: var(--mute);
-  letter-spacing: 0.12em; text-transform: uppercase;
+  letter-spacing: 0;
   cursor: pointer;
   padding: 4px 0;
   transition: color .12s ease;
@@ -189,7 +188,7 @@ body {
 h1 {
   font-family: var(--display);
   font-size: 28px; font-weight: 700;
-  line-height: 1.06; letter-spacing: -0.04em;
+  line-height: 1.1; letter-spacing: -0.02em;
   color: var(--near-black);
   margin-bottom: 8px;
   max-width: 24ch;
@@ -223,7 +222,7 @@ h1 {
   font-family: var(--display);
   font-size: 10.5px; font-weight: 700;
   color: var(--mute);
-  letter-spacing: 0.14em; text-transform: uppercase;
+  letter-spacing: 0;
 }
 .seg {
   display: inline-flex;
@@ -237,7 +236,7 @@ h1 {
   font-family: var(--display);
   font-size: 11.5px; font-weight: 700;
   color: var(--olive);
-  letter-spacing: 0.12em; text-transform: uppercase;
+  letter-spacing: 0;
   background: transparent;
   border: 0;
   padding: 8px 14px;
@@ -286,7 +285,7 @@ h1 {
   font-family: var(--display);
   font-size: 12px; font-weight: 600;
   color: var(--olive);
-  letter-spacing: 0.06em; text-transform: uppercase;
+  letter-spacing: 0;
 }
 .toggle-switch input:checked ~ .text { color: var(--brand); }
 
@@ -370,7 +369,7 @@ h1 {
   min-height: 28px;
 }
 .card-top .pinyin {
-  font-family: var(--mono);
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
   font-size: 22px; font-weight: 500;
   color: var(--brand);
   letter-spacing: 0.02em;
@@ -383,7 +382,7 @@ h1 {
   font-family: var(--display);
   font-size: 11px; font-weight: 600;
   color: var(--mute);
-  letter-spacing: 0.14em; text-transform: uppercase;
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -440,7 +439,7 @@ h1 {
   max-width: 32ch;
 }
 .answer .a-pinyin {
-  font-family: var(--mono);
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
   font-size: 16px;
   color: var(--brand);
   font-feature-settings: "calt" 1;
@@ -468,7 +467,7 @@ h1 {
   display: inline-flex; align-items: center;
   font-family: var(--display);
   font-size: 10px; font-weight: 700;
-  letter-spacing: 0.14em; text-transform: uppercase;
+  letter-spacing: 0;
   padding: 4px 9px;
   border-radius: var(--radius-sm);
   border: .5px solid var(--hairline);
@@ -484,7 +483,7 @@ h1 {
   font-family: var(--display);
   font-size: 11px; font-weight: 600;
   color: var(--mute);
-  letter-spacing: 0.12em; text-transform: uppercase;
+  letter-spacing: 0;
   margin-top: 12px;
   text-align: left;
 }
@@ -546,8 +545,8 @@ h1 {
 #reveal-btn { min-width: 110px; }
 .btn {
   font-family: var(--display);
-  font-size: 12px; font-weight: 700;
-  letter-spacing: 0.14em; text-transform: uppercase;
+  font-size: 14px; font-weight: 600;
+  letter-spacing: 0;
   padding: 10px 18px;
   background: var(--parchment);
   color: var(--brand);
@@ -564,14 +563,14 @@ h1 {
 
 .nav .keys {
   text-align: center;
-  font-family: var(--mono);
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
   font-size: 11px;
   color: var(--mute);
   font-feature-settings: "calt" 1;
 }
 .nav .keys kbd {
   display: inline-block;
-  font-family: var(--mono);
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
   font-size: 10.5px;
   padding: 2px 6px;
   border-radius: 3px;
@@ -588,7 +587,7 @@ h1 {
   border-top: .5px solid var(--brand);
   font-family: var(--display);
   font-size: 12px; font-weight: 600;
-  letter-spacing: 0.12em; text-transform: uppercase;
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
   display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   color: var(--stone);
@@ -681,7 +680,7 @@ h1 {
 /* Restore section · returning users with an existing key */
 .login-restore { margin-top: 4px; }
 .login-restore #restore-key {
-  font-family: var(--mono);
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
   font-size: 15px;
   font-feature-settings: "calt" 1;
   letter-spacing: 0.02em;
@@ -703,8 +702,7 @@ h1 {
   font-family: var(--display);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--brand);
   background: transparent;
   border: 1px solid var(--brand-pale);
@@ -738,7 +736,7 @@ h1 {
   font-family: var(--display);
   font-size: 10.5px; font-weight: 700;
   color: var(--mute);
-  letter-spacing: 0.14em; text-transform: uppercase;
+  letter-spacing: 0;
 }
 .field input[type="text"],
 .field input[type="number"] {
@@ -772,7 +770,7 @@ h1 {
   flex: 1 1 auto;
   display: flex;
   align-items: center;
-  font-family: var(--mono);
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
   font-feature-settings: "calt" 1;
   letter-spacing: 0.02em;
   font-size: 15px;
@@ -834,7 +832,7 @@ h1 {
   font-family: var(--display);
   font-size: 10px; font-weight: 700;
   color: var(--mute);
-  letter-spacing: 0.18em; text-transform: uppercase;
+  letter-spacing: 0;
 }
 .login-divider::before {
   content: "";
@@ -851,7 +849,7 @@ h1 {
   font-family: var(--display);
   font-size: 10.5px; font-weight: 700;
   color: var(--mute);
-  letter-spacing: 0.14em; text-transform: uppercase;
+  letter-spacing: 0;
   margin-bottom: 10px;
   display: block;
 }
@@ -881,7 +879,7 @@ h1 {
   color: var(--brand);
 }
 .user-chip .meta {
-  font-family: var(--mono);
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
   font-size: 11.5px;
   color: var(--mute);
   font-weight: 500;
@@ -919,8 +917,7 @@ h1 {
 .setup-section:last-child { border-bottom: 0; }
 .set-head {
   font-family: var(--display);
-  font-size: 10px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.12em;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
   color: var(--mute);
   margin: 4px 0 4px;
 }
@@ -1100,7 +1097,7 @@ h1 {
 }
 .size-row input[type="number"] {
   width: 78px;
-  font-family: var(--mono);
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
   font-size: 12px;
   line-height: 1;
   padding: 0 10px;
@@ -1127,7 +1124,7 @@ h1 {
   border-radius: var(--radius);
 }
 .start-row .summary {
-  font-family: var(--mono);
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
   font-size: 12.5px;
   color: var(--olive);
   font-feature-settings: "calt" 1;
@@ -1139,9 +1136,9 @@ h1 {
   color: var(--brand);
 }
 .btn.lg {
-  font-size: 13px;
+  font-size: 15px;
   padding: 12px 26px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0;
 }
 
 /* Data row · backup / restore / reset · sits between setup panel and foot */
@@ -1243,7 +1240,7 @@ h1 {
   font-family: var(--display);
   font-size: 11px; font-weight: 600;
   color: var(--mute);
-  letter-spacing: 0.14em; text-transform: uppercase;
+  letter-spacing: 0;
 }
 .stat.ok .v     { color: var(--ok); }
 .stat.wrong .v  { color: var(--danger); }
@@ -1261,7 +1258,7 @@ h1 {
   font-family: var(--display);
   font-size: 11px; font-weight: 700;
   color: var(--olive);
-  letter-spacing: 0.12em; text-transform: uppercase;
+  letter-spacing: 0;
   background: transparent;
   border: 0;
   padding: 8px 12px;
@@ -1277,7 +1274,7 @@ h1 {
   color: var(--brand); background: var(--ivory);
 }
 .filter-seg button .count {
-  font-family: var(--mono);
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
   font-size: 10px;
   margin-left: 5px;
   opacity: .75;
@@ -1288,7 +1285,7 @@ h1 {
   display: inline-flex; align-items: center; gap: 6px;
   font-family: var(--display);
   font-size: 10.5px; font-weight: 700;
-  letter-spacing: 0.14em; text-transform: uppercase;
+  letter-spacing: 0;
 }
 .card-top .result.none    { display: none; }
 .card-top .result.correct { color: var(--ok); }
@@ -1421,7 +1418,7 @@ h1 {
   margin-left: 4px;
 }
 .results-hero .score .pct {
-  font-family: var(--mono);
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
   font-size: 0.36em;
   color: var(--olive);
   margin-left: 14px;
@@ -1457,7 +1454,7 @@ h1 {
 .results-list .lbl {
   font-family: var(--display);
   font-size: 11px; font-weight: 700;
-  letter-spacing: 0.14em; text-transform: uppercase;
+  letter-spacing: 0;
   border-bottom: 1.4px solid;
   padding-bottom: 4px;
   display: inline-block;
@@ -1487,7 +1484,7 @@ h1 {
 }
 .results-list li:last-child { border-bottom: 0; }
 .results-list li .id {
-  font-family: var(--mono);
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
   font-size: 11px;
   color: var(--mute);
   font-feature-settings: "calt" 1;
@@ -1499,7 +1496,7 @@ h1 {
   color: var(--near-black);
 }
 .results-list li .word .py {
-  font-family: var(--mono);
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
   font-size: 11.5px;
   color: var(--brand);
   margin-left: 8px;
@@ -1678,7 +1675,7 @@ h1 {
   .q-character { font-size: clamp(72px, 22vw, 110px); }
   .answer .a-character { font-size: clamp(36px, 11vw, 56px); }
   .answer .a-pinyin { font-size: 14px; }
-  .btn { padding: 9px 14px; font-size: 11px; letter-spacing: 0.12em; }
+  .btn { padding: 9px 14px; font-size: 13px; letter-spacing: 0; }
   .filter-seg { width: 100%; }
   .filter-seg button { flex: 1 1 0; padding: 7px 4px; }
 }
@@ -1723,7 +1720,7 @@ h1 {
   .results-list li .meaning { text-align: left; max-width: none; }
   .size-row .size-chip { padding: 6px 9px; font-size: 11.5px; min-width: 38px; }
   .topbar { padding-bottom: 8px; margin-bottom: 16px; }
-  .topbar .brand-mark { font-size: 10.5px; letter-spacing: 0.12em; }
+  .topbar .brand-mark { font-size: 12px; letter-spacing: 0; }
   .topbar .brand-mark code { font-size: 11.5px; }
   /* Stats · still 5-col but tighter */
   .stats { padding: 10px 0; }

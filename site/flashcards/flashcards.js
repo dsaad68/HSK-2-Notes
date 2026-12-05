@@ -439,9 +439,9 @@ function refreshSummary() {
   const sizeShown = setup.size === 'all' ? n : Math.min(setup.size, n)
   const direction = setup.qmode === 'character' ? 'character → meaning' : 'meaning → character'
   const orderTxt = setup.order === 'random' ? 'random' : 'sequential'
-  const pinyinTxt = setup.qmode === 'character' && setup.pinyin ? ' · pinyin on top' : ''
+  const pinyinTxt = setup.qmode === 'character' && setup.pinyin ? ', pinyin on top' : ''
   document.getElementById('round-summary').innerHTML =
-    `<strong>${sizeShown} cards</strong> · ${orderTxt} order · ${direction}${pinyinTxt}`
+    `<strong>${sizeShown} cards</strong> in ${orderTxt} order, ${direction}${pinyinTxt}`
   document.getElementById('start-btn').disabled = n === 0
 }
 

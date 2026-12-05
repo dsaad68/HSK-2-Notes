@@ -39,7 +39,6 @@
     pen: P('<path d="M4 20l1-4.5L16 4.5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M14 6.5l3 3"/>'),
     flame: P('<path d="M12 21c4 0 6.5-2.6 6.5-6.2 0-3.9-3-6.2-4.3-9.8-.4 2.7-1.8 4.3-3.2 5-.3-1.6-1-2.9-2-3.8C8.3 9 5.5 11 5.5 14.8 5.5 18.4 8 21 12 21z" fill="currentColor" stroke="none"/>'),
     image: P('<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5L6 19.5"/>'),
-    spark: P('<path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6z" fill="currentColor" stroke="none"/><path d="M19 17l.7 1.8 1.8.7-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor" stroke="none"/>'),
     target: P('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'),
     shuffle: P('<path d="M3 7h3.5c2 0 3.2 1 4.5 3l2 4c1.3 2 2.5 3 4.5 3H21"/><path d="M18 14l3 3-3 3"/><path d="M3 17h3.5c1.4 0 2.4-.5 3.3-1.4M14.2 8.4c.9-.9 1.9-1.4 3.3-1.4H21"/><path d="M18 4l3 3-3 3"/>'),
     reset: P('<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 3.5V8h4.5"/>')

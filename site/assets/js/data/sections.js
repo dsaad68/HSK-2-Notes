@@ -25,7 +25,7 @@
       desc: "The second part of the writing section." },
     { id: "flashcards", n: 6, zh: "卡片", py: "kǎpiàn", glyph: "卡", en: "Flashcards", status: "live",
       href: "#/flashcards", cta: "Start a round",
-      desc: "Drill the HSK word lists, levels 1 to 9, one card per meaning. Pick a level, a round size and which side to show, mark each card <span class=\"han\">Got it</span> or <span class=\"han\">Missed it</span>, then replay what you missed.",
+      desc: "Drill the HSK word lists, levels 1 to 9, one card per meaning. Pick a level, a round size and which side to show, mark each card “Got it” or “Missed it”, then replay what you missed.",
       nav: [] }
   ];
 })();

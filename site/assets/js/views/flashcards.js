@@ -15,7 +15,7 @@
 
     render() {
       const root = html(`<div class="fc-view">
-        <iframe class="fc-frame" src="flashcards/index.html" title="HSK flashcards" loading="eager"></iframe>
+        <iframe class="fc-frame" src="flashcards/index.html?v=2" title="HSK flashcards" loading="eager"></iframe>
       </div>`);
       const frame = $(".fc-frame", root);
       // Keep the trainer on the notes' light/dark setting (same-origin only; skipped when opened from disk).

@@ -97,7 +97,7 @@
 .memo { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr); gap: 22px; align-items: center; margin-top: 24px; padding: 20px; background: linear-gradient(140deg, var(--gold-soft), transparent 65%), var(--surface); }
 .memo-art { display: grid; place-items: center; aspect-ratio: 4 / 3; padding: 14px; border-radius: 18px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; transition: box-shadow 0.25s; }
 .memo-art:hover { box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--gold); }
-.memo-k { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+.memo-k { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; letter-spacing: 0; color: var(--gold); }
 .memo-k svg { width: 18px; height: 18px; }
 .memo-hook { margin-top: 10px; font-size: 17px; line-height: 1.6; color: var(--ink); }
 .memo-hook .han { font-size: 1.1em; }
@@ -109,7 +109,7 @@
 .origin-story { padding: 26px; }
 .origin-story h3, .origin-hook h3, .links h3 { font: 600 19px/1.2 var(--font-display); }
 .origin-story p { margin-top: 10px; font-size: 16.5px; line-height: 1.7; color: var(--ink-2); }
-.origin-story h4 { margin-top: 18px; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.origin-story h4 { margin-top: 18px; font-size: 13.5px; font-weight: 600; letter-spacing: 0; color: var(--ink-3); }
 .means { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .origin-hook { padding: 26px; display: flex; flex-direction: column; gap: 12px; background: linear-gradient(140deg, var(--gold-soft), transparent 70%), var(--surface); }
 .origin-hook .hook-ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--gold); color: #fff; }
@@ -177,11 +177,11 @@
 .fact-chip svg { width: 18px; height: 18px; color: var(--gold); flex-shrink: 0; }
 
 .qcheck { margin-top: 16px; padding: 18px 20px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); background: var(--surface-2); }
-.qcheck-head { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.qcheck-head { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; letter-spacing: 0; color: var(--ink-3); }
 .qcheck-head svg { width: 16px; height: 16px; color: var(--accent); }
 .qcheck-q { margin-top: 8px; font-size: 16.5px; font-weight: 500; }
 .qcheck-opts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-.qopt { min-height: 46px; padding: 0 18px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2); font-weight: 500; font-size: 15px; transition: transform 0.25s var(--ease-spring), box-shadow 0.2s, background 0.2s; }
+.qopt { min-height: 46px; padding: 0 18px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2); font-weight: 500; font-size: 15px; transition: transform 0.2s var(--ease-out), box-shadow 0.2s, background 0.2s; }
 .qopt.han, .qopt .han { font-size: 22px; }
 .qopt:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--accent); }
 .qopt.is-glyph { width: 64px; height: 64px; padding: 6px; }
@@ -345,7 +345,7 @@
 .trap { position: relative; display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: start; padding: 16px; border-radius: 20px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
 .trap .g { border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); padding: 3px; }
 .trap .g .ink-brush.is-hl { stroke: var(--rel-form); }
-.trap .kind { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
+.trap .kind { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0; color: var(--gold); }
 .trap b.han { display: block; font-size: 20px; font-weight: 400; margin-top: 2px; }
 .trap p { font-size: 13.5px; color: var(--ink-2); line-height: 1.45; margin-top: 4px; }
 .trap::after { content: "?"; position: absolute; top: 10px; right: 12px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 700 13px/1 var(--font-ui); color: var(--gold); background: var(--gold-soft); }

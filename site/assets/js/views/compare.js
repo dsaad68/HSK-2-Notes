@@ -12,7 +12,6 @@
     render() {
       const root = html(`<div class="wrap">
         <header class="page-head">
-          <span class="eyebrow">辨 · Compare</span>
           <h1 class="title-lg">Spot the difference<span class="zh-sub">形近偏旁</span></h1>
           <p class="lede">Most wrong answers in Part I come from radicals that look alike. Here they are side by side, with the strokes that tell them apart pulsing in red.</p>
         </header>

@@ -11,7 +11,7 @@
 
   function badge(n) {
     const s = App.store.state.sets[n];
-    if (!s) return `<span class="score-badge">Not started</span>`;
+    if (!s) return "";
     if (s.best === 3) return `<span class="score-badge is-perfect">${I.check} 3 / 3</span>`;
     return `<span class="score-badge is-partial">Best ${s.best} / 3</span>`;
   }
@@ -23,7 +23,6 @@
     render() {
       const root = html(`<div class="wrap">
         <header class="page-head">
-          <span class="eyebrow">练 · Exam sets</span>
           <h1 class="title-lg">HSK Exam Writing Section, Part 1<span class="zh-sub">根据部件组字</span></h1>
           <p class="lede">Every set from your practice exams, rebuilt to be interactive. Click a question, then click an option, or drag the option straight into the gap.</p>
         </header>
@@ -34,7 +33,7 @@
       const grid = $(".sets", root);
       H.SETS.forEach((S, i) => {
         const card = html(`<a class="set-card reveal" href="#/practice/${S.n}" style="--d:${(i % 3) * 70}ms">
-          <div class="set-card-head"><h3>Set ${S.n} <span>/ 15</span></h3>${badge(S.n)}</div>
+          <div class="set-card-head"><h3>Set ${S.n}</h3>${badge(S.n)}</div>
           <div class="set-opts"></div>
           <div class="set-words">${S.qs.map((q) => `<span class="py" style="font-family:var(--font-ui);font-size:14px;letter-spacing:0">${q.py.join(" ")}</span>`).join("")}</div>
         </a>`);

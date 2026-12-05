@@ -35,31 +35,22 @@
     nav: "vocab",
     title: "Graphs",
     render() {
-      const { HUBS, WORDS, LINKED, NEW_TAG } = VB();
+      const { HUBS, WORDS } = VB();
       const st = VB().stats();
-      const fresh = [...WORDS.values()].filter((w) => w.l === 2).length;
       // start with a family whose hub is a word of its own (儿 and 子 are mostly endings)
       const firstNew = HUBS.find((h) => h.word && !VB().seen(h.id)) || HUBS.find((h) => h.word);
       const sort = App.store.setting("vgSort") || "size";
       const only = App.store.setting("vgNew") ? "new" : "all";
-      const arrowIcon = `<svg viewBox="0 0 40 16" aria-hidden="true"><path d="M2 8H36M30 3l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
       const root = html(`<div class="page-vocab">
         <section class="hero wrap vg-hero">
           <div class="hero-grid">
             <div class="hero-copy">
-              <span class="eyebrow">HSK 2 · 词汇 Vocabulary</span>
-              <h1 class="title-xl">One character, <em>a family of words</em>.</h1>
+              <h1 class="title-xl">The HSK 2 word list, grouped by shared character</h1>
               <p class="lede">Every word in the HSK 2 list that shares a character is drawn as a graph: the shared character in red, its words branching out. Know <span class="han">车</span> and you're already halfway to <span class="han">火车</span>, <span class="han">开车</span> and <span class="han">车站</span>.</p>
               <div class="btn-row">
                 <a class="btn btn-primary" href="${VB().href(firstNew.id)}">${st.seen ? "Continue with" : "Start with"} <span class="han">${firstNew.h}</span> ${App.icon.arrow}</a>
                 <a class="btn" href="#/vocab/quiz">Quiz yourself</a>
-              </div>
-              <div class="hero-stats">
-                <div><b>${HUBS.length}</b><span>graphs · 图</span></div>
-                <div><b>${WORDS.size}</b><span>words in the list</span></div>
-                <div><b>${LINKED.size}</b><span>words in a graph</span></div>
-                <div><b>${fresh}</b><span>new in HSK 2</span></div>
               </div>
             </div>
             <div class="vg-stage card" aria-label="Animated vocabulary graphs"><div class="stage-tag">词汇图 · word graph</div></div>
@@ -68,17 +59,10 @@
 
         <section class="section wrap" id="graphs">
           <div class="section-head reveal">
-            <div><span class="eyebrow">${HUBS.length} graphs · 图</span><h2 class="title-lg" style="margin-top:12px">Every family in the word list</h2></div>
-            <p class="muted" style="max-width:440px">Built from the ${WORDS.size}-word HSK 2 list. A character gets a graph once two or more words share it. Tap a red character to open its graph, or a blue one to jump to the next family.</p>
+            <h2 class="title-lg">All ${HUBS.length} character families</h2>
+            <p class="muted" style="max-width:440px">From the ${WORDS.size}-word HSK 2 list: a character gets a family once two or more words share it. Open a card to see its graph.</p>
           </div>
-          <div class="vg-legend reveal">
-            <span><b class="han vg-h">车</b> the shared character</span>
-            <span><span class="han vg-link is-demo">火</span> has its own graph</span>
-            <span>${NEW_TAG} new in HSK 2</span>
-            <span class="vg-legend-dir"><span class="han">车</span>${arrowIcon}<span class="han">车站</span> starts with it</span>
-            <span class="vg-legend-dir"><span class="han">火车</span><span class="vg-flip">${arrowIcon}</span><span class="han">车</span> ends with it</span>
-          </div>
-          <div class="vg-toolbar reveal">
+          <div class="vg-toolbar">
             <label class="vg-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
               <input type="search" placeholder="Search 字, pinyin or English" aria-label="Search the graphs" autocomplete="off" spellcheck="false"></label>
             <div class="seg vg-only" role="group" aria-label="Which graphs"><button data-v="all" aria-pressed="${only === "all"}">All</button><button data-v="new" aria-pressed="${only === "new"}">With new words</button></div>
@@ -96,10 +80,9 @@
         const c = html(`<article class="card vg-card${VB().seen(h.id) ? " is-seen" : ""}" data-hub="${h.id}">
           <a class="vg-box vg-box-link" href="${VB().href(h.id)}" aria-label="Open the graph of ${h.h}: ${h.en}"><span class="han vg-box-h">${h.h}</span>${h.alt ? `<span class="py vg-box-py">${VB().hubPy(h)}</span>` : ""}<span class="vg-box-pos">${VB().posLine(h.pos)}</span><span class="vg-box-en">${h.en}</span>${App.icon.arrow}</a>
           <div class="vg-card-top"><span class="vg-card-n">${plural(h.leaves.length, "word")}</span>${h.fresh ? `<span class="vg-card-new">${h.fresh} new</span>` : ""}<span class="vg-card-seen" title="You've opened this graph">${App.icon.check}</span></div>
-          <div class="vg-fan-wrap"></div>
+          <p class="vg-words han">${h.leaves.map((w) => `<span${(WORDS.get(w) || {}).l === 2 ? ' class="is-new" title="New in HSK 2"' : ""}>${w}</span>`).join(" ")}</p>
         </article>`);
-        $(".vg-fan-wrap", c).appendChild(VB().fan(h, { size: "sm" }));
-        // the whole card opens the graph; links inside it (blue characters) keep their own target
+        // the whole card opens the graph
         c.addEventListener("click", (ev) => {
           if (ev.target.closest("a, button") || (window.getSelection && String(window.getSelection()).length)) return;
           App.go(VB().href(h.id));
@@ -124,7 +107,6 @@
         grid.replaceChildren(...list.map((h) => cards.get(h.id)));
         count.textContent = list.length === HUBS.length ? `${HUBS.length} graphs` : `${list.length} of ${HUBS.length} graphs`;
         empty.hidden = !!list.length;
-        requestAnimationFrame(() => VB().redraw(list.map((h) => $(".vg-fan", cards.get(h.id)))));
       };
       let t = 0;
       input.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { state.q = input.value; apply(); }, 90); });
@@ -133,16 +115,6 @@
       App.onKey((ev) => { if (ev.key === "/" ) { input.focus(); return true; } return false; });
       apply();
 
-      // draw each graph as it scrolls into view
-      if ("IntersectionObserver" in window && !App.reduceMotion()) {
-        const io = new IntersectionObserver((ents) => ents.forEach((en) => {
-          if (!en.isIntersecting) return;
-          io.unobserve(en.target);
-          $(".vg-fan", en.target).classList.add("is-drawn");
-        }), { rootMargin: "0px 0px -6% 0px", threshold: 0.15 });
-        cards.forEach((c) => io.observe(c));
-        App.onCleanup(() => io.disconnect());
-      } else cards.forEach((c) => $(".vg-fan", c).classList.add("is-drawn"));
 
       this.root = root;
       return root;

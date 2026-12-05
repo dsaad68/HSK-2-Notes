@@ -19,8 +19,8 @@
   function card(r, delay) {
     const studied = App.store.isStudied(r.id);
     const tags = r.isExtra
-      ? `<span class="rad-tag is-level">HSK 2</span><span class="rad-tag">Exam option</span>`
-      : `<span class="rad-tag is-level">HSK 2</span><span class="rad-tag">Lesson ${r.lesson} <span class="han">第${LESSON_ZH[r.lesson - 1]}课</span></span>`;
+      ? `<span class="rad-tag">Exam option</span>`
+      : `<span class="rad-tag">Lesson ${r.lesson} <span class="han">第${LESSON_ZH[r.lesson - 1]}课</span></span>`;
     const c = html(`<a class="rad-card reveal" href="#/learn/${r.id}" style="--d:${delay || 0}ms" aria-label="${r.name} ${r.py}, ${r.en}${r.isExtra ? "" : ", HSK 2 lesson " + r.lesson}">
       <div class="rad-tags">${tags}</div>
       <div class="rad-card-top">
@@ -53,9 +53,8 @@
       const st = App.stats();
       const root = html(`<div class="wrap">
         <header class="page-head">
-          <span class="eyebrow">学 · Learn</span>
           <h1 class="title-lg">The 30 radicals<span class="zh-sub">偏旁</span></h1>
-          <p class="lede">In textbook order. Each card shows its level and lesson. Hover a card to watch it being written, and open it for stroke order, its origin, examples and handwriting practice.</p>
+          <p class="lede">In textbook order, with the lesson each one comes from. Hover a card to watch it being written, and open it for stroke order, its origin, examples and handwriting practice.</p>
         </header>
         <div class="atlas-bar">
           <div class="filters" role="group" aria-label="Filter by position"></div>
@@ -63,7 +62,7 @@
         </div>
         <div class="rad-grid atlas-grid"></div>
         <section class="section">
-          <div class="section-head"><div><span class="eyebrow">Also in the exam</span><h2 class="title-md" style="margin-top:10px">8 more components from the answer options</h2></div>
+          <div class="section-head"><h2 class="title-md">8 more components from the exam options</h2>
           <p class="muted" style="max-width:440px">These come up as options in the 15 exam sets but aren't among the textbook's 30. They're worth a look too.</p></div>
           <div class="rad-grid extras-grid"></div>
         </section>

@@ -21,7 +21,8 @@
     action: P('<path d="M3.5 12h13"/><path d="M12.5 6.5 18 12l-5.5 5.5"/><path d="M21 6v12"/>'),
     pair: P('<circle cx="8.8" cy="12" r="5.3"/><circle cx="15.2" cy="12" r="5.3"/>'),
     pin: P('<path d="M12 21.2s-6.6-6-6.6-11.1a6.6 6.6 0 0 1 13.2 0c0 5.1-6.6 11.1-6.6 11.1z"/><circle cx="12" cy="10" r="2.4"/>'),
-    spark: P('<path d="M12 3.2l1.9 5.6 5.6 1.9-5.6 1.9L12 18.2l-1.9-5.6-5.6-1.9 5.6-1.9z"/><path d="M19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'),
+    gap: P('<path d="M3 16h4"/><path d="M17 16h4"/><rect x="9" y="9.5" width="6" height="8" rx="1.5"/>'),
+    plus: P('<path d="M12 5v14"/><path d="M5 12h14"/>'),
     write: P('<path d="M4 20l1-4.5L16 4.5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M14 6.5l3 3"/>')
   };
   const patTag = (pat) => { const p = E.PATTERNS[pat]; return `<span class="pat-tag" data-pat="${pat}">${ICON[p.icon]}<span>${p.short}</span></span>`; };
@@ -135,7 +136,7 @@
           pth.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 520, delay: k * 90, easing: "cubic-bezier(.6,0,.2,1)", fill: "backwards" })
             .finished.then(() => { pth.style.strokeDasharray = ""; }).catch(() => {});
         });
-        $$(".b-thread-dot", svg).forEach((d, k) => d.animate([{ opacity: 0, transform: "scale(0)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: 420 + k * 90, fill: "backwards", easing: "ease-out" }));
+        $$(".b-thread-dot", svg).forEach((d, k) => d.animate([{ opacity: 0, transform: "scale(0.6)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: 420 + k * 90, fill: "backwards", easing: "ease-out" }));
       }
     }
     if ("ResizeObserver" in window) {
@@ -388,7 +389,7 @@
   }
 
   const kindLabel = { build: "Build the word", meaning: "What does it mean?", cloze: "Fill the gap" };
-  const qHead = (q) => `<div class="qz-kind"><span class="qz-kind-i">${q.type === "build" ? ICON.write : q.type === "meaning" ? ICON.tag : ICON.spark}</span>${kindLabel[q.type]}${q.L && q.showLesson ? `<span class="qz-from">Lesson ${q.L.n}</span>` : ""}</div>`;
+  const qHead = (q) => `<div class="qz-kind"><span class="qz-kind-i">${q.type === "build" ? ICON.write : q.type === "meaning" ? ICON.tag : ICON.gap}</span>${kindLabel[q.type]}${q.L && q.showLesson ? `<span class="qz-from">Lesson ${q.L.n}</span>` : ""}</div>`;
 
   /* --- Build: tap the right characters, in order, from the lesson's source words --- */
   function qBuild(q, settle, alive) {

@@ -17,10 +17,9 @@
       const root = html(`<div class="wrap">
         <header class="page-head course-hero">
           <div>
-            <span class="eyebrow">课 · Course</span>
-            <h1 class="title-lg">How radicals work<span class="zh-sub">偏旁课</span></h1>
+              <h1 class="title-lg">How radicals work<span class="zh-sub">偏旁课</span></h1>
             <p class="lede">Nine short lessons. You'll see where radicals come from, the four ways characters are built, why radicals change shape, how to decode their names, and how all of it helps in the HSK Exam Writing Section, Part 1.</p>
-            <div class="course-meta"><span class="chip">9 lessons</span><span class="chip">≈ 15 minutes</span><span class="chip chip-accent">A quick check in each lesson</span></div>
+            <p class="course-meta muted">9 lessons, about 15 minutes, with a quick check in each.</p>
           </div>
           <div class="course-progress"><span class="cp-label"></span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div></div>
         </header>
@@ -44,7 +43,7 @@
           <header class="lsn-head"><span class="lsn-n">${n}</span><div><span class="eyebrow">${L.zh}</span><h2 class="title-md">${L.title}</h2></div></header>
           <div class="lsn-text">${L.body.map((p) => `<p>${p}</p>`).join("")}</div>
           <div class="lsn-visual"></div>
-          ${L.fact ? `<div class="fact-chip">${I.spark}<span>${L.fact}</span></div>` : ""}
+          ${L.fact ? `<div class="fact-chip">${I.bulb}<span>${L.fact}</span></div>` : ""}
           <div class="takeaway">${I.bulb}<div><b>Remember:</b> ${L.takeaway}</div></div>
           ${L.check ? `<div class="qcheck"></div>` : ""}
         </section>`);
@@ -66,7 +65,7 @@
       const root = this.root, d = this.done();
       const checks = C.LESSONS.filter((L) => L.check);
       const n = checks.filter((L) => d[L.id]).length;
-      $(".cp-label", root).textContent = n === checks.length ? `All ${n} quick checks done 🎉` : `${n} of ${checks.length} quick checks done`;
+      $(".cp-label", root).textContent = n === checks.length ? `All ${n} quick checks done` : `${n} of ${checks.length} quick checks done`;
       requestAnimationFrame(() => { $(".course-progress .bar-fill", root).style.width = (n / checks.length) * 100 + "%"; });
       $$(".toc a", root).forEach((a) => {
         const ok = !!d[a.dataset.id];

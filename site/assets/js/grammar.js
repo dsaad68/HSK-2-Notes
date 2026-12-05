@@ -1178,7 +1178,7 @@
   /* ======================================================================
      Quiz questions
      ====================================================================== */
-  const head = (q, label) => `<div class="qz-kind"><span class="qz-kind-i">${App.expr.ICON.spark}</span>${label}<span class="qz-from">${q.showLesson ? `Lesson ${q.p.L.n} · ` : ""}${q.p.short}</span></div>`;
+  const head = (q, label) => `<div class="qz-kind"><span class="qz-kind-i">${App.expr.ICON.gap}</span>${label}<span class="qz-from">${q.showLesson ? `Lesson ${q.p.L.n} · ` : ""}${q.p.short}</span></div>`;
   const BLANK = `<span class="qz-blank"><span class="qz-blank-in">　</span></span>`;
   const dialogue = (q) => q.ctx.length ? `<div class="g-dlg">${q.ctx.map(([who, s]) => `<div class="g-dlg-line"><span class="g-dlg-who">${who}</span><p class="han">${s.replace("＿＿", BLANK)}</p></div>`).join("")}</div>` : "";
   const enHTML = (q) => (q.en || "").split(" · ").map((x) => `<span>${x}</span>`).join("");

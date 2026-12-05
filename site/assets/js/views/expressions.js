@@ -11,7 +11,7 @@
   /* Score dots for a lesson card / pill */
   const dots = (L) => {
     const b = best(L.n);
-    if (!b) return `<span class="xl-new">New</span>`;
+    if (!b) return "";
     return `<span class="xl-dots" aria-label="Best ${b.best} of ${L.quiz.length}">${L.quiz.map((_, k) => `<i class="${k < b.best ? "on" : ""}"></i>`).join("")}</span>`;
   };
 
@@ -38,17 +38,11 @@
         <section class="hero wrap x-hero">
           <div class="hero-grid">
             <div class="hero-copy">
-              <span class="eyebrow">HSK 2 · 词组 Expressions</span>
-              <h1 class="title-xl">New words from <em>words you know</em>.</h1>
+              <h1 class="title-xl">New words from words you know</h1>
               <p class="lede">Every lesson teaches three new expressions, and each one keeps a piece of two words you already know: <span class="han">茶</span> tea + <span class="han">杯子</span> cup → <span class="han">茶杯</span> teacup. Once you see how the pieces join, new words become easy to guess.</p>
               <div class="btn-row">
                 <a class="btn btn-primary" href="#/expressions/${next.n}">${st.tried ? "Continue with" : "Start"} lesson ${next.n} ${App.icon.arrow}</a>
                 <a class="btn" href="#/expressions/review">Mixed review</a>
-              </div>
-              <div class="hero-stats">
-                <div><b>${E.LESSONS.length}</b><span>lessons · 课</span></div>
-                <div><b>${total}</b><span>expressions · 词组</span></div>
-                <div><b>${PAT_ORDER.length}</b><span>word patterns</span></div>
               </div>
             </div>
             <div class="x-stage card" aria-label="Animated word building"><div class="x-stage-label"><span class="han">学一学</span> Learn the new expressions</div></div>
@@ -57,12 +51,11 @@
 
         <section class="section wrap">
           <div class="section-head reveal">
-            <div><span class="eyebrow">How it works</span><h2 class="title-lg" style="margin-top:12px">Four rules that make it click</h2></div>
+            <h2 class="title-lg">Four rules for building words</h2>
             <p class="muted" style="max-width:430px">Almost every new expression follows these. Learn them once and you can guess words you've never seen.</p>
           </div>
           <div class="rules">
             <article class="card rule reveal">
-              <div class="rule-n">1</div>
               <div class="rule-body"><h3 class="title-md">The last character is the boss</h3>
               <p>It says what the thing <b>is</b>. Everything in front only says <b>which one</b>.</p></div>
               <div class="rule-vis boss">
@@ -75,7 +68,6 @@
               </div>
             </article>
             <article class="card rule reveal" style="--d:70ms">
-              <div class="rule-n">2</div>
               <div class="rule-body"><h3 class="title-md"><span class="han">子</span> falls off</h3>
               <p><span class="han">子</span> is only a noun ending, so when a word lends a piece, <span class="han">子</span> stays behind.</p></div>
               <div class="rule-vis drop">
@@ -83,7 +75,6 @@
               </div>
             </article>
             <article class="card rule reveal" style="--d:140ms">
-              <div class="rule-n">3</div>
               <div class="rule-body"><h3 class="title-md">Same word, different piece</h3>
               <p>Take the character that carries the meaning you need. <span class="han">衣服</span> gives <span class="han">衣</span> to one word and <span class="han">服</span> to another.</p></div>
               <div class="rule-vis pick">
@@ -96,7 +87,6 @@
               </div>
             </article>
             <article class="card rule reveal" style="--d:210ms">
-              <div class="rule-n">4</div>
               <div class="rule-body"><h3 class="title-md">Light tones come back</h3>
               <p>A syllable that is light (no tone) at the end of a word gets its full tone back when it moves to the front or the end of a new word.</p></div>
               <div class="rule-vis tone">
@@ -112,8 +102,8 @@
 
         <section class="section wrap">
           <div class="section-head reveal">
-            <div><span class="eyebrow">${PAT_ORDER.length} patterns</span><h2 class="title-lg" style="margin-top:12px">What kind of word is it?</h2></div>
-            <p class="muted" style="max-width:430px">All ${total} expressions fit one of these patterns. The bar shows how many use each one. Tap a word to open its lesson.</p>
+            <h2 class="title-lg">${PAT_ORDER.length} kinds of word</h2>
+            <p class="muted" style="max-width:430px">All ${total} expressions fit one of these patterns. Tap a word to open its lesson.</p>
           </div>
           <div class="patterns">
             ${PAT_ORDER.map((id, k) => {
@@ -121,7 +111,7 @@
               return `<article class="card pat-card reveal${id === "kind" ? " is-wide" : ""}" data-pat="${id}" style="--d:${k * 50}ms">
                 <div class="pat-head"><span class="pat-icon">${X().ICON[p.icon]}</span>
                   <div><h3>${p.label} <span class="han pat-zh">${p.zh}</span></h3>
-                  <div class="pat-meter" role="img" aria-label="${list.length} of ${total} expressions"><i style="--w:${((list.length / total) * 100).toFixed(1)}%"></i><span>${list.length} of ${total}</span></div></div>
+                  <div class="pat-count">${list.length} expression${list.length === 1 ? "" : "s"}</div></div>
                 </div>
                 <div class="pat-formula"><span class="pf">${p.formula[0]}</span><span class="pf-plus">+</span><span class="pf is-head">${p.formula[1]}</span></div>
                 <p class="pat-desc">${p.desc}</p>
@@ -134,14 +124,13 @@
 
         <section class="section wrap" id="lessons">
           <div class="section-head reveal">
-            <div><span class="eyebrow">Lessons · 课</span><h2 class="title-lg" style="margin-top:12px">${E.LESSONS.length} lessons, three words each</h2></div>
+            <h2 class="title-lg">${E.LESSONS.length} lessons, three words each</h2>
             <p class="muted" style="max-width:430px">Each lesson ends with three quick questions, and your best score is saved here. (Lesson 6 has no expressions page.)</p>
           </div>
           <div class="x-lessons">
             ${E.LESSONS.map((L, k) => `<a class="card x-lesson reveal" href="#/expressions/${L.n}" style="--d:${(k % 4) * 50}ms">
               <div class="xl-top"><span class="xl-n">${L.n}</span><span class="han xl-zh">${L.zh}</span>${dots(L)}</div>
               <div class="xl-words">${L.items.map((e) => `<div><span class="han">${e.w}</span><small class="py">${e.py}</small></div>`).join("")}</div>
-              <div class="xl-go">Open lesson ${App.icon.arrow}</div>
             </a>`).join("")}
           </div>
         </section>
