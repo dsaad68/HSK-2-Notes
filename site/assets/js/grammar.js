@@ -1115,6 +1115,348 @@
     ]
   });
 
+  /* ---- lessons 10–15 ---- */
+  /* 主谓谓语句 — the predicate is itself a small subject + predicate */
+  VIS.zhuwei = () => formsVis("gv-zhuwei", {
+    all: [
+      ["s", "弟弟", "dìdi", "p", "", "subject"],
+      ["s2", "手", "shǒu", "f", "", "small subject"],
+      ["pred", "很小", "hěn xiǎo", "", "", "its predicate"],
+      ["q", "吗", "ma", "m"]
+    ],
+    forms: [
+      { lab: "弟弟手很小", step: 1, on: "s s2 pred", p: "。", en: "My younger brother has <b>small hands</b>.", sub: "<span class=\"han\">手很小</span> is a subject + predicate of its own. Together it describes <span class=\"han\">弟弟</span>." },
+      { lab: "刘明工作很忙", step: 2, on: "s s2 pred", set: { s: ["刘明", "Liú Míng"], s2: ["工作", "gōngzuò"], pred: ["很忙", "hěn máng"] }, flag: { s2: "part of 刘明" }, p: "。", en: "Liu Ming is <b>very busy at work</b>.", sub: "The small subject <span class=\"han\">工作</span> is a part of the main subject." },
+      { lab: "陈天中学习很好", step: 2, on: "s s2 pred", set: { s: ["陈天中", "Chén Tiānzhōng"], s2: ["学习", "xuéxí"], pred: ["很好", "hěn hǎo"] }, flag: { s2: "part of him" }, p: "。", en: "Chen Tianzhong <b>does very well in his studies</b>.", sub: "Same shape: main subject, then a part of it, then what it is like." },
+      { lab: "这件事他知道", step: 3, on: "s s2 pred", set: { s: ["这件事", "zhè jiàn shì"], s2: ["他", "tā"], pred: ["知道", "zhīdào"] }, flag: { s2: "related to it" }, p: "。", en: "<b>He knows</b> about this.", sub: "<span class=\"han\">他</span> isn't part of <span class=\"han\">这件事</span>, but it is related to it." },
+      { lab: "我的书包你看见了吗", step: 4, on: "s s2 pred q", set: { s: ["我的书包", "wǒ de shūbāo"], s2: ["你", "nǐ"], pred: ["看见了", "kànjiàn le"] }, flag: { s2: "related to it" }, p: "？", en: "Have you seen <b>my schoolbag</b>?", sub: "The bag comes first; <span class=\"han\">你看见了吗</span> asks about it." }
+    ]
+  });
+
+  /* 选择问句 — 还是 offers a choice in a question */
+  VIS.xuanze = () => formsVis("gv-xuanze", {
+    all: [
+      ["s", "你", "nǐ", ""],
+      ["v", "吃", "chī", ""],
+      ["shi", "是", "shì", "m"],
+      ["a", "饺子", "jiǎozi", "f", "", "A"],
+      ["hs", "还是", "háishi", "m", "", "or"],
+      ["c", "包子", "bāozi", "f", "is-jade", "B"]
+    ],
+    forms: [
+      { lab: "饺子还是包子", step: 1, on: "s v a hs c", p: "？", en: "Will you have <b>dumplings or baozi</b>?", sub: "<span class=\"han\">还是</span> sits between the two choices." },
+      { lab: "今天还是明天", step: 1, on: "a hs c", set: { a: ["今天", "jīntiān"], c: ["明天", "míngtiān"] }, p: "？", en: "<b>Today or tomorrow</b>?", sub: "After <span class=\"han\">我们什么时候去看电影？</span> the choice can stand on its own." },
+      { lab: "是……还是……", step: 2, on: "shi a hs c", set: { a: ["您准备考试", "nín zhǔnbèi kǎoshì"], c: ["我准备考试", "wǒ zhǔnbèi kǎoshì"] }, p: "？", en: "Is it <b>you</b> preparing for the exam, <b>or me</b>?", sub: "<span class=\"han\">是</span> can go in front of A." },
+      { lab: "打篮球、踢足球还是游泳", step: 3, on: "s v a hs c", set: { v: ["更喜欢", "gèng xǐhuan"], a: ["打篮球、踢足球", "dǎ lánqiú, tī zúqiú"], c: ["游泳", "yóuyǒng"] }, flag: { a: "A, B", c: "C" }, p: "？", en: "Which do you like more: basketball, football <b>or</b> swimming?", sub: "List the choices with <span class=\"han\">、</span> and put <span class=\"han\">还是</span> before the last one." },
+      { lab: "茶、咖啡还是奶茶", step: 3, on: "s v a hs c", set: { v: ["喝", "hē"], a: ["茶、咖啡", "chá, kāfēi"], c: ["奶茶", "nǎichá"] }, flag: { a: "A, B", c: "C" }, p: "？", en: "Will you have tea, coffee <b>or</b> milk tea?", sub: "Three choices, one <span class=\"han\">还是</span>." },
+      { lab: "饺子。", step: 4, on: "a", flag: { a: "the choice" }, p: "。", en: "Dumplings.", sub: "The answer picks one: <span class=\"han\">你吃饺子还是包子？——饺子。</span>" }
+    ]
+  });
+
+  /* 要/快/快要/就要……了 — about to happen; 就要 with a time word */
+  VIS.jiuyao = () => formsVis("gv-jiuyao", {
+    all: [
+      ["s", "火车", "huǒchē", ""],
+      ["t", "下星期", "xià xīngqī", "p", "", "time word"],
+      ["m", "快", "kuài", "m"],
+      ["v", "开", "kāi", "f"],
+      ["le", "了", "le", "m"]
+    ],
+    forms: [
+      { lab: "快……了", step: 1, on: "s m v le", p: "。", en: "The train is <b>about to</b> leave.", sub: "<span class=\"han\">快</span> and <span class=\"han\">了</span> wrap the action." },
+      { lab: "快要……了", step: 2, on: "s m v le", set: { s: ["饭菜", "fàncài"], m: ["快要", "kuài yào"], v: ["做好", "zuòhǎo"] }, p: "。", en: "The food is <b>nearly</b> ready.", sub: "<span class=\"han\">快要</span> works the same way." },
+      { lab: "要……了", step: 3, on: "m v le", set: { m: ["要", "yào"], v: ["下雨", "xià yǔ"] }, p: "。", en: "It's <b>going to</b> rain.", sub: "<span class=\"han\">要</span> alone says it too." },
+      { lab: "下星期就要……了", step: 4, on: "s t m v le", set: { s: ["我们", "wǒmen"], m: ["就要", "jiù yào"], v: ["考试", "kǎoshì"] }, flag: { m: "with a time word" }, p: "。", en: "We have the exam <b>next week</b>.", sub: "With a time word like <span class=\"han\">下星期</span>, use <span class=\"han\">就要</span>." },
+      { lab: "明天就要……了", step: 4, on: "s t m v le", set: { s: ["我", "wǒ"], t: ["明天", "míngtiān"], m: ["就要", "jiù yào"], v: ["回国", "huí guó"] }, flag: { m: "with a time word" }, p: "。", en: "I'm going back to my country <b>tomorrow</b>.", sub: "Same pattern: time word, <span class=\"han\">就要</span>, action, <span class=\"han\">了</span>." }
+    ]
+  });
+  /* 着 (1) — verb + 着: an action or state keeps going; 没 + verb + 着 */
+  VIS.zhe1 = () => formsVis("gv-zhe1", {
+    all: [
+      ["s", "教室的门", "jiàoshì de mén", ""],
+      ["neg", "没", "méi", "m"],
+      ["v", "开", "kāi", "f"],
+      ["zhe", "着", "zhe", "m"],
+      ["ne", "呢", "ne", ""]
+    ],
+    forms: [
+      { lab: "坐着", step: 1, on: "s v zhe", set: { s: ["那你在这儿", "nà nǐ zài zhèr"], v: ["坐", "zuò"] }, flag: { zhe: "keeps going" }, p: "。", en: "Then you <b>sit</b> here.", sub: "<span class=\"han\">着</span> right after the verb: the action keeps going." },
+      { lab: "拿着呢", step: 1, on: "s v zhe ne", set: { s: ["我", "wǒ"], v: ["拿", "ná"] }, flag: { zhe: "keeps going" }, p: "。", en: "I've <b>got it</b> (in my hand).", sub: "In the dialogues <span class=\"han\">呢</span> often closes the sentence: <span class=\"han\">别找了，我拿着呢</span>." },
+      { lab: "门开着", step: 2, on: "s v zhe", flag: { zhe: "state stays" }, p: "。", en: "The classroom door <b>is open</b>.", sub: "Someone opened the door, and it stays open." },
+      { lab: "门没开着", step: 3, on: "s neg v zhe", flag: { neg: "before the verb" }, p: "。", en: "The classroom door <b>isn't open</b>.", sub: "Negative: <span class=\"han\">没（有）</span> goes before the verb, and <span class=\"han\">着</span> stays." },
+      { lab: "没有开着", step: 3, on: "s neg v zhe", set: { s: ["窗户", "chuānghu"], neg: ["没有", "méiyǒu"] }, flag: { neg: "before the verb" }, p: "。", en: "The window <b>isn't open</b>.", sub: "<span class=\"han\">没有</span> works the same as <span class=\"han\">没</span>." }
+    ]
+  });
+
+  /* 着 (2) — verb + 着 + object; three ways to ask */
+  VIS.zhe2 = () => formsVis("gv-zhe2", {
+    all: [
+      ["s", "她", "tā", ""],
+      ["neg", "没", "méi", "m"],
+      ["v", "穿", "chuān", "f"],
+      ["mid", "没", "méi", "m"],
+      ["v2", "拿", "ná", "f"],
+      ["zhe", "着", "zhe", "m"],
+      ["o", "白色的裤子", "báisè de kùzi", "p"],
+      ["q", "吗", "ma", "f"]
+    ],
+    forms: [
+      { lab: "穿着裤子", step: 1, on: "s v zhe o", flag: { o: "object after 着" }, p: "。", en: "She <b>is wearing</b> white trousers.", sub: "The object comes after <span class=\"han\">着</span>: verb + 着 + object." },
+      { lab: "下着雨", step: 1, on: "s v zhe o", set: { s: ["外边", "wàibian"], v: ["下", "xià"], o: ["雨", "yǔ"] }, flag: { o: "object after 着" }, p: "。", en: "It<b>'s raining</b> outside.", sub: "Same order: <span class=\"han\">下着雨</span>, never <span class=\"han\">下雨着</span>." },
+      { lab: "没拿着咖啡", step: 2, on: "s neg v zhe o", set: { s: ["陈天中", "Chén Tiānzhōng"], v: ["拿", "ná"], o: ["咖啡", "kāfēi"] }, flag: { neg: "before the verb", o: "object after 着" }, p: "。", en: "Chen Tianzhong <b>isn't holding</b> a coffee.", sub: "<span class=\"han\">没</span> before the verb; the object still follows <span class=\"han\">着</span>." },
+      { lab: "……吗？", step: 3, on: "s v zhe q", set: { s: ["教室的门", "jiàoshì de mén"], v: ["开", "kāi"] }, flag: { q: "ask" }, p: "？", en: "Is the classroom door <b>open</b>?", sub: "Way 1: add <span class=\"han\">吗</span> at the end." },
+      { lab: "……没有？", step: 4, on: "s v zhe q", set: { s: ["白家月", "Bái Jiāyuè"], v: ["坐", "zuò"], q: ["没有", "méiyǒu"] }, flag: { q: "ask" }, p: "？", en: "Is Bai Jiayue <b>sitting down</b>?", sub: "Way 2: add <span class=\"han\">没有</span> at the end." },
+      { lab: "拿没拿着", step: 5, on: "s v mid v2 zhe o", set: { v: ["拿", "ná"], o: ["手机", "shǒujī"] }, flag: { mid: "verb 没 verb" }, p: "？", en: "Does she <b>have</b> her phone with her?", sub: "Way 3: verb + <span class=\"han\">没</span> + verb + <span class=\"han\">着</span>." }
+    ]
+  });
+
+  /* 最 — before an adjective or a verb of feeling: above all the others */
+  VIS.zui = () => formsVis("gv-zui", {
+    all: [
+      ["grp", "在我们家，", "zài wǒmen jiā", "", "is-jade"],
+      ["s", "爸爸", "bàba", "p"],
+      ["vd", "说中文说得", "shuō Zhōngwén shuō de", ""],
+      ["zui", "最", "zuì", "m"],
+      ["adj", "高", "gāo", "f"],
+      ["rest", "吃中国菜", "chī Zhōngguó cài", ""]
+    ],
+    forms: [
+      { lab: "爸爸最高", step: 1, on: "grp s zui adj", flag: { grp: "the group", zui: "the most" }, p: "。", en: "In our family, Dad is <b>the tallest</b>.", sub: "<span class=\"han\">最</span> + adjective: taller than everyone else in the group." },
+      { lab: "最喜欢", step: 2, on: "s zui adj rest", set: { s: ["你", "nǐ"], adj: ["喜欢", "xǐhuan"] }, flag: { zui: "the most" }, p: "。", en: "You like Chinese food <b>the most</b>.", sub: "<span class=\"han\">最</span> also goes before a verb of feeling like <span class=\"han\">喜欢</span>." },
+      { lab: "最想", step: 2, on: "s zui adj rest", set: { s: ["我", "wǒ"], adj: ["想", "xiǎng"], rest: ["去西安旅游", "qù Xī'ān lǚyóu"] }, flag: { zui: "the most" }, p: "。", en: "Xi'an is where I <b>most</b> want to travel.", sub: "<span class=\"han\">想</span> is a verb of feeling too." },
+      { lab: "说得最好", step: 3, on: "grp s vd zui adj", set: { grp: ["你们班", "nǐmen bān"], s: ["谁", "shéi"], adj: ["好", "hǎo"] }, flag: { grp: "the group", zui: "the most" }, p: "？", en: "Who in your class speaks Chinese <b>best</b>?", sub: "<span class=\"han\">最</span> + adjective can come after <span class=\"han\">得</span>." },
+      { lab: "做得最好吃", step: 3, on: "s vd zui adj", set: { s: ["这里的鱼", "zhèli de yú"], vd: ["做得", "zuò de"], adj: ["好吃", "hǎochī"] }, flag: { zui: "the most" }, p: "。", en: "The fish here is cooked <b>the best</b>.", sub: "Same move: verb + <span class=\"han\">得</span> + <span class=\"han\">最</span> + adjective." }
+    ]
+  });
+  /* 比较句（4） — A 比 B + adjective + 多了 / 得多: a big difference */
+  VIS.biduo = () => formsVis("gv-biduo", {
+    all: [
+      ["a", "我这里", "wǒ zhèlǐ", "p", "", "A"],
+      ["bi", "比", "bǐ", "m"],
+      ["b", "北京", "Běijīng", "p", "is-jade", "B"],
+      ["adj", "冷", "lěng", "f"],
+      ["deg", "多了", "duō le", "m"]
+    ],
+    forms: [
+      { lab: "比北京冷", step: 1, on: "a bi b adj", p: "。", en: "It's colder here than in Beijing.", sub: "A plain <span class=\"han\">比</span> sentence: it doesn't say by how much." },
+      { lab: "冷多了", step: 2, on: "a bi b adj deg", flag: { deg: "much" }, p: "。", en: "It's <b>much</b> colder here than in Beijing.", sub: "<span class=\"han\">多了</span> goes right after the adjective: the gap is big." },
+      { lab: "快得多", step: 3, on: "a bi b adj deg", set: { a: ["坐飞机", "zuò fēijī"], b: ["坐火车", "zuò huǒchē"], adj: ["快", "kuài"], deg: ["得多", "de duō"] }, flag: { deg: "much" }, p: "。", en: "Flying is <b>much faster</b> than taking the train.", sub: "<span class=\"han\">得多</span> also goes after the adjective." },
+      { lab: "好喝得多", step: 4, on: "a bi b adj deg", set: { a: ["红茶", "hóngchá"], b: ["绿茶", "lǜchá"], adj: ["好喝", "hǎohē"], deg: ["得多", "de duō"] }, flag: { deg: "= 多了" }, p: "。", en: "Black tea tastes <b>much better</b> than green tea.", sub: "<span class=\"han\">得多</span> and <span class=\"han\">多了</span> mean the same." },
+      { lab: "好喝多了", step: 4, on: "a bi b adj deg", set: { a: ["红茶", "hóngchá"], b: ["绿茶", "lǜchá"], adj: ["好喝", "hǎohē"], deg: ["多了", "duō le"] }, flag: { deg: "= 得多" }, p: "。", en: "Black tea tastes <b>much better</b> than green tea.", sub: "Swap in <span class=\"han\">多了</span>: same meaning." }
+    ]
+  });
+
+  /* 比较句（5） — with verb + 得 + adjective, 比 + B goes before the verb or after 得 */
+  VIS.bide = () => formsVis("gv-bide", {
+    all: [
+      ["a", "妈妈", "māma", "p", "", "A"],
+      ["bi1", "比", "bǐ", "m"],
+      ["b1", "我", "wǒ", "p", "is-jade", "B"],
+      ["v", "睡", "shuì", ""],
+      ["de", "得", "de", "f"],
+      ["bi2", "比", "bǐ", "m"],
+      ["b2", "我", "wǒ", "p", "is-jade", "B"],
+      ["adj", "晚", "wǎn", ""]
+    ],
+    forms: [
+      { lab: "睡得晚", step: 1, on: "a v de adj", p: "。", en: "Mum goes to bed late.", sub: "Verb + <span class=\"han\">得</span> + adjective: the complement of state." },
+      { lab: "比我睡得晚", step: 2, on: "a bi1 b1 v de adj", p: "。", en: "Mum goes to bed <b>later than</b> me.", sub: "<span class=\"han\">比</span> + B can go before the verb." },
+      { lab: "比今天下得大", step: 2, on: "a bi1 b1 v de adj", set: { a: ["昨天", "zuótiān"], b1: ["今天", "jīntiān"], v: ["下", "xià"], adj: ["大", "dà"] }, p: "。", en: "It rained <b>harder</b> yesterday than today.", sub: "Same frame: A 比 B + verb + 得 + adjective." },
+      { lab: "跑得比白家月快", step: 3, on: "a v de bi2 b2 adj", set: { a: ["李文", "Lǐ Wén"], v: ["跑", "pǎo"], b2: ["白家月", "Bái Jiāyuè"], adj: ["快", "kuài"] }, p: "。", en: "Li Wen runs <b>faster than</b> Bai Jiayue.", sub: "Or <span class=\"han\">比</span> + B goes after <span class=\"han\">得</span>, right before the adjective." },
+      { lab: "睡得比我晚", step: 4, on: "a v de bi2 b2 adj", flag: { bi2: "same meaning" }, p: "。", en: "Mum goes to bed <b>later than</b> me.", sub: "<span class=\"han\">妈妈睡得比我晚</span> = <span class=\"han\">妈妈比我睡得晚</span>." }
+    ]
+  });
+
+  /* 比较句（6） — verb with an object and 得: object first, or repeat the verb */
+  VIS.biobj = () => formsVis("gv-biobj", {
+    all: [
+      ["s", "他", "tā", "", "", "A"],
+      ["vo", "踢足球", "tī zúqiú", "p"],
+      ["bi1", "比", "bǐ", "m"],
+      ["b1", "我", "wǒ", "", "is-jade", "B"],
+      ["v", "踢", "tī", "f"],
+      ["de", "得", "de", "m"],
+      ["bi2", "比", "bǐ", "m"],
+      ["b2", "我", "wǒ", "", "is-jade", "B"],
+      ["adj", "好", "hǎo", ""]
+    ],
+    forms: [
+      { lab: "踢足球踢得很好", step: 1, on: "s vo v de adj", set: { adj: ["很好", "hěn hǎo"] }, flag: { vo: "verb + object", v: "verb again" }, p: "。", en: "He plays football very well.", sub: "<span class=\"han\">得</span> can't follow the object, so the verb is said again." },
+      { lab: "汉字写得比……", step: 2, on: "s vo v de bi2 b2 adj", set: { s: ["白家月", "Bái Jiāyuè"], vo: ["汉字", "Hànzì"], v: ["写", "xiě"], b2: ["陈天中", "Chén Tiānzhōng"] }, flag: { vo: "object first" }, p: "。", en: "Bai Jiayue writes characters <b>better than</b> Chen Tianzhong.", sub: "Move the object to the front and say the verb once." },
+      { lab: "踢足球比我踢得", step: 3, on: "s vo bi1 b1 v de adj", flag: { vo: "verb + object", v: "verb again" }, p: "。", en: "He plays football <b>better than</b> me.", sub: "Or repeat the verb. <span class=\"han\">比</span> + B goes before the second <span class=\"han\">踢</span>." },
+      { lab: "踢足球踢得比我", step: 3, on: "s vo v de bi2 b2 adj", flag: { vo: "verb + object", v: "verb again" }, p: "。", en: "He plays football <b>better than</b> me.", sub: "With the repeated verb, <span class=\"han\">比</span> + B can also follow <span class=\"han\">得</span>." },
+      { lab: "跑步跑得比我", step: 4, on: "s vo v de bi2 b2 adj", set: { s: ["你", "nǐ"], vo: ["跑步", "pǎobù"], v: ["跑", "pǎo"], adj: ["快", "kuài"] }, flag: { vo: "separable word", v: "repeat 跑" }, p: "。", en: "You run <b>faster than</b> me.", sub: "<span class=\"han\">跑步</span> is a separable word: repeat its verb part <span class=\"han\">跑</span> before <span class=\"han\">得</span>." }
+    ]
+  });
+  /* 双宾语句 (2) — 拿 / 送 / 卖 + 给 + person + thing */
+  VIS.songgei = () => formsVis("gv-songgei", {
+    all: [
+      ["s", "就", "jiù", ""],
+      ["v", "送", "sòng", "m"],
+      ["gei", "给", "gěi", "m"],
+      ["who", "她", "tā", "p", "is-jade", "person"],
+      ["what", "花", "huā", "f", "", "thing"],
+      ["ba", "吧", "ba", ""]
+    ],
+    forms: [
+      { lab: "送给她花", step: 1, on: "s v gei who what ba", p: "。", en: "Teacher Wang likes flowers, so let's <b>give her flowers</b>.", sub: "One verb, two objects: the <b>person</b> first, then the <b>thing</b>." },
+      { lab: "送给她一本书", step: 1, on: "s v gei who what", set: { s: ["我想", "wǒ xiǎng"], what: ["一本书", "yì běn shū"] }, p: "。", en: "I'd like to <b>give her a book</b>.", sub: "Same order: <span class=\"han\">她</span> (person), then <span class=\"han\">一本书</span> (thing)." },
+      { lab: "拿给我一杯水", step: 2, on: "s v gei who what", set: { s: ["她", "tā"], v: ["拿", "ná"], who: ["我", "wǒ"], what: ["一杯水", "yì bēi shuǐ"] }, p: "。", en: "She <b>brought me</b> a glass of water.", sub: "<span class=\"han\">拿给</span>: bring or hand something to someone." },
+      { lab: "卖给我一本中文书", step: 3, on: "s v gei who what", set: { s: ["他", "tā"], v: ["卖", "mài"], who: ["我", "wǒ"], what: ["一本中文书", "yì běn Zhōngwén shū"] }, p: "。", en: "He <b>sold me</b> a Chinese book.", sub: "<span class=\"han\">卖给</span>: sell something to someone." },
+      { lab: "送给我一个手机", step: 4, on: "s v gei who what", set: { s: ["爸爸", "bàba"], who: ["我", "wǒ"], what: ["一个手机", "yí ge shǒujī"] }, flag: { gei: "right after the verb" }, p: "。", en: "Dad <b>gave me</b> a phone.", sub: "<span class=\"han\">给</span> comes straight after the verb, then the person, then the thing." }
+    ]
+  });
+
+  /* 比 (7) — an exact amount after the adjective */
+  VIS.binum = () => formsVis("gv-binum", {
+    all: [
+      ["a", "姐姐", "jiějie", "p", "", "A"],
+      ["bi", "比", "bǐ", "m"],
+      ["b", "我", "wǒ", "p", "is-jade", "B"],
+      ["adj", "大", "dà", ""],
+      ["le", "了", "le", ""],
+      ["amt", "三岁", "sān suì", "f", "", "how much"]
+    ],
+    forms: [
+      { lab: "姐姐比我大", step: 1, on: "a bi b adj", p: "。", en: "My older sister is <b>older than</b> me.", sub: "A plain <span class=\"han\">比</span> sentence: who is older, but not by how much." },
+      { lab: "大三岁", step: 2, on: "a bi b adj amt", p: "。", en: "My older sister is <b>three years</b> older than me.", sub: "The amount goes <b>after</b> the adjective." },
+      { lab: "大两岁", step: 2, on: "a bi b adj amt", set: { a: ["我", "wǒ"], b: ["弟弟", "dìdi"], amt: ["两岁", "liǎng suì"] }, p: "。", en: "I'm <b>two years</b> older than my younger brother.", sub: "Same frame: A 比 B + adjective + amount." },
+      { lab: "多了十个", step: 3, on: "a bi b adj le amt", set: { a: ["今天的词", "jīntiān de cí"], b: ["昨天", "zuótiān"], adj: ["多", "duō"], amt: ["十个", "shí ge"] }, p: "。", en: "Today there are <b>ten more</b> new words than yesterday.", sub: "The amount is a number + measure word: <span class=\"han\">十个</span>." },
+      { lab: "多二十个", step: 3, on: "a bi b adj amt", set: { a: ["这一课的汉字", "zhè yí kè de Hànzì"], b: ["第十课", "dì-shí kè"], adj: ["多", "duō"], amt: ["二十个", "èrshí ge"] }, p: "。", en: "This lesson has <b>twenty more</b> characters than Lesson 10.", sub: "Number + measure word, after the adjective." },
+      { lab: "快五个多小时", step: 4, on: "a bi b adj amt", set: { a: ["坐飞机", "zuò fēijī"], b: ["坐火车", "zuò huǒchē"], adj: ["快", "kuài"], amt: ["五个多小时", "wǔ ge duō xiǎoshí"] }, flag: { amt: "over five hours" }, p: "。", en: "Flying is <b>over five hours</b> faster than taking the train.", sub: "The amount can be rough: <span class=\"han\">五个多小时</span>." }
+    ]
+  });
+
+  /* 比 (8) — 一点儿 / 一些 after the adjective: a small difference */
+  VIS.bidian = () => formsVis("gv-bidian", {
+    all: [
+      ["a", "姐姐", "jiějie", "p", "", "A"],
+      ["bi", "比", "bǐ", "m"],
+      ["b", "我", "wǒ", "p", "is-jade", "B"],
+      ["adj", "高", "gāo", ""],
+      ["amt", "一点儿", "yìdiǎnr", "f", "", "a little"]
+    ],
+    forms: [
+      { lab: "姐姐比我高", step: 1, on: "a bi b adj", p: "。", en: "My older sister is <b>taller than</b> me.", sub: "A plain <span class=\"han\">比</span> sentence." },
+      { lab: "高一点儿", step: 2, on: "a bi b adj amt", p: "。", en: "My older sister is <b>a little</b> taller than me.", sub: "<span class=\"han\">一点儿</span> after the adjective: the difference is small." },
+      { lab: "长一点儿", step: 2, on: "a bi b adj amt", set: { a: ["这条白色的裤子", "zhè tiáo báisè de kùzi"], b: ["那条黑色的", "nà tiáo hēisè de"], adj: ["长", "cháng"] }, p: "。", en: "These white trousers are <b>a little</b> longer than the black ones.", sub: "A 比 B + adjective + <span class=\"han\">一点儿</span>." },
+      { lab: "大一些", step: 3, on: "a bi b adj amt", set: { a: ["那间教室", "nà jiān jiàoshì"], b: ["这间", "zhè jiān"], adj: ["大", "dà"], amt: ["一些", "yìxiē"] }, p: "。", en: "That classroom is <b>a little</b> bigger than this one.", sub: "<span class=\"han\">一些</span> works the same way as <span class=\"han\">一点儿</span>." },
+      { lab: "贵一点儿", step: 4, on: "bi b adj amt", set: { b: ["我们一起买的那个本子", "wǒmen yìqǐ mǎi de nàge běnzi"], adj: ["贵", "guì"] }, p: "。", en: "(It's) <b>a bit more expensive</b> than the notebook we bought together.", sub: "In conversation A can be left out when it's clear." }
+    ]
+  });
+  /* 存现句 (2) — place + verb + 着 + someone / something */
+  VIS.cunxian = () => formsVis("gv-cunxian", {
+    all: [
+      ["loc", "你家楼下", "nǐ jiā lóuxià", "p"],
+      ["v", "站", "zhàn", ""],
+      ["zhe", "着", "zhe", "m"],
+      ["x", "一个人", "yí ge rén", "f"]
+    ],
+    forms: [
+      { lab: "你家楼下……", step: 1, on: "loc v zhe x", flag: { loc: "place" }, p: "。", en: "Someone is standing <b>downstairs at your place</b>.", sub: "The sentence opens with the <b>place</b>." },
+      { lab: "拿着", step: 2, on: "loc v zhe x", set: { loc: ["爸爸手里", "bàba shǒu li"], v: ["拿", "ná"], x: ["一杯咖啡", "yì bēi kāfēi"] }, flag: { zhe: "verb + 着" }, p: "。", en: "Dad is <b>holding</b> a cup of coffee.", sub: "<span class=\"han\">着</span> goes right after the verb." },
+      { lab: "坐着不少学生", step: 3, on: "loc v zhe x", set: { loc: ["那间教室里", "nà jiān jiàoshì li"], v: ["坐", "zuò"], x: ["不少学生", "bù shǎo xuésheng"] }, flag: { x: "who is there" }, p: "。", en: "<b>Quite a few students</b> are sitting in that classroom.", sub: "Who or what is there comes last, usually not a specific one." },
+      { lab: "写着几个汉字", step: 3, on: "loc v zhe x", set: { loc: ["本子上面", "běnzi shàngmian"], v: ["写", "xiě"], x: ["几个汉字", "jǐ ge Hànzì"] }, flag: { x: "what is there" }, p: "。", en: "<b>A few Chinese characters</b> are written on the notebook.", sub: "Things work the same way as people." },
+      { lab: "椅子上坐着一个人", step: 4, on: "loc v zhe x", set: { loc: ["你的椅子上", "nǐ de yǐzi shang"], v: ["坐", "zuò"] }, flag: { loc: "location", v: "verb", zhe: "着", x: "person / thing" }, p: "。", en: "Someone is sitting on your chair.", sub: "Location + verb + <span class=\"han\">着</span> + person / thing." }
+    ]
+  });
+
+  /* 多 — in an exclamation: how …! */
+  VIS.duoexcl = () => formsVis("gv-duoexcl", {
+    all: [
+      ["s", "你一个人在这儿", "nǐ yí ge rén zài zhèr", ""],
+      ["duo", "多", "duō", "m"],
+      ["adj", "没意思", "méi yìsi", "f"],
+      ["a", "啊", "a", ""]
+    ],
+    forms: [
+      { lab: "好看", step: 1, on: "adj", set: { adj: ["好看", "hǎokàn"] }, p: "。", en: "It looks nice.", sub: "A plain adjective: a simple statement." },
+      { lab: "多好看啊", step: 1, on: "duo adj a", set: { adj: ["好看", "hǎokàn"] }, flag: { duo: "how …!" }, p: "！", en: "<b>How</b> nice it looks!", sub: "<span class=\"han\">多</span> before the adjective, <span class=\"han\">啊</span> at the end: a very high degree." },
+      { lab: "多没意思啊", step: 2, on: "s duo adj a", flag: { adj: "a phrase" }, p: "！", en: "It's <b>so boring</b> for you here on your own!", sub: "A longer phrase fits too, even a negative one like <span class=\"han\">没意思</span>." },
+      { lab: "一起去多好啊", step: 3, on: "s duo adj a", set: { s: ["我们一起去", "wǒmen yìqǐ qù"], adj: ["好", "hǎo"] }, flag: { s: "an action" }, p: "！", en: "<b>How great</b> if we went together!", sub: "The thing being judged can be a whole action." },
+      { lab: "手表多贵啊", step: 4, on: "s duo adj a", set: { s: ["这块手表", "zhè kuài shǒubiǎo"], adj: ["贵", "guì"] }, p: "！", en: "Don't buy it, this watch is <b>so expensive</b>!", sub: "Common in conversation, to react strongly." },
+      { lab: "孩子们多高兴啊", step: 4, on: "s duo adj a", set: { s: ["孩子们", "háizimen"], adj: ["高兴", "gāoxìng"] }, p: "！", en: "Look <b>how happy</b> the children are!", sub: "Same frame: subject + <span class=\"han\">多</span> + adjective + <span class=\"han\">啊</span>." }
+    ]
+  });
+
+  /* 复合趋向补语 — verb + 上 / 下 / 进 / 出 / 回 / 过 + 来 / 去, and where the object goes */
+  VIS.fuhequ = () => formsVis("gv-fuhequ", {
+    all: [
+      ["s", "她经常", "tā jīngcháng", ""],
+      ["v", "跑", "pǎo", ""],
+      ["d", "上", "shàng", "f"],
+      ["o", "教室", "jiàoshì", "p"],
+      ["dir", "来", "lái", "m"],
+      ["end", "找我玩", "zhǎo wǒ wán", ""]
+    ],
+    forms: [
+      { lab: "跑上来", step: 1, on: "s v d dir end", flag: { d: "direction", dir: "来 / 去" }, p: "。", en: "She often <b>runs up</b> to play with me.", sub: "Verb, then <span class=\"han\">上 下 进 出 回 过</span>, then <span class=\"han\">来</span> or <span class=\"han\">去</span>." },
+      { lab: "走上去", step: 2, on: "s v d dir end", set: { s: ["我们", "wǒmen"], v: ["走", "zǒu"], dir: ["去", "qù"], end: ["吧", "ba"] }, flag: { dir: "away from me" }, p: "。", en: "The building isn't tall, let's <b>walk up</b>.", sub: "As in lesson 5: <span class=\"han\">来</span> moves toward the speaker, <span class=\"han\">去</span> away." },
+      { lab: "站起来", step: 3, on: "s v d dir end", set: { s: ["他就", "tā jiù"], v: ["站", "zhàn"], d: ["起", "qǐ"], end: ["了", "le"] }, flag: { d: "起来" }, p: "。", en: "He <b>stood up</b> right away.", sub: "<span class=\"han\">起来</span> after a verb works the same way." },
+      { lab: "走出教室去", step: 4, on: "s v d o dir end", set: { s: ["同学们都", "tóngxuémen dōu"], v: ["走", "zǒu"], d: ["出", "chū"], dir: ["去", "qù"], end: ["了", "le"] }, flag: { o: "place" }, p: "。", en: "The students have all <b>walked out of</b> the classroom.", sub: "A <b>place</b> goes before <span class=\"han\">来 / 去</span>." },
+      { lab: "买回一些菜来", step: 5, on: "s v d o dir", set: { s: ["妈妈让我", "māma ràng wǒ"], v: ["买", "mǎi"], d: ["回", "huí"], o: ["一些菜", "yìxiē cài"] }, flag: { o: "thing" }, p: "。", en: "Mum asked me to <b>buy some vegetables and bring them back</b>.", sub: "A <b>thing</b> can go before <span class=\"han\">来</span>…" },
+      { lab: "找出来一个本子", step: 5, on: "s v d dir end", set: { s: ["白家月", "Bái Jiāyuè"], v: ["找", "zhǎo"], d: ["出", "chū"], end: ["一个漂亮的本子", "yí ge piàoliang de běnzi"] }, flag: { end: "thing" }, p: "。", en: "Bai Jiayue <b>found and took out</b> a pretty notebook.", sub: "…or after it. Either order is fine for a thing." }
+    ]
+  });
+  /* 动量补语（1） — number + 次 after the verb; a name or place can go on either side */
+  VIS.cishu1 = () => formsVis("gv-cishu1", {
+    all: [
+      ["s", "我", "wǒ", ""],
+      ["v", "去", "qù", ""],
+      ["asp", "过", "guo", ""],
+      ["o1", "北京", "Běijīng", "p"],
+      ["cnt", "一次", "yí cì", "f"],
+      ["o2", "北京", "Běijīng", "p"]
+    ],
+    forms: [
+      { lab: "去过一次", step: 1, on: "s v asp cnt", flag: { cnt: "how many times" }, p: "。", en: "I've been there <b>once</b>.", sub: "Number + <span class=\"han\">次</span> goes right after the verb." },
+      { lab: "再去一次", step: 1, on: "s v cnt", set: { s: ["我很想再", "wǒ hěn xiǎng zài"] }, flag: { cnt: "how many times" }, p: "。", en: "I really want to go <b>once more</b>.", sub: "The same shape with <span class=\"han\">再</span>: <span class=\"han\">再去一次</span>." },
+      { lab: "去过一次北京", step: 2, on: "s v asp cnt o2", set: { s: ["安妮", "Ānnī"] }, flag: { cnt: "how many times", o2: "place" }, p: "。", en: "Annie has been to Beijing <b>once</b>.", sub: "A place name can go <b>after</b> <span class=\"han\">一次</span>…" },
+      { lab: "去过北京一次", step: 2, on: "s v asp o1 cnt", set: { s: ["安妮", "Ānnī"] }, flag: { o1: "place", cnt: "how many times" }, p: "。", en: "Annie has been to Beijing <b>once</b>.", sub: "…or <b>before</b> it. Both orders are right." },
+      { lab: "见了杨同乐两次", step: 3, on: "s v asp o1 cnt", set: { s: ["李文", "Lǐ Wén"], v: ["见", "jiàn"], asp: ["了", "le"], o1: ["杨同乐", "Yáng Tónglè"], cnt: ["两次", "liǎng cì"] }, flag: { o1: "name", cnt: "how many times" }, p: "。", en: "Li Wen met Yang Tongle <b>twice</b>.", sub: "A person's name can go <b>before</b> the <span class=\"han\">次</span> phrase…" },
+      { lab: "见了两次杨同乐", step: 3, on: "s v asp cnt o2", set: { s: ["李文", "Lǐ Wén"], v: ["见", "jiàn"], asp: ["了", "le"], cnt: ["两次", "liǎng cì"], o2: ["杨同乐", "Yáng Tónglè"] }, flag: { cnt: "how many times", o2: "name" }, p: "。", en: "Li Wen met Yang Tongle <b>twice</b>.", sub: "…or <b>after</b> it, just like a place name." }
+    ]
+  });
+
+  /* 动量补语（2） — a thing goes after the 次 phrase, a pronoun before it */
+  VIS.cishu2 = () => formsVis("gv-cishu2", {
+    all: [
+      ["s", "我想再", "wǒ xiǎng zài", ""],
+      ["v", "吃", "chī", ""],
+      ["pro", "他", "tā", "p"],
+      ["cnt", "一次", "yí cì", "f"],
+      ["obj", "烤鸭", "kǎoyā", "p", "is-jade"]
+    ],
+    forms: [
+      { lab: "吃一次烤鸭", step: 1, on: "s v cnt obj", flag: { cnt: "how many times", obj: "thing" }, p: "。", en: "I want to have roast duck <b>once more</b>.", sub: "A thing goes <b>after</b> the <span class=\"han\">次</span> phrase." },
+      { lab: "喝一次奶茶", step: 1, on: "s v cnt obj", set: { v: ["喝", "hē"], obj: ["奶茶", "nǎichá"] }, flag: { cnt: "how many times", obj: "thing" }, p: "。", en: "I want to have bubble tea <b>once more</b>.", sub: "<span class=\"han\">奶茶</span> is a thing too, so it comes last." },
+      { lab: "打两次电话", step: 1, on: "s v cnt obj", set: { s: ["我每个星期给家里", "wǒ měi ge xīngqī gěi jiāli"], v: ["打", "dǎ"], cnt: ["两次", "liǎng cì"], obj: ["电话", "diànhuà"] }, flag: { cnt: "how many times", obj: "thing" }, p: "。", en: "I phone home <b>twice</b> a week.", sub: "Thing after: <span class=\"han\">打两次电话</span>." },
+      { lab: "找他一次", step: 2, on: "s v pro cnt", set: { s: ["我想", "wǒ xiǎng"], v: ["找", "zhǎo"] }, flag: { pro: "pronoun", cnt: "how many times" }, p: "。", en: "I want to go and see him <b>once</b>.", sub: "A pronoun goes <b>before</b> the <span class=\"han\">次</span> phrase." },
+      { lab: "见了她两次", step: 2, on: "s v pro cnt", set: { s: ["我们", "wǒmen"], v: ["见了", "jiànle"], pro: ["她", "tā"], cnt: ["两次", "liǎng cì"] }, flag: { pro: "pronoun", cnt: "how many times" }, p: "。", en: "We saw her <b>twice</b>.", sub: "<span class=\"han\">她</span> comes before <span class=\"han\">两次</span>." },
+      { lab: "来过这儿两次", step: 3, on: "s v pro cnt", set: { s: ["安妮", "Ānnī"], v: ["来过", "láiguo"], pro: ["这儿", "zhèr"], cnt: ["两次", "liǎng cì"] }, flag: { pro: "pronoun", cnt: "how many times" }, p: "。", en: "Annie has been here <b>twice</b>.", sub: "<span class=\"han\">这儿</span> is a pronoun, so it goes before <span class=\"han\">两次</span>." }
+    ]
+  });
+
+  /* “有”字句（2） — 有 + number + measure word: reaching an amount */
+  VIS.youshu = () => formsVis("gv-youshu", {
+    all: [
+      ["s", "你女儿今年", "nǐ nǚ'ér jīnnián", ""],
+      ["you", "有", "yǒu", "m"],
+      ["amt", "10岁", "shí suì", "f"],
+      ["neg", "没", "méi", ""],
+      ["v", "回国", "huí guó", "p"],
+      ["le", "了", "le", ""],
+      ["end", "吗", "ma", ""]
+    ],
+    forms: [
+      { lab: "有10岁了吗", step: 1, on: "s you amt le end", flag: { amt: "amount" }, p: "？", en: "Is your daughter <b>ten</b> this year?", sub: "<span class=\"han\">有</span> + number + measure word: has she reached ten?" },
+      { lab: "有8000块钱吗", step: 2, on: "s you amt end", set: { s: ["飞北京的机票", "fēi Běijīng de jīpiào"], amt: ["8000块钱", "bāqiān kuài qián"] }, flag: { amt: "price" }, p: "？", en: "Is a plane ticket to Beijing <b>as much as 8,000 yuan</b>?", sub: "Does the price reach 8,000? <span class=\"han\">没有，现在机票便宜。</span>" },
+      { lab: "有30岁了吗", step: 2, on: "s you amt le end", set: { s: ["你男朋友今年", "nǐ nánpéngyou jīnnián"], amt: ["30岁", "sānshí suì"] }, flag: { amt: "age" }, p: "？", en: "Is your boyfriend <b>thirty</b> this year?", sub: "<span class=\"han\">没有，他今年29岁。</span> The amount isn't reached, so the answer is <span class=\"han\">没有</span>." },
+      { lab: "有一年没回国", step: 3, on: "s you amt neg v le end", set: { s: ["你", "nǐ"], amt: ["一年", "yì nián"], end: ["吧", "ba"] }, flag: { amt: "time", v: "not done" }, p: "？", en: "It must be <b>a year</b> since you went home?", sub: "<span class=\"han\">有</span> + time + <span class=\"han\">没</span> + verb + <span class=\"han\">了</span>: a whole year without going back." },
+      { lab: "有一个月没打电话", step: 3, on: "s you amt neg v le", set: { s: ["我", "wǒ"], amt: ["一个月", "yí ge yuè"], v: ["给家里打电话", "gěi jiāli dǎ diànhuà"] }, flag: { amt: "time", v: "not done" }, p: "。", en: "I haven't phoned home for <b>a month</b>.", sub: "The time has reached a whole month." }
+    ]
+  });
+
   /* A general-purpose visual for the later lessons: one sentence whose chips
      fold in and out as you move between forms.
        M.all   = [[key, zh, py, role, extraClass?, flag?], …]  every chip, in sentence order
