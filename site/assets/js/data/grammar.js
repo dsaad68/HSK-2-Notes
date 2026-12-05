@@ -1260,19 +1260,19 @@
   n: 10, zh: "就要考试了", py: "Jiù yào kǎoshì le", en: "The exam is coming",
   points: [
     {
-      id: "zhuwei", zh: "主谓谓语句", en: "Subject + a small subject-predicate", short: "弟弟手很小 · 这件事他知道", vis: "zhuwei",
+      id: "zhuwei", zh: "主谓谓语句", en: "Starting with a topic, then saying something about it", short: "弟弟手很小 · 这件事他知道", vis: "zhuwei",
       formulas: [
-        { cap: "basic structure", parts: [["subject", "p"], ["subject + predicate", "f"]] },
-        { cap: "a part of it", parts: [["subject", "p"], ["part of it", "f"], ["description", ""]] },
-        { cap: "related to it", parts: [["subject", "p"], ["someone", "f"], ["verb", ""]] }
+        { cap: "basic structure", parts: [["topic", "p"], ["comment", "f"]] },
+        { cap: "describe something about the topic", parts: [["topic", "p"], ["part or aspect", "f"], ["description", ""]] },
+        { cap: "say what someone knows about the topic", parts: [["topic", "p"], ["someone", "f"], ["verb", ""]] }
       ],
-      rule: "The predicate of a sentence can itself be a small <b>subject + predicate</b> that explains or describes the main subject: <b class=\"han\">subject + subject-predicate phrase</b>, as in <span class=\"han\">弟弟手很小</span>.",
-      note: "Generally the small subject is <b>a part of</b> the main subject (<span class=\"han\">弟弟</span> → his <span class=\"han\">手</span>) or is <b>related to it</b> (<span class=\"han\">这件事</span> → <span class=\"han\">他</span>, the one who knows it). The main subject comes first and says what the sentence is about: <span class=\"han\">我的书包你看见了吗？</span>",
+      rule: "Put what you are talking about first, then say something about it. In <span class=\"han\">弟弟手很小</span>, <span class=\"han\">弟弟</span> is the topic and <span class=\"han\">手很小</span> tells us that his hands are small.",
+      note: "The comment can have its own subject. In <span class=\"han\">我的书包你看见了吗？</span>, <span class=\"han\">我的书包</span> is the topic, and <span class=\"han\">你</span> is the subject of <span class=\"han\">看见</span>.",
       steps: [
-        ["Subject + subject-predicate", "<span class=\"han\">弟弟手很小。</span> My younger brother has small hands. <span class=\"han\">弟弟</span> is the subject; <span class=\"han\">手很小</span> is a subject + predicate that describes him."],
-        ["A part of the subject", "<span class=\"han\">刘明工作很忙。</span> Liu Ming is busy at work. The small subject <span class=\"han\">工作</span> belongs to <span class=\"han\">刘明</span>."],
-        ["Related to the subject", "<span class=\"han\">这件事他知道。</span> He knows about this. <span class=\"han\">他</span> isn't part of <span class=\"han\">这件事</span>, but it is related to it."],
-        ["In a question", "<span class=\"han\">我的书包你看见了吗？</span> Have you seen my schoolbag? The bag comes first; <span class=\"han\">你看见了吗</span> is about it."]
+        ["Start with the topic", "In <span class=\"han\">弟弟手很小</span>, <span class=\"han\">弟弟</span> tells you who we’re talking about. <span class=\"han\">手很小</span> says his hands are small."],
+        ["Describe something related to the topic", "In <span class=\"han\">刘明工作很忙</span>, the comment <span class=\"han\">工作很忙</span> says Liu Ming is busy at work."],
+        ["Put what you know first", "In <span class=\"han\">这件事他知道</span>, <span class=\"han\">这件事</span> is what he knows about. <span class=\"han\">他知道</span> is the comment."],
+        ["Use a topic in a question", "In <span class=\"han\">我的书包你看见了吗？</span>, the schoolbag is the topic and the question is whether you saw it."]
       ],
       examples: [
         { zh: "我的书包|wǒ de shūbāo|p · 你|nǐ|f · 看见|kànjiàn · 了|le · 吗|ma · ？", en: "Have you seen my schoolbag?", tag: "related · question" },
@@ -1286,22 +1286,22 @@
       quiz: [
         { t: "pick", ctx: [["A", "刘明工作忙吗？"], ["B", "＿＿。"]], opts: ["他工作很忙", "他很工作忙", "他工作忙很"],
           en: "A: Is Liu Ming busy at work? · B: He's very busy at work.",
-          why: "Main subject <span class=\"han\">他</span>, then the small subject-predicate <span class=\"han\">工作很忙</span>. <span class=\"han\">很</span> goes before <span class=\"han\">忙</span>." },
+          why: "<span class=\"han\">他</span> is the topic. The comment <span class=\"han\">工作很忙</span> says he is busy at work." },
         { t: "pick", ctx: [["A", "你知道哪个电影好看吗？"], ["B", "这个电影＿＿，很好看。"]], opts: ["我看过", "看过我", "我过看"],
           en: "A: Do you know which film is good? · B: I've seen this film. It's very good.",
-          why: "<span class=\"han\">这个电影</span> is the main subject; <span class=\"han\">我看过</span> is a subject + predicate about it." },
+          why: "<span class=\"han\">这个电影</span> is the topic. In the comment <span class=\"han\">我看过</span>, <span class=\"han\">我</span> is the subject and the film is what I saw." },
         { t: "order", ctx: [["A", "陈天中学习怎么样？"], ["B", "＿＿。"]], parts: ["他|tā", "学习|xuéxí", "很|hěn", "好|hǎo"],
           en: "A: How is Chen Tianzhong doing in his studies? · B: He does very well in his studies.",
           why: "<span class=\"han\">他</span> + <span class=\"han\">学习很好</span>: his studies are a part of him, described by <span class=\"han\">很好</span>." },
         { t: "pick", say: "Which sentence is correct?", ctx: [], opts: ["弟弟手很小。", "弟弟很手小。", "弟弟手小很。"],
           en: "My younger brother has small hands.",
-          why: "Main subject, then the small subject <span class=\"han\">手</span>, then its predicate <span class=\"han\">很小</span>." },
+          why: "<span class=\"han\">弟弟</span> is the topic. The comment <span class=\"han\">手很小</span> says his hands are small." },
         { t: "order", ctx: [["A", "＿＿？"], ["B", "看见了，在桌子上。"]], parts: ["我的书包|wǒ de shūbāo", "你|nǐ", "看见|kànjiàn", "了|le", "吗|ma"],
           en: "A: Have you seen my schoolbag? · B: Yes, it's on the table.",
-          why: "The bag comes first as the main subject; <span class=\"han\">你看见了吗</span> is the subject-predicate phrase about it." },
+          why: "The bag comes first as the topic. The comment <span class=\"han\">你看见了吗</span> asks whether you saw it." },
         { t: "pick", ctx: [["A", "这件事谁知道？"], ["B", "这件事＿＿知道。"]], opts: ["他", "很", "的"],
           en: "A: Who knows about this? · B: He knows about this.",
-          why: "<span class=\"han\">他知道</span> is a subject + predicate. <span class=\"han\">他</span> is related to <span class=\"han\">这件事</span>: he is the one who knows it." },
+          why: "<span class=\"han\">这件事</span> is the topic. The comment <span class=\"han\">他知道</span> tells you who knows about it." },
         { t: "pick", ctx: [["A", "你妈妈身体好吗？"], ["B", "＿＿。"]], opts: ["她身体很好", "她很身体好", "身体她很好"],
           en: "A: Is your mum in good health? · B: She's in very good health.",
           why: "<span class=\"han\">她</span> + <span class=\"han\">身体很好</span>: <span class=\"han\">身体</span> is a part of her." }
