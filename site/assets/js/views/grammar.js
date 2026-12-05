@@ -296,6 +296,95 @@
   };
 
   /* ======================================================================
+     Cheat sheet — every pattern on one page: name, formula, one example
+     ====================================================================== */
+  // lower-case and without tone marks, so "bi duo" finds "bǐ … duō"
+  const fold = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/<[^>]+>/g, " ").toLowerCase();
+  // the patterns grouped by what they do, not by lesson; every point id appears exactly once
+  const SHEET_GROUPS = [
+    { en: "Comparison", zh: "比较", py: "bǐjiào", desc: "Saying one thing is more, less or the most.",
+      ids: ["bi1", "bi2", "biduo", "binum", "bidian", "bide", "biobj", "meiyou", "zui"] },
+    { en: "Result and manner", zh: "结果 · 状态", py: "jiéguǒ · zhuàngtài", desc: "What comes after the verb: how it ended, how well it went.",
+      ids: ["result", "zhuang1", "zhuang2"] },
+    { en: "Direction", zh: "趋向", py: "qūxiàng", desc: "Which way the action moves: towards you, away, up, in.",
+      ids: ["qulai1", "qulai2", "fuhequ"] },
+    { en: "Time, times and amounts", zh: "时间 · 数量", py: "shíjiān · shùliàng", desc: "How long, how many times, how far, roughly how many.",
+      ids: ["shiliang", "cishu1", "cishu2", "duo", "youshu", "li"] },
+    { en: "When the action happens", zh: "动态", py: "dòngtài", desc: "Done before, still going on, already, about to happen.",
+      ids: ["guo", "zhe1", "zhe2", "doule", "jiuyao"] },
+    { en: "Doubling", zh: "重叠", py: "chóngdié", desc: "Saying a verb or an adjective twice.",
+      ids: ["redup1", "redup2", "adjredup"] },
+    { en: "Describing with 的 and 地", zh: "的 · 地", py: "de · de", desc: "Words that describe a noun or an action.",
+      ids: ["attr", "dephrase", "dede"] },
+    { en: "Linking two clauses", zh: "复句", py: "fùjù", desc: "Because, although, as soon as.",
+      ids: ["yinwei", "suiran", "yijiu"] },
+    { en: "Questions, suggestions and tone", zh: "语气", py: "yǔqì", desc: "Guessing, choosing, suggesting, exclaiming.",
+      ids: ["ba", "xuanze", "haishi", "duoexcl", "shenmede"] },
+    { en: "Sentence patterns", zh: "句式", py: "jùshì", desc: "Whole-sentence shapes: 是……的, 请 someone to, giving, what is where.",
+      ids: ["shide", "pivot", "zhuwei", "songgei", "cunxian"] }
+  ];
+  App.views.gramSheet = {
+    section: "grammar",
+    nav: "gram-sheet",
+    title: "Cheat sheet · Grammar",
+    render() {
+      const { LESSONS, POINTS } = Gm();
+      const where = {};
+      LESSONS.forEach((L) => L.points.forEach((p, k) => { where[p.id] = { L, p, k }; }));
+      const row = (g, { L, p, k }) => {
+        const ex = p.examples[0];
+        const q = fold([g.en, g.zh, p.zh, p.en, p.short, ex.zh.replace(/\|/g, " "), ex.en, p.formulas.map((f) => f.parts.map((x) => x[0]).join(" ")).join(" ")].join(" "));
+        return `<a class="gs-row" href="#/grammar/${L.n}/${k + 1}" data-q="${q.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}">
+          <div class="gs-name"><span class="gs-n">${L.n}.${k + 1}</span><span class="han">${p.zh}</span><span class="gs-en">${p.en}</span></div>
+          <div class="gs-fx">${p.formulas.map(Gm().formula).join("")}</div>
+          <div class="gs-ex"><div class="g-sent is-sm">${Gm().chips(Gm().parse(ex.zh))}</div><p>${ex.en}</p></div>
+        </a>`;
+      };
+      const root = html(`<div class="page-gsheet">
+        <section class="wrap page-head">
+          <h1 class="title-lg">Cheat sheet <span class="zh-sub">语法表</span></h1>
+          <p class="lede">All ${POINTS.length} HSK 2 patterns, grouped by what they do, each with its formula and one example. The number shows the lesson it comes from; open a row for the full pattern.</p>
+          <div class="gs-tools">
+            <label class="vg-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+              <input type="search" placeholder="Filter: 比, le, comparison…" aria-label="Filter the patterns" autocomplete="off" spellcheck="false"></label>
+            <button class="btn btn-sm gs-print" type="button">Print</button>
+            <span class="gs-count muted" aria-live="polite"></span>
+          </div>
+        </section>
+        <section class="wrap gs-body">
+          <nav class="gs-jump" aria-label="Groups">${SHEET_GROUPS.map((g, i) => `<a href="#gs-${i}" data-jump="${i}"><span class="han">${g.zh}</span><span class="gs-jn">${g.ids.length}</span><span class="gs-je">${g.en}</span></a>`).join("")}</nav>
+          ${SHEET_GROUPS.map((g, i) => `<div class="gs-lesson" id="gs-${i}">
+            <h2 class="gs-lh"><span class="gs-ln">${g.en}</span><span class="han">${g.zh}</span><span class="gs-len">${g.desc}</span></h2>
+            ${g.ids.filter((id) => where[id]).map((id) => row(g, where[id])).join("")}
+          </div>`).join("")}
+          <p class="gs-empty muted" hidden>No pattern matches that. Try a character, pinyin without tones, or an English word.</p>
+        </section>
+      </div>`);
+      const input = $(".vg-search input", root), count = $(".gs-count", root), empty = $(".gs-empty", root);
+      const filter = () => {
+        const words = fold(input.value).trim().split(/\s+/).filter(Boolean);
+        let shown = 0;
+        $$(".gs-lesson", root).forEach((sec) => {
+          let any = 0;
+          $$(".gs-row", sec).forEach((r) => { const ok = words.every((w) => r.dataset.q.includes(w)); r.hidden = !ok; any += ok; });
+          sec.hidden = !any; shown += any;
+        });
+        empty.hidden = shown > 0;
+        count.textContent = words.length ? `${shown} of ${POINTS.length}` : "";
+      };
+      input.addEventListener("input", filter);
+      // in-page jumps: the hash is the router's, so scroll by hand
+      $(".gs-jump", root).addEventListener("click", (e) => {
+        const a = e.target.closest("a[data-jump]"); if (!a) return;
+        e.preventDefault();
+        $(`#gs-${a.dataset.jump}`, root).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      });
+      $(".gs-print", root).addEventListener("click", () => window.print());
+      return root;
+    }
+  };
+
+  /* ======================================================================
      Mixed review
      ====================================================================== */
   App.views.gramReview = {

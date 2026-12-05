@@ -306,6 +306,7 @@
     [/^\/vocab\/(.+?)\/?$/, "vocabGraph"],
     [/^\/grammar\/?$/, "gram"],
     [/^\/grammar\/review\/?$/, "gramReview"],
+    [/^\/grammar\/sheet\/?$/, "gramSheet"],
     [/^\/grammar\/(\d+)(?:\/(\d+))?\/?$/, "gramLesson"],
     [/^\/expressions\/?$/, "expr"],
     [/^\/expressions\/review\/?$/, "exprReview"],

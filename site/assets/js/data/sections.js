@@ -12,7 +12,7 @@
     { id: "grammar", n: 2, zh: "语法", py: "yǔfǎ", glyph: "法", en: "Grammar", label: "Grammar", status: "live",
       href: "#/grammar", cta: "Start with lesson 1",
       desc: "The grammar notes of each textbook lesson, one pattern at a time: <span class=\"han\">吧</span> for a guess, <span class=\"han\">是……的</span>, <span class=\"han\">请 · 让 · 叫</span>, <span class=\"han\">还是……吧</span>, <span class=\"han\">二十多</span>, <span class=\"han\">学会</span>, <span class=\"han\">想想</span>, <span class=\"han\">比</span>, <span class=\"han\">一……就……</span>, <span class=\"han\">虽然……但是……</span> and more. Each pattern builds itself, then you practise with the textbook dialogues.",
-      nav: [["#/grammar", "gram", "学", "Lessons"], ["#/grammar/review", "gram-review", "练", "Review"]] },
+      nav: [["#/grammar", "gram", "学", "Lessons"], ["#/grammar/sheet", "gram-sheet", "表", "Cheat sheet"], ["#/grammar/review", "gram-review", "练", "Review"]] },
     { id: "expressions", n: 3, zh: "词组", py: "cízǔ", glyph: "组", en: "Expressions", label: "Expressions", status: "live",
       href: "#/expressions", cta: "Start building words",
       desc: "Make new words from words you already know: <span class=\"han\">茶 + 杯子 → 茶杯</span>. Fourteen lessons, three expressions each, with a short quiz after every lesson.",
