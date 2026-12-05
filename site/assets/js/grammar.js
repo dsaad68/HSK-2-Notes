@@ -1120,16 +1120,16 @@
   VIS.zhuwei = () => formsVis("gv-zhuwei", {
     all: [
       ["s", "弟弟", "dìdi", "p", "", "topic"],
-      ["s2", "手", "shǒu", "f", "", "subject of the comment"],
-      ["pred", "很小", "hěn xiǎo", "", "", "description"],
+      ["s2", "手", "shǒu", "f", "", "subject"],
+      ["pred", "很小", "hěn xiǎo", "", "", "predicate"],
       ["q", "吗", "ma", "m"]
     ],
     forms: [
       { lab: "弟弟手很小", step: 1, on: "s s2 pred", p: "。", en: "My younger brother has <b>small hands</b>.", sub: "<span class=\"han\">手很小</span> is a subject + predicate of its own. Together it describes <span class=\"han\">弟弟</span>." },
-      { lab: "刘明工作很忙", step: 2, on: "s s2 pred", set: { s: ["刘明", "Liú Míng"], s2: ["工作", "gōngzuò"], pred: ["很忙", "hěn máng"] }, flag: { s2: "part of 刘明" }, p: "。", en: "Liu Ming is <b>very busy at work</b>.", sub: "The comment <span class=\"han\">工作很忙</span> tells you what his work is like." },
-      { lab: "陈天中学习很好", step: 2, on: "s s2 pred", set: { s: ["陈天中", "Chén Tiānzhōng"], s2: ["学习", "xuéxí"], pred: ["很好", "hěn hǎo"] }, flag: { s2: "part of him" }, p: "。", en: "Chen Tianzhong <b>does very well in his studies</b>.", sub: "His studies are what the comment describes." },
-      { lab: "这件事他知道", step: 3, on: "s s2 pred", set: { s: ["这件事", "zhè jiàn shì"], s2: ["他", "tā"], pred: ["知道", "zhīdào"] }, flag: { s2: "related to it" }, p: "。", en: "<b>He knows</b> about this.", sub: "<span class=\"han\">这件事</span> is the topic. The comment says who knows about it." },
-      { lab: "我的书包你看见了吗", step: 4, on: "s s2 pred q", set: { s: ["我的书包", "wǒ de shūbāo"], s2: ["你", "nǐ"], pred: ["看见了", "kànjiàn le"] }, flag: { s2: "related to it" }, p: "？", en: "Have you seen <b>my schoolbag</b>?", sub: "The bag comes first; <span class=\"han\">你看见了吗</span> asks about it." }
+      { lab: "刘明工作很忙", step: 2, on: "s s2 pred", set: { s: ["刘明", "Liú Míng"], s2: ["工作", "gōngzuò"], pred: ["很忙", "hěn máng"] }, p: "。", en: "Liu Ming is <b>very busy at work</b>.", sub: "The comment <span class=\"han\">工作很忙</span> tells you what his work is like." },
+      { lab: "陈天中学习很好", step: 2, on: "s s2 pred", set: { s: ["陈天中", "Chén Tiānzhōng"], s2: ["学习", "xuéxí"], pred: ["很好", "hěn hǎo"] }, p: "。", en: "Chen Tianzhong <b>does very well in his studies</b>.", sub: "His studies are what the comment describes." },
+      { lab: "这件事他知道", step: 3, on: "s s2 pred", set: { s: ["这件事", "zhè jiàn shì"], s2: ["他", "tā"], pred: ["知道", "zhīdào"] }, p: "。", en: "<b>He knows</b> about this.", sub: "<span class=\"han\">这件事</span> is the topic. The comment says who knows about it." },
+      { lab: "我的书包你看见了吗", step: 4, on: "s s2 pred q", set: { s: ["我的书包", "wǒ de shūbāo"], s2: ["你", "nǐ"], pred: ["看见了", "kànjiàn le"] }, p: "？", en: "Have you seen <b>my schoolbag</b>?", sub: "The bag comes first; <span class=\"han\">你看见了吗</span> asks about it." }
     ]
   });
 

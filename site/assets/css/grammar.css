@@ -327,6 +327,9 @@
 .gv-forms .is-jade .gv-flag::after { border-top-color: var(--jade); }
 .gv-forms .g-fold.is-ghost { opacity: 0.5; background: transparent; outline: 1.5px dashed var(--accent); outline-offset: -1.5px; box-shadow: none !important; }
 
+/* Reserve room for the topic, subject and predicate badges as the chips wrap. */
+.gv-zhuwei .g-chip.is-in:has(.gv-flag:not([hidden])) { min-inline-size: 5rem; }
+
 /* table of result words */
 .g-rt-h { margin: 22px 0 10px; font: 600 13.5px/1 var(--font-ui); letter-spacing: 0; color: var(--ink-3); }
 .g-rtable { display: grid; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
