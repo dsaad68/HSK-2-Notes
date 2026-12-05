@@ -12,6 +12,22 @@
    ========================================================================== */
 (function () {
   "use strict";
+  /* Titles of the textbook lessons (课文), from its contents page: zh, pinyin, English.
+     The lessons below repeat theirs; 10 and 11 are here for when their grammar is added. */
+  window.HSK_LESSON_TITLES = {
+    1: ["她请我们吃了北京烤鸭", "Tā qǐng wǒmen chīle Běijīng kǎoyā", "She treated us to Peking duck"],
+    2: ["还是打车去北大吧", "Háishi dǎchē qù Běi-Dà ba", "Let's take a taxi to Peking University instead"],
+    3: ["我想去西安旅游", "Wǒ xiǎng qù Xī'ān lǚyóu", "I want to visit Xi'an"],
+    4: ["你穿红色的很好看", "Nǐ chuān hóngsè de hěn hǎokàn", "You look pretty good in red"],
+    5: ["第一次去中国朋友家", "Dì-yī cì qù Zhōngguó péngyou jiā", "Visiting a Chinese friend's home for the first time"],
+    6: ["小雪，生日快乐！", "Xiǎoxuě, shēngrì kuàilè!", "Happy birthday, Xiaoxue!"],
+    7: ["他篮球打得很好", "Tā lánqiú dǎ de hěn hǎo", "He plays basketball very well"],
+    8: ["虽然你忘了，但是我记得", "Suīrán nǐ wàng le, dànshì wǒ jìde", "Even though you forgot, I remembered"],
+    9: ["我去买杯奶茶", "Wǒ qù mǎi bēi nǎichá", "I'm going to buy a cup of bubble tea"],
+    10: ["就要考试了", "Jiù yào kǎoshì le", "The exam is coming"],
+    11: ["我最喜欢吃中国菜", "Wǒ zuì xǐhuan chī Zhōngguó cài", "I like Chinese food the most"]
+  };
+
   window.HSK_GRAMMAR = {
     LESSONS: [
       {
@@ -121,7 +137,7 @@
         ]
       },
       {
-        n: 2, zh: "", py: "", en: "",
+        n: 2, zh: "还是打车去北大吧", py: "Háishi dǎchē qù Běi-Dà ba", en: "Let's take a taxi to Peking University instead",
         points: [
           {
             id: "haishi", zh: "固定格式“还是……吧”", en: "还是……吧 for the better choice", short: "还是……吧", vis: "haishi",
@@ -228,7 +244,7 @@
         ]
       },
       {
-        n: 3, zh: "我想去西安旅游", py: "Wǒ xiǎng qù Xī'ān lǚyóu", en: "I want to travel to Xi'an",
+        n: 3, zh: "我想去西安旅游", py: "Wǒ xiǎng qù Xī'ān lǚyóu", en: "I want to visit Xi'an",
         points: [
           {
             id: "result", zh: "结果补语", en: "Complement of result", short: "学会 · 做好", vis: "result",
@@ -372,7 +388,7 @@
         ]
       },
       {
-        n: 4, zh: "你穿红色的很好看", py: "Nǐ chuān hóngsè de hěn hǎokàn", en: "You look good in red",
+        n: 4, zh: "你穿红色的很好看", py: "Nǐ chuān hóngsè de hěn hǎokàn", en: "You look pretty good in red",
         points: [
           {
             id: "guo", zh: "动态助词“过”", en: "过 for “have done it before”", short: "去过 · 吃过", vis: "guo",
@@ -506,7 +522,7 @@
         ]
       },
 {
-  n: 5, zh: "", py: "", en: "",
+  n: 5, zh: "第一次去中国朋友家", py: "Dì-yī cì qù Zhōngguó péngyou jiā", en: "Visiting a Chinese friend's home for the first time",
   points: [
     {
       id: "qulai1", zh: "简单趋向补语（1）", en: "Verb + 来 / 去: which way it goes", short: "出来 · 下去", vis: "qulai1",
@@ -653,7 +669,7 @@
   ]
 },
 {
-  n: 6, zh: "", py: "", en: "",
+  n: 6, zh: "小雪，生日快乐！", py: "Xiǎoxuě, shēngrì kuàilè!", en: "Happy birthday, Xiaoxue!",
   points: [
     {
       id: "adjredup", zh: "形容词重叠", en: "Adjective doubling: 大大的, 漂漂亮亮的", short: "大大的 · 漂漂亮亮", vis: "adjredup",
@@ -800,7 +816,7 @@
   ]
 },
 {
-  n: 7, zh: "", py: "", en: "",
+  n: 7, zh: "他篮球打得很好", py: "Tā lánqiú dǎ de hěn hǎo", en: "He plays basketball very well",
   points: [
     {
       id: "yijiu", zh: "紧缩复句“一……就……”", en: "一……就……: as soon as … then …", short: "一……就……", vis: "yijiu",
@@ -946,7 +962,7 @@
   ]
 },
 {
-  n: 8, zh: "", py: "", en: "",
+  n: 8, zh: "虽然你忘了，但是我记得", py: "Suīrán nǐ wàng le, dànshì wǒ jìde", en: "Even though you forgot, I remembered",
   points: [
     {
       id: "bi1", zh: "比较句（1）", en: "比: A is more … than B", short: "今天比昨天冷", vis: "bi1",
@@ -1089,7 +1105,7 @@
   ]
 },
 {
-  n: 9, zh: "", py: "", en: "",
+  n: 9, zh: "我去买杯奶茶", py: "Wǒ qù mǎi bēi nǎichá", en: "I'm going to buy a cup of bubble tea",
   points: [
     {
       id: "meiyou", zh: "比较句（3）“没有”", en: "没有: “not as … as”", short: "没有 · 那么", vis: "meiyou",

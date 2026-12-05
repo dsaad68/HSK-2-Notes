@@ -39,9 +39,9 @@
           <div class="hero-grid">
             <div class="hero-copy">
               <h1 class="title-xl">Study notes for the HSK 2 exam</h1>
-              <p class="lede">Built from your textbook pages and practice exams. Each part has animated lessons and practice questions. Pick a part and start.</p>
+              <p class="lede">Built from your textbook pages and practice exams. Each part has animated lessons and practice questions.</p>
               <div class="btn-row">
-                ${live.map((s, k) => `<a class="btn${k === 0 ? " btn-primary" : ""}" href="${s.href}">${s.en}${k === 0 ? " " + App.icon.arrow : ""}</a>`).join("")}
+                <a class="btn btn-primary" href="${live[0].href}">Start with ${live[0].en.toLowerCase()} ${App.icon.arrow}</a>
               </div>
             </div>
             <div class="hub-stage card" aria-label="The parts of the notes, written stroke by stroke">

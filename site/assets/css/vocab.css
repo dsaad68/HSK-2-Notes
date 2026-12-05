@@ -220,20 +220,32 @@ a.vg-hub-ch:hover { background: var(--accent-soft); transform: scale(1.06); }
 .vg-count { font-size: 13.5px; margin-left: auto; }
 
 .vg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; align-items: stretch; }
+/* One fixed header on every card (character, meaning, one muted fact line), so
+   rows line up whatever the meaning's length; the word list starts at the same height. */
 .vg-card {
-  display: grid; grid-template-rows: auto auto 1fr; gap: 10px; padding: 14px 14px 16px;
+  display: grid; grid-template-rows: auto 1fr; gap: 14px; padding: 18px 20px 20px;
   cursor: pointer; transition: transform 0.2s var(--ease-out), box-shadow 0.2s;
 }
 .vg-card:hover { transform: translateY(-2px); box-shadow: var(--shadow), inset 0 0 0 1px var(--line-2); }
-.vg-card:hover .vg-box-link { border-color: var(--accent); background: var(--surface); }
-.vg-card:hover .vg-box-link svg { transform: translateX(3px); color: var(--accent); }
-.vg-box-h { font-size: 22px; line-height: 1; color: var(--accent); align-self: center; }
-.vg-card-top { display: flex; align-items: center; gap: 8px; min-height: 22px; padding: 0 4px; font-size: 13px; font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.vg-card-new { padding: 2px 8px; border-radius: 999px; color: var(--gold); background: var(--gold-soft); }
-.vg-card-seen { margin-left: auto; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--jade); color: #fff; opacity: 0; }
-.vg-card-seen svg { width: 13px; height: 13px; }
+.vg-card-head {
+  position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; align-items: center;
+  padding-bottom: 14px; border-bottom: 1px solid var(--line);
+}
+.vg-card-h { grid-row: 1 / span 2; font-size: 40px; line-height: 1; color: var(--accent); text-align: center; }
+.vg-card-en {
+  padding-right: 28px; font-size: 15.5px; font-weight: 500; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.vg-card-sub { margin-top: 2px; font-size: 13px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.vg-card-sub i { font-family: var(--font-display); }
+.vg-card-sub b { font-weight: 600; color: var(--gold); }
+.vg-card-sub .py { color: var(--accent); }
+.vg-card:hover .vg-card-en { color: var(--accent); }
+.vg-card-seen { position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--jade); color: #fff; opacity: 0; }
+.vg-card-seen svg { width: 12px; height: 12px; }
 .vg-card.is-seen .vg-card-seen { opacity: 1; }
-.vg-words { margin: 0; padding: 0 4px; font-size: 17px; line-height: 1.7; color: var(--ink-2); word-spacing: 0.35em; }
+.vg-words { margin: 0; font-size: 17px; line-height: 1.75; color: var(--ink-2); word-spacing: 0.35em; }
+.vg-words > span { display: inline-block; white-space: nowrap; }
 .vg-words .is-new { color: var(--ink); box-shadow: inset 0 -2px 0 var(--gold-soft); }
 .vg-empty { padding: 40px 0; }
 

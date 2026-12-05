@@ -78,8 +78,12 @@
       const cards = new Map();
       HUBS.forEach((h) => {
         const c = html(`<article class="card vg-card${VB().seen(h.id) ? " is-seen" : ""}" data-hub="${h.id}">
-          <a class="vg-box vg-box-link" href="${VB().href(h.id)}" aria-label="Open the graph of ${h.h}: ${h.en}"><span class="han vg-box-h">${h.h}</span>${h.alt ? `<span class="py vg-box-py">${VB().hubPy(h)}</span>` : ""}<span class="vg-box-pos">${VB().posLine(h.pos)}</span><span class="vg-box-en">${h.en}</span>${App.icon.arrow}</a>
-          <div class="vg-card-top"><span class="vg-card-n">${plural(h.leaves.length, "word")}</span>${h.fresh ? `<span class="vg-card-new">${h.fresh} new</span>` : ""}<span class="vg-card-seen" title="You've opened this graph">${App.icon.check}</span></div>
+          <a class="vg-card-head" href="${VB().href(h.id)}" aria-label="Open the graph of ${h.h}: ${h.en}">
+            <span class="han vg-card-h">${h.h}</span>
+            <span class="vg-card-en" title="${h.en}">${h.en}</span>
+            <span class="vg-card-sub">${[h.alt ? `<span class="py">${VB().hubPy(h)}</span>` : "", VB().posLine(h.pos) ? `<i>${VB().posLine(h.pos)}</i>` : "", plural(h.leaves.length, "word"), h.fresh ? `<b>${h.fresh} new</b>` : ""].filter(Boolean).join(" · ")}</span>
+            <span class="vg-card-seen" title="You've opened this graph">${App.icon.check}</span>
+          </a>
           <p class="vg-words han">${h.leaves.map((w) => `<span${(WORDS.get(w) || {}).l === 2 ? ' class="is-new" title="New in HSK 2"' : ""}>${w}</span>`).join(" ")}</p>
         </article>`);
         // the whole card opens the graph

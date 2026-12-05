@@ -110,6 +110,14 @@
     if (btn) { btn.classList.add("is-speaking"); u.onend = u.onerror = () => btn.classList.remove("is-speaking"); }
     speechSynthesis.speak(u);
   };
+  /** ‹ Lesson 2 of 9 › for a list of lessons; ends are disabled, not wrapped. */
+  App.lessonStepper = (nums, cur, href) => {
+    const i = nums.indexOf(cur), p = nums[i - 1], n = nums[i + 1];
+    const arrow = (to, icon, label) => to != null
+      ? `<a class="ctrl" href="${href(to)}" aria-label="${label}: lesson ${to}">${icon}</a>`
+      : `<span class="ctrl is-off" aria-hidden="true">${icon}</span>`;
+    return `<nav class="lesson-step" aria-label="Lessons">${arrow(p, App.icon.prev, "Previous")}<span class="lesson-step-n">Lesson <b>${cur}</b> of ${nums.length}</span>${arrow(n, App.icon.next, "Next")}</nav>`;
+  };
   App.speakBtn = (text, label) => `<button class="speak" data-say="${text}" aria-label="Pronounce ${label || text}" title="Listen">${App.icon.speaker}</button>`;
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-say]");
@@ -311,7 +319,14 @@
     [/^\/challenge\/?$/, "challenge"],
     [/^\/flashcards\/?$/, "flashcards"]
   ];
-  let first = true, currentKey = "";
+  let first = true, currentKey = "", lastPlace = null;
+  // reading order of every page: the hub, then each section's own pages left to right
+  const navIndex = (view) => {
+    const order = ["hub"];
+    (window.HSK_SECTIONS || []).forEach((s) => { order.push(s.id); (s.nav || []).forEach((n) => order.push(n[1])); });
+    const i = order.indexOf(view.nav || view.section || "hub");
+    return i < 0 ? 0 : i;
+  };
   function route() {
     const path = decodeURIComponent(location.hash.replace(/^#/, "")) || "/";
     let name = "hub", params = [];
@@ -332,7 +347,8 @@
       main.replaceChildren(node);
       window.scrollTo(0, 0);
       syncSection(view.section || "radicals");
-      $$(".nav a").forEach((a) => a.classList.toggle("is-active", a.dataset.nav === view.nav));
+      $$(".subnav a").forEach((a) => { const on = a.dataset.nav === view.nav; a.classList.toggle("is-active", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+      syncSubnav();
       const sec = SECTIONS.find((s) => s.id === (view.section || "radicals"));
       const base = sec ? `${sec.zh} ${sec.en} — HSK 2` : "HSK 2 Notes";
       document.title = (view.title ? (typeof view.title === "function" ? view.title.apply(view, params) : view.title) + " · " : "") + base;
@@ -340,24 +356,33 @@
       App.animateRings(main);
       view.mounted && view.mounted.apply(view, params);
     };
-    if (!first && document.startViewTransition && !reduceMotion() && !(sameView && view.sameViewTransition === false)) document.startViewTransition(swap);
-    else swap();
+    // which way the page moves: sideways between tabs and sections, up/down when opening or leaving a detail page
+    const place = { i: navIndex(view), depth: params.filter(Boolean).length };
+    const dir = !lastPlace ? "" :
+      place.i === lastPlace.i ? (place.depth > lastPlace.depth ? "in" : place.depth < lastPlace.depth ? "out" : "")
+        : place.i > lastPlace.i ? "next" : "prev";
+    lastPlace = place;
+    if (!first && document.startViewTransition && !reduceMotion() && !(sameView && view.sameViewTransition === false)) {
+      document.documentElement.dataset.vt = dir;
+      document.startViewTransition(swap).finished.finally(() => { delete document.documentElement.dataset.vt; });
+    } else swap();
     first = false;
   }
-  /* ---------------- section chrome: breadcrumb + the section's own nav ---------------- */
+  /* ---------------- section chrome: every section on top, the current one's pages below ---------------- */
   const SECTIONS = window.HSK_SECTIONS || [];
-  let curSection = null;
+  let curSection = null, syncSubnav = () => {};
   function syncSection(id) {
     if (id === curSection) return;
     curSection = id;
     const sec = SECTIONS.find((s) => s.id === id);
-    const crumb = $("#crumb"), nav = $(".nav");
-    if (crumb) {
-      crumb.hidden = !sec;
-      if (sec) { crumb.href = sec.href; crumb.innerHTML = `<span class="han">${sec.zh}</span><span class="crumb-en">${sec.en.replace(/^Writing · /, "")}</span>`; }
-    }
-    if (nav) nav.innerHTML = sec && sec.nav ? sec.nav.map(([href, key, zh, label]) => `<a href="${href}" data-nav="${key}"><span class="nav-zh" aria-hidden="true">${zh}</span>${label}</a>`).join("") : "";
-    document.body.classList.toggle("has-nav", !!(sec && sec.nav));
+    const nav = $(".nav"), sub = $(".subnav");
+    nav.innerHTML = SECTIONS.filter((s) => s.status === "live").map((s, i) =>
+      `<a href="${s.href}" style="view-transition-name: nav-${i}"${s.id === id ? ' class="is-active" aria-current="true"' : ""}><i class="nav-ink" aria-hidden="true"></i><span class="nav-zh" aria-hidden="true">${s.glyph}</span>${s.label}</a>`).join("");
+    const pages = sec && sec.nav && sec.nav.length > 1 ? sec.nav : null;
+    sub.hidden = !pages;
+    sub.innerHTML = pages ? pages.map(([href, key, , label]) => `<a href="${href}" data-nav="${key}"><i class="nav-ink" aria-hidden="true"></i>${label}</a>`).join("") : "";
+    document.documentElement.classList.toggle("has-subnav", !!pages);
+    syncSubnav = () => { const a = $(".subnav a.is-active"); if (a) sub.scrollTo({ left: a.offsetLeft - (sub.clientWidth - a.offsetWidth) / 2 }); };
     document.body.dataset.section = id;
   }
 

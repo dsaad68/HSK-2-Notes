@@ -43,7 +43,9 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --maxw: 1180px;
-  --topbar-h: 68px;
+  --topbar-row: 68px;
+  --subnav-h: 0px;
+  --topbar-h: calc(var(--topbar-row) + var(--subnav-h));
 }
 
 :root[data-theme="dark"] {
@@ -146,20 +148,18 @@ p { margin: 0; }
 /* ---------- topbar ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 50;
-  height: var(--topbar-h);
-  display: flex; align-items: center; gap: 24px;
   padding: 0 max(20px, calc((100vw - var(--maxw)) / 2));
   border-bottom: 1px solid transparent;
   transition: border-color 0.3s, box-shadow 0.3s;
 }
-/* The blur lives on a pseudo-element: a backdrop-filter on .topbar itself would
-   become the containing block for the fixed mobile tab bar inside it. */
+/* Solid, not frosted: text scrolling under a see-through bar fights the nav labels.
+   (It lives on a pseudo-element so the fixed mobile tab bar inside keeps the viewport as its box.) */
 .topbar::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: color-mix(in srgb, var(--paper) 78%, transparent);
-  backdrop-filter: saturate(1.4) blur(14px);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  background: var(--paper);
 }
+.topbar-row { height: var(--topbar-row); display: flex; align-items: center; gap: 24px; }
+:root.has-subnav { --subnav-h: 44px; }
 .topbar.is-scrolled { border-bottom-color: var(--line); box-shadow: 0 6px 24px -18px rgba(0, 0, 0, 0.35); }
 .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 .seal {
@@ -177,18 +177,39 @@ p { margin: 0; }
 .brand-text b { font: 600 18px/1.1 var(--font-display); letter-spacing: -0.01em; }
 .brand-text small { font-size: 11.5px; color: var(--ink-3); letter-spacing: 0; margin-top: 3px; }
 
-.nav { display: flex; gap: 4px; margin-left: auto; position: relative; }
+.nav { display: flex; gap: 2px; margin-left: auto; position: relative; }
 .nav a {
-  position: relative; display: flex; align-items: center; gap: 8px;
-  padding: 9px 14px; border-radius: 999px;
+  position: relative; isolation: isolate; display: flex; align-items: center; gap: 8px;
+  padding: 9px 13px; border-radius: 999px;
   font-size: 14.5px; font-weight: 500; color: var(--ink-2);
   transition: color 0.2s, background 0.2s;
 }
 .nav a .nav-zh { font: 500 17px/1 var(--font-han); color: var(--ink-3); transition: color 0.2s; }
 .nav a:hover { color: var(--ink); background: var(--surface-3); }
-.nav a.is-active { color: var(--ink); background: var(--surface); box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--line); }
+.nav a.is-active { color: var(--ink); }
+/* the active marker is its own element so a page change can slide it to the new tab */
+.nav-ink { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }
+.nav a.is-active .nav-ink { background: var(--surface); box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--line); view-transition-name: nav-ink; }
 .nav a.is-active .nav-zh { color: var(--accent); }
 .top-actions { display: flex; gap: 6px; }
+
+/* the current section's pages: plain tabs under the main row */
+.subnav {
+  display: flex; gap: 24px; height: var(--subnav-h); align-items: stretch;
+  border-top: 1px solid var(--line);
+  overflow-x: auto; scrollbar-width: none;
+}
+.subnav[hidden] { display: none; }
+.subnav::-webkit-scrollbar { display: none; }
+.subnav a {
+  position: relative; display: flex; align-items: center; flex-shrink: 0;
+  font-size: 14px; font-weight: 500; color: var(--ink-3);
+  transition: color 0.2s;
+}
+.subnav a:hover { color: var(--ink); }
+.subnav a.is-active { color: var(--ink); }
+.subnav .nav-ink { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; }
+.subnav a.is-active .nav-ink { background: var(--accent); view-transition-name: subnav-ink; }
 .icon-btn {
   display: grid; place-items: center;
   width: 40px; height: 40px; border-radius: 12px;
@@ -439,8 +460,7 @@ main.view { min-height: calc(100vh - var(--topbar-h)); }
   position: sticky; top: var(--topbar-h); z-index: 20;
   display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   padding: 14px 0; margin: 24px 0 8px;
-  background: color-mix(in srgb, var(--paper) 86%, transparent);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: var(--paper);
 }
 .atlas-progress { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--ink-3); }
 .bar-track { width: 160px; height: 8px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
@@ -1034,11 +1054,35 @@ footer.foot a:hover { color: var(--ink); }
 @keyframes pulse-soft { 50% { opacity: 0.5; } }
 
 /* view transitions */
-::view-transition-old(root) { animation: vt-out 0.28s ease both; }
-::view-transition-new(root) { animation: vt-in 0.5s var(--ease-out) both; }
-@keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }
-@keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
-::view-transition-group(*) { animation-duration: 0.55s; animation-timing-function: var(--ease-out); }
+/* ---------- page changes ----------
+   The header holds still (its own layer); only the page below it moves, and the
+   direction says where you went: sideways between tabs, up into a detail page,
+   down when leaving it. The old page only fades, quickly, so the eye follows the
+   new one. The active tab marker slides to its new place. */
+.topbar { view-transition-name: topbar; }
+main.view { view-transition-name: page; }
+::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-group(topbar) { animation: none; z-index: 2; }
+::view-transition-old(topbar) { display: none; }
+::view-transition-new(topbar) { animation: none; }
+::view-transition-group(nav-ink), ::view-transition-group(subnav-ink) { z-index: 3; animation-duration: 0.3s; animation-timing-function: var(--ease-out); }
+/* the section links sit on their own layers above the sliding pill, so it never covers a label */
+::view-transition-group(nav-0), ::view-transition-group(nav-1), ::view-transition-group(nav-2),
+::view-transition-group(nav-3), ::view-transition-group(nav-4) { z-index: 4; animation: none; }
+::view-transition-old(nav-0), ::view-transition-old(nav-1), ::view-transition-old(nav-2),
+::view-transition-old(nav-3), ::view-transition-old(nav-4) { animation-duration: 0.2s; }
+::view-transition-new(nav-0), ::view-transition-new(nav-1), ::view-transition-new(nav-2),
+::view-transition-new(nav-3), ::view-transition-new(nav-4) { animation-duration: 0.2s; }
+::view-transition-group(page) { animation: none; }
+::view-transition-old(page) { animation: vt-fade 0.12s var(--ease-out) both; }
+::view-transition-new(page) { animation: vt-in 0.28s var(--ease-out) both; --vt-x: 0px; --vt-y: 10px; }
+:root[data-vt="next"]::view-transition-new(page) { --vt-x: 28px; --vt-y: 0px; }
+:root[data-vt="prev"]::view-transition-new(page) { --vt-x: -28px; --vt-y: 0px; }
+:root[data-vt="in"]::view-transition-new(page) { --vt-x: 0px; --vt-y: 18px; }
+:root[data-vt="out"]::view-transition-new(page) { --vt-x: 0px; --vt-y: -14px; }
+@keyframes vt-fade { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translate(var(--vt-x), var(--vt-y)); } }
+::view-transition-group(*) { animation-duration: 0.32s; animation-timing-function: var(--ease-out); }
 
 /* ========================================================================
    RESPONSIVE
@@ -1052,16 +1096,15 @@ footer.foot a:hover { color: var(--ink); }
   .ch-setup { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
-  :root { --topbar-h: 60px; }
-  .topbar { gap: 12px; }
+  :root { --topbar-row: 60px; }
+  .topbar-row { gap: 12px; }
   .nav {
     position: fixed; left: 12px; right: 12px; bottom: 12px; margin: 0; z-index: 60;
     justify-content: space-around; padding: 6px; border-radius: 20px;
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    background: var(--surface);
     box-shadow: var(--shadow-lg), inset 0 0 0 1px var(--line);
   }
-  .nav a { flex-direction: column; gap: 2px; padding: 8px 10px; font-size: 11.5px; flex: 1; }
+  .nav a { flex-direction: column; gap: 2px; padding: 8px 4px; font-size: 11.5px; flex: 1; min-width: 0; }
   .nav a .nav-zh { font-size: 19px; }
   .top-actions { margin-left: auto; }
   body { padding-bottom: 86px; }

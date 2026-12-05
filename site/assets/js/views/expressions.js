@@ -15,10 +15,7 @@
     return `<span class="xl-dots" aria-label="Best ${b.best} of ${L.quiz.length}">${L.quiz.map((_, k) => `<i class="${k < b.best ? "on" : ""}"></i>`).join("")}</span>`;
   };
 
-  const pills = (cur) => `<nav class="lesson-pills" aria-label="Lessons">${X().E.LESSONS.map((L) => {
-    const b = best(L.n), done = b && b.best === L.quiz.length;
-    return `<a href="#/expressions/${L.n}" class="${L.n === cur ? "is-on" : ""}${done ? " is-done" : ""}" title="Lesson ${L.n} · ${L.items.map((e) => e.w).join(" ")}">${L.n}</a>`;
-  }).join("")}</nav>`;
+  const pills = (cur) => App.lessonStepper(X().E.LESSONS.map((L) => L.n), cur, (n) => `#/expressions/${n}`);
 
   /* ======================================================================
      Overview
@@ -205,7 +202,6 @@
         <section class="wrap page-head xl-head">
           <div class="xl-head-row">
             <div>
-              <span class="eyebrow">Expressions · Lesson ${L.n}</span>
               <h1 class="title-lg xl-title" title="Three new expressions, one at a time, each built from two words you already know">${L.items.map((e) => `<span class="han">${e.w}</span>`).join('<span class="xl-sep">·</span>')}<span class="zh-sub">${L.zh}</span></h1>
             </div>
             ${pills(L.n)}
@@ -331,8 +327,6 @@
         nextLabel: next ? `Lesson ${next.n}` : "Mixed review",
         onDone: (score, total) => {
           App.store.recordExpr(L.n, score, total);
-          const nav = $(".lesson-pills", root);
-          if (nav) nav.outerHTML = pills(L.n);
         }
       });
       return { el };

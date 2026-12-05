@@ -6,6 +6,8 @@
   const { $, $$, html, shuffle, sleep } = App;
   const Gm = () => App.grammar;
   const best = (n) => ((App.store.state.grammar || {})[n] || null);
+  // 1–19 in Chinese numerals: 一 … 十, 十一 … 十九
+  const cnNum = (n) => { const D = "一二三四五六七八九十"; return n <= 10 ? D[n - 1] : "十" + D[n - 11]; };
   const lessonName = (L) => L.zh ? `<span class="han">${L.zh}</span>` : L.points.map((p) => `<span class="han">${p.short}</span>`).join('<span class="xl-sep">·</span>');
 
   const dots = (L) => {
@@ -13,10 +15,7 @@
     if (!b) return "";
     return `<span class="xl-dots" aria-label="Best ${b.best} of ${total}">${Array.from({ length: total }, (_, k) => `<i class="${k < b.best ? "on" : ""}"></i>`).join("")}</span>`;
   };
-  const pills = (cur) => `<nav class="lesson-pills" aria-label="Lessons">${Gm().LESSONS.map((L) => {
-    const b = best(L.n), done = b && b.best === Gm().lessonQuestions(L).length;
-    return `<a href="#/grammar/${L.n}" class="${L.n === cur ? "is-on" : ""}${done ? " is-done" : ""}" title="Lesson ${L.n}">${L.n}</a>`;
-  }).join("")}</nav>`;
+  const pills = (cur) => App.lessonStepper(Gm().LESSONS.map((L) => L.n), cur, (n) => `#/grammar/${n}`);
 
   /* ======================================================================
      Overview
@@ -50,7 +49,7 @@
         ${LESSONS.map((L) => `
         <section class="section wrap">
           <div class="section-head reveal">
-            <div><span class="eyebrow">Lesson ${L.n} · 第${"一二三四五六七八九十"[L.n - 1]}课</span><h2 class="title-lg" style="margin-top:12px">${L.zh ? `<span class="han">${L.zh}</span>` : `Lesson ${L.n}`}</h2>${L.en ? `<p class="muted" style="margin-top:6px">${L.en}</p>` : ""}</div>
+            <div><span class="eyebrow">Lesson ${L.n} · 第${cnNum(L.n)}课</span><h2 class="title-lg" style="margin-top:12px">${L.zh ? `<span class="han">${L.zh}</span>` : `Lesson ${L.n}`}</h2>${L.en ? `<p class="muted" style="margin-top:6px">${L.en}</p>` : ""}</div>
             <div class="g-lhead">${dots(L)}<a class="btn btn-sm" href="#/grammar/${L.n}">Study lesson ${L.n} ${App.icon.arrow}</a></div>
           </div>
           <div class="g-points">
@@ -115,8 +114,8 @@
         <section class="wrap page-head xl-head">
           <div class="xl-head-row">
             <div>
-              <span class="eyebrow">Grammar · Lesson ${L.n}</span>
-              <h1 class="title-lg xl-title">${lessonName(L)}${L.en ? `<span class="zh-sub">${L.en}</span>` : ""}</h1>
+              <h1 class="title-lg xl-title">${lessonName(L)}</h1>
+              ${L.en ? `<p class="xl-en">${L.en}</p>` : ""}
             </div>
             ${pills(L.n)}
           </div>
@@ -290,8 +289,6 @@
         retryMsg: "Have another look at the patterns above, then try again.",
         onDone: (score, total) => {
           App.store.recordGrammar(L.n, score, total);
-          const nav = $(".lesson-pills", root);
-          if (nav) nav.outerHTML = pills(L.n);
         }
       });
       return { el };

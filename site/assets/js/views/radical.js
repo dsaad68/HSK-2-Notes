@@ -212,6 +212,7 @@
     },
 
     async play() {
+      if (!this.r || !this.player) return;
       const idx = this.r.src[1];
       if (this.cur >= idx.length) this.cur = 0;
       this.playing = true; this.syncPlay();

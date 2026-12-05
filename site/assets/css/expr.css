@@ -2,23 +2,6 @@
    Landing page (hub), section breadcrumb, and the Expressions section
    ========================================================================== */
 
-/* ---------- top bar: breadcrumb to the section home ---------- */
-.crumb {
-  position: relative; display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
-  height: 36px; padding: 0 12px; border-radius: 11px;
-  font-size: 14px; font-weight: 600; color: var(--ink-2);
-  transition: background 0.2s, color 0.2s;
-}
-.crumb::before {
-  content: ""; position: absolute; left: -13px; top: 50%; width: 1.5px; height: 24px;
-  background: var(--line-2); border-radius: 2px; transform: translateY(-50%) rotate(18deg);
-}
-.crumb .han { font-size: 18px; color: var(--accent); letter-spacing: 0.04em; }
-.crumb:hover { background: var(--surface-3); color: var(--ink); }
-.nav:empty { display: none; }
-body:not(.has-nav) .top-actions { margin-left: auto; }
-@media (max-width: 860px) { body:not(.has-nav) { padding-bottom: 0; } }
-@media (max-width: 640px) { .brand-text { display: none; } .crumb::before { left: -8px; } .topbar { gap: 16px; } }
 
 /* ---------- ink tiles with a CSS cross grid (the glyph can move on its own) ---------- */
 .x-tiles .cell-ch {
@@ -346,15 +329,12 @@ body:not(.has-nav) .top-actions { margin-left: auto; }
 .xl-title { font-size: clamp(26px, 3vw, 36px); }
 .xl-title .han { font-size: 1.05em; letter-spacing: 0.04em; }
 .xl-sep { color: var(--ink-4); margin: 0 0.3em; font-weight: 400; }
-.lesson-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.lesson-pills a {
-  position: relative; min-width: 34px; height: 34px; padding: 0 6px; border-radius: 10px; display: grid; place-items: center;
-  font-size: 13.5px; font-weight: 600; color: var(--ink-2); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);
-  transition: background 0.2s, color 0.2s, transform 0.2s;
-}
-.lesson-pills a:hover { transform: translateY(-2px); color: var(--ink); }
-.lesson-pills a.is-done::after { content: ""; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--jade); }
-.lesson-pills a.is-on { background: var(--ink); color: var(--paper); box-shadow: none; }
+.xl-en { margin-top: 8px; font-size: 17px; color: var(--ink-3); }
+/* ‹ Lesson 2 of 9 › */
+.lesson-step { display: flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.lesson-step-n { min-width: 11ch; text-align: center; }
+.lesson-step-n b { font-weight: 600; color: var(--ink); }
+.lesson-step .ctrl.is-off { opacity: 0.35; pointer-events: none; }
 
 .x-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 30px; }
 .x-card { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 16px; }
