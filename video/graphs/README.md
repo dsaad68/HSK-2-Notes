@@ -51,3 +51,13 @@ Needs `ffmpeg` on the PATH. Chrome is found at its usual macOS path; set `CHROME
 
 - **Another word list:** build it in the same shape as `site/assets/js/data/vocab.js` (`words`, `hubs` with `h`, `py`, `en`, `leaves`), then pass `--data` and `--level`, or add a preset (for example `hsk3` with `out: "social/graphs/hsk3"`). A hub character missing from `site/assets/js/data/hanzi-data.js` fades in as text instead of being inked.
 - **Another kind of graph:** the frame (title, caption band, cover) and `render.mjs` don't depend on the graph. Write a stage page with the same `Reel.boot / setup / seek / cover` functions and pass it with `--stage path/to/page.html`.
+
+## Fifth illustrated trial
+
+Run `bash press/render.sh` from `video/graphs` to recreate both paper reels and their JPEG covers in `social/graphs/hsk2-tests/5th`. The stage is specific to 包 and 学. It uses the site's word list, stroke data and WenKai font, with custom drawings and a synthesized instrumental score. The original renderer's default stage is unchanged.
+
+- `press/illustrations.js` draws each object and animates its details.
+- `press/reel.js` controls the opening, stroke animation, word order, short English glosses and final maps.
+- `press/score.mjs` generates stereo audio for each cut. Keep its bar length and first downbeat in sync with the stage when adjusting timings.
+
+To check the layout with guides, use `bash press/render.sh --out /tmp/graph-guides --guides`. Keep that output separate from the posting files.
