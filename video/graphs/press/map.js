@@ -1,10 +1,12 @@
-// The illustrated map uses the same word list, artwork, paper and lettering as
-// the fifth cut. Only the choreography and the composition change.
+// Versions six and seven share the graph choreography. The watercolor stage
+// supplies its own illustrations and title before this script loads.
 (() => {
   const base = window.Reel;
+  const edition = window.mapEdition;
+  const drawIllustration = edition?.paint ?? art;
   const first = 1.9;
   const cx = 260;
-  let interval, finish, length;
+  let interval, finish, length, progressive;
 
   function gloss(e) {
     return titles[e.w] || e.en;
@@ -38,7 +40,7 @@
     });
   }
 
-  function opening(t, k) {
+  function opening(t, k, cover) {
     group(
       0,
       -16 * k,
@@ -47,13 +49,14 @@
       () => {
         label((short ? "3" : "12") + " Chinese words", cx, 215, 52, "bold", sans, ink, 448, -2.3);
 
+        if (progressive && !cover) return;
         const examples = short ? words : [words[0], words[3], words[9]];
         for (let j = 0; j < examples.length; j++) {
           const side = j - 1,
             x = cx + side * 156;
           const u = Math.sin(Math.PI * phase(t, 0.08 + j * 0.17, 0.46));
           arrow(cx + side * 86, side ? 414 : 493, cx + side * 142, side ? 439 : 517, x, side ? 526 : 553, 1);
-          art(examples[j].w, x, 642 - Math.abs(side) * 32 - 7 * u, 0.65 + 0.015 * u, 0.065 * side, t);
+          drawIllustration(examples[j].w, x, 642 - Math.abs(side) * 32 - 7 * u, 0.65 + 0.015 * u, 0.065 * side, t);
         }
       },
       1 - k,
@@ -82,6 +85,7 @@
       const e = words[i],
         [side, row] = slot(i);
       const u = t - first - i * interval;
+      if (progressive && u < 0) continue;
       const reveal = ease(u, 0.01, 0.28),
         active = i === current;
       const lit = ease(u, -0.04, 0.2) * (1 - ease(u, interval - 0.22, 0.22));
@@ -92,7 +96,8 @@
       const focus = active && u >= 0;
       const scale = short ? mix(0.54, 0.65, completed) : 0.36;
       const baseline = y + (short ? 39 : 31) + completed * 19;
-      const artY = y - mix(0, short ? 32 : 22, reveal) - completed * 21;
+      const lift = (short ? 32 : 22) + (edition ? (short ? 7 : 3) : 0);
+      const artY = y - lift * reveal - completed * 21;
       group(
         0,
         0,
@@ -105,9 +110,13 @@
             y2 = y - row * 8;
           const ctrlX = row === 0 ? mix(port, dest, 0.5) : port + side * 27,
             ctrlY = mix(y1, y2, 0.16);
-          group(0, 0, 1, 0, () => arrow(x1, y1, ctrlX, ctrlY, x2, y2, 1), 0.23 + 0.4 * reveal);
+          if (!progressive || !focus) {
+            group(0, 0, 1, 0, () => arrow(x1, y1, ctrlX, ctrlY, x2, y2, 1), 0.23 + 0.4 * reveal);
+          }
           if (focus) arrow(x1, y1, ctrlX, ctrlY, x2, y2, ease(u, 0, 0.25), true);
-          art(e.w, x, artY - 3 * lit, scale * (1 + 0.07 * lit), 0, t);
+          group(0, 0, 1, 0, () => {
+            drawIllustration(e.w, x, artY - 3 * lit, scale * (1 + 0.07 * lit), 0, t);
+          }, progressive ? reveal : 1);
           group(
             x,
             baseline + 6 * (1 - reveal),
@@ -150,7 +159,7 @@
       1,
       0,
       () => {
-        art(e.w, 133, 635 + 9 * (1 - a), e.w === "大学" ? 0.79 : 0.86, -0.06 * (1 - a), t);
+        drawIllustration(e.w, 133, 635 + 9 * (1 - a), e.w === "大学" ? 0.79 : 0.86, -0.06 * (1 - a), t);
         const x = 353;
         for (let i = 0; i < n; i++) {
           const xx = x + (i - (n - 1) / 2) * size;
@@ -200,7 +209,7 @@
           line("M0 0h" + side * 28, 1.6);
           oval(0, 0, 3.8, 3.8, red);
           const mid = side * 94;
-          art(e.w, side * 194, -8, 0.29, 0, t);
+          drawIllustration(e.w, side * 194, -8, 0.29, 0, t);
           label(e.py.join(" "), mid, -22, 14.5, "bold", sans, ink, 126);
           smallWord(e, mid, 0, 33);
           label(gloss(e), mid, 35, 17, "italic", serif, ink, 143);
@@ -210,7 +219,7 @@
     });
   }
 
-  function draw(t) {
+  function draw(t, cover = false) {
     c.fillStyle = paper;
     c.fillRect(0, 0, 540, 960);
     const intro = ease(t, 1.28, 0.55),
@@ -218,9 +227,9 @@
     const done = ease(t, finish, 0.48),
       index = Math.floor((t - first + 1e-8) / interval);
     const exit = short ? done : ease(t, finish, 0.18);
-    if (transition < 1) opening(t, transition);
-    if (t < first || (short && t >= finish)) signature();
-    else if (t < finish) signature(index, false);
+    if (transition < 1) opening(t, transition, cover);
+    if (t < first || (short && t >= finish)) signature(-1, false, edition?.title);
+    else if (t < finish) signature(index, false, edition?.title);
     const mapIn = ease(t, 1.51, 0.37);
     if (short) spread(t, 0, mapIn, done);
     else {
@@ -261,9 +270,13 @@
   }
 
   window.Reel = {
-    boot: base.boot,
+    async boot(options) {
+      const [info] = await Promise.all([base.boot(options), edition?.load()]);
+      return info;
+    },
     setup(id, options) {
       base.setup(id, options);
+      progressive = !!options.progressive;
       interval = short ? 2.2 : 1.8;
       finish = first + interval * words.length;
       length = finish + (short ? 3 : 4.5);
@@ -272,7 +285,7 @@
     },
     seek: draw,
     cover() {
-      draw(1.21);
+      draw(1.21, true);
     },
   };
 })();

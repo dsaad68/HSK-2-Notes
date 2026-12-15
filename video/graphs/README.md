@@ -71,3 +71,21 @@ node render.mjs 包 学 --stage press/map.html --palette paper --no-audio --crf 
 ```
 
 The character is visible from the first frame. Each illustration gets its own branch and a larger reading below the map. The 学 lesson uses two groups of six before showing the complete word family. The `--no-audio` flag omits the audio stream.
+
+## Seventh trial · New HSK 2
+
+Run this from `video/graphs` to recreate both silent watercolor reels and their covers.
+
+```sh
+node render.mjs 包 学 --stage press/watercolor.html --palette paper --no-audio --crf 16 --out social/graphs/hsk2-tests/7th
+```
+
+This edition shares the sixth trial's timeline and graph layout. `press/watercolor.js` maps all 15 words to the two generated illustration sheets in `press/watercolor/`. The stage loads both sheets before rendering and blends the paintings into the paper background. Use `press/map.html` to render the previous line art.
+
+## Eighth trial · One branch at a time
+
+```sh
+node render.mjs 包 学 --stage press/watercolor.html --palette paper --no-audio --crf 16 --out social/graphs/hsk2-tests/8th --progressive
+```
+
+With `--progressive`, the video opens without example illustrations or arrows. Each branch appears with its word and remains until the group ends. The separate JPEG covers and final recaps keep the seventh trial's layout.

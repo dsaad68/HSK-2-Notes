@@ -80,13 +80,13 @@ for (let i = 0; i < 16500; i++) {
   g.fillStyle = rand() > 0.5 ? "#fffbe945" : "#85441912";
   g.fillRect(rand() * 1080, rand() * 1920, rand() * 3, rand() * 2);
 }
-function signature(index = -1, progress = true) {
+function signature(index = -1, progress = true, title = "HSK 2") {
   group(66, 137, 0.87, -0.08, () => {
     path("M-19 -13Q-7 -14 0 -7Q9 -13 19 -12L18 10Q7 9 0 15Q-8 9 -18 10Z", paper, 2.7);
     line("M0 -7V14 M-13 -6L-6 -4 M-13 0L-6 2 M6 -4L13 -6 M6 2L13 0", 2.4);
     path("M4 -11L4 0L8 -4L12 -3L12 -13Z", red, 0);
   });
-  label("HSK 2", 124, 144, 18, "bold", sans, ink, 96, 1.3);
+  label(title, title === "HSK 2" ? 124 : 148, 144, 18, "bold", sans, ink, 130, 1.3);
   if (index < 0) label("普通话", 438, 145, 22, "600", "WenKai", ink, 110, 2);
   else {
     label(
