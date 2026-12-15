@@ -1,10 +1,10 @@
-# Source exam materials (scanned textbook & exam pages) stay local only,
-# except the HSK 2 vocabulary list
-exam-materials/*
-!exam-materials/vocab/
+# Source exam materials (scanned textbook & exam pages, lesson screenshots) stay local only,
+# except the HSK 2 and HSK 3 vocabulary lists
+exam-materials/**
+!exam-materials/*/
+!exam-materials/*/vocab/
+!exam-materials/hsk-2/vocab/HSK-2.xls
+!exam-materials/hsk-3/vocab/HSK-3.xls
 
 .DS_Store
-
-# Lesson vocabulary screenshots (local only)
-exam-materials/vocab/lesson/
 __pycache__/

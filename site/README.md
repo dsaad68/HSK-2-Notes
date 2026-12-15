@@ -2,7 +2,7 @@
 
 Interactive, animated study notes for **HSK 2 (3.0)**, built from the textbook pages and practice exams.
 The source scans live in `exam-materials/`, which is git-ignored and stays on your machine only;
-the one exception is the vocabulary list, `exam-materials/vocab/HSK-2.xls`, which the Vocabulary part is built from.
+the exceptions are the vocabulary lists `exam-materials/hsk-2/vocab/HSK-2.xls`, which the Vocabulary part is built from, and `exam-materials/hsk-3/vocab/HSK-3.xls`.
 
 The landing page (`#/`) lists the parts in exam order, plus the flashcards. These are ready:
 
@@ -31,7 +31,7 @@ cd site && python3 -m http.server 8765
 
 ## Vocabulary 词汇 (character graphs)
 
-The HSK 2 word list (`exam-materials/vocab/HSK-2.xls`, 500 rows = 497 words; 点, 过 and 花 appear twice) drawn as graphs.
+The HSK 2 word list (`exam-materials/hsk-2/vocab/HSK-2.xls`, 500 rows = 497 words; 点, 过 and 花 appear twice) drawn as graphs.
 Every character that two or more words share becomes a **hub**: the hub in red, its words around it, each with pinyin and meaning.
 Words that **start** with the hub branch right (上 → 上班, 上课), words where it comes **later** branch left (晚上, 路上 ← 上), so the structure is visible at a glance.
 A character that only ever appears inside one two-character word is merged into a hub for that word (意 + 思 → 意思, 朋 + 友 → 朋友).
@@ -111,7 +111,7 @@ Plain HTML, CSS and JavaScript with no build step.
 - `assets/css/fonts.css` is a subset of the LXGW WenKai font, **generated** by `tools/subset_font.py`. Re-run it after adding new Chinese text.
 
 ```sh
-python3 site/tools/build_vocab.py --mmah /path/to/makemeahanzi   # needs openpyxl; reads exam-materials/vocab/HSK-2.xls
+python3 site/tools/build_vocab.py --mmah /path/to/makemeahanzi   # needs openpyxl; reads exam-materials/hsk-2/vocab/HSK-2.xls
 node site/tools/build_data.mjs /path/to/makemeahanzi          # needs graphics.txt + dictionary.txt
 python3 site/tools/subset_font.py LXGWWenKai-Regular.ttf LXGWWenKai-Medium.ttf
 ```
@@ -135,7 +135,7 @@ Cumulative decks include these extras and the additional HSK 1 textbook cards �
 
 - `flashcards/index.html`, `flashcards.js`, `flashcards.css`: the page. A classic script, so it works from disk like the rest of the site.
 - `flashcards/hsk-senses.js`: the word lists (`window.HSK_SENSES`), generated with `python3 tools/build_flashcards_data.py path/to/hsk-data.json` (Zilense's `assets/hsk-vocab/hsk-data.json`).
-- `tools/hsk2_lessons.txt`: the textbook lesson(s) of each HSK 2 word, copied from the book's word list (the screenshots stay local in `exam-materials/vocab/lesson/`, which is git-ignored). `build_vocab.py` writes them to `vocab.js` as `ls`, and `build_flashcards_data.py` to the flashcard data.
+- `tools/hsk2_lessons.txt`: the textbook lesson(s) of each HSK 2 word, copied from the book's word list (the screenshots stay local in `exam-materials/hsk-2/vocab/lesson/`, which is git-ignored). `build_vocab.py` writes them to `vocab.js` as `ls`, and `build_flashcards_data.py` to the flashcard data.
 - `tools/hsk3_lessons.txt`: the same for the HSK 3 textbook (screenshots in `exam-materials/hsk-3/vocab/lesson/`), used by the flashcards only. The book's 笔记本（电脑） is split into 笔记本 and 电脑; the book stars 冰, but the HSK 3 list has it. 点, 回, 开, 一会儿 and 有些 are taught again but sit on the HSK 1 or 2 list, so they get no HSK 3 card; 客气 (HSK 4 list) and 电脑 (HSK 1 list) get their own cards in *just HSK 3* (`BOOK_GLOSS_3`). The build also fixes HSK 3 glosses that the source got wrong, notably the polyphones 得 (děi / dé), 还 (huán), 长 (zhǎng), 只 (zhǐ), 地 (dì) and 卡 (kǎ).
 - `tools/hsk1_lessons.txt`: the same for the HSK 1 textbook, used by the flashcards only. Where the book spells a word differently from the HSK 1 list, a third column names the list's word (一点儿 → 点儿, shown as (一)点儿; 没有 → 没). 杯 and 前边, which the list lacks (it has 杯子 and 前), get their own cards in *just HSK 1* (`BOOK_GLOSS_1`).
 - `assets/js/views/flashcards.js`: the view that embeds the page and passes on the light/dark setting.

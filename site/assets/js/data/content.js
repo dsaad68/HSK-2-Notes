@@ -1,7 +1,7 @@
 /* ==========================================================================
    HSK 2 · Writing Part I — course content
-   Transcribed from exam-materials/writings/radicals (30 radicals, 15 lessons)
-   and exam-materials/writings/questions (15 sets of Q25–27).
+   Transcribed from exam-materials/hsk-2/writings/radicals (30 radicals, 15 lessons)
+   and exam-materials/hsk-2/writings/questions (15 sets of Q25–27).
    ========================================================================== */
 (function () {
   "use strict";

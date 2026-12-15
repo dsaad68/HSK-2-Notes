@@ -1,6 +1,6 @@
 /* ==========================================================================
    HSK 2 · Expressions (学一学 Learn the new expressions)
-   Transcribed from exam-materials/expressions (lessons 1–5, 7–15; there is
+   Transcribed from exam-materials/hsk-2/expressions (lessons 1–5, 7–15; there is
    no page for lesson 6). Each new expression is built from two words the
    learner already knows: keep one piece of each and join them.
    ========================================================================== */
