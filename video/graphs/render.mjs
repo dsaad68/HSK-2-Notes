@@ -16,6 +16,7 @@
                          video per palette, named <pinyin>-<id>-<palette>
      --fps 30  --crf 18  --jobs 2
      --audio <file>      soundtrack (faded out at the end); silent track otherwise
+     --no-audio          omit the audio stream entirely
      --cover-only / --video-only
      --guides            draw the Instagram safe zone (red) and the 3:4 grid crop (blue) for checking
      --stage <html>      another stage page with the same Reel.boot/setup/seek/cover API
@@ -46,7 +47,7 @@ function parseArgs(argv) {
     const a = argv[i];
     if (!a.startsWith("--")) { o.ids.push(a); continue; }
     const k = a.slice(2);
-    if (["all", "list", "cover-only", "video-only", "guides", "help"].includes(k)) o.flags[k] = true;
+    if (["all", "list", "cover-only", "video-only", "no-audio", "guides", "help"].includes(k)) o.flags[k] = true;
     else o.flags[k] = argv[++i];
   }
   return o;
@@ -98,17 +99,20 @@ const slug = (hub) => {
 /* ---------------- one graph ---------------- */
 function ffmpeg(file, duration) {
   const a = ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(cfg.fps), "-c:v", "mjpeg", "-i", "-"];
-  if (cfg.audio) a.push("-i", path.resolve(cfg.audio));
+  const mute = args.flags["no-audio"];
+  if (mute) a.push("-an");
+  else if (cfg.audio) a.push("-i", path.resolve(cfg.audio));
   else a.push("-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo");
   a.push(
     "-t", duration.toFixed(3),
     "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
     "-c:v", "libx264", "-preset", "slow", "-crf", String(cfg.crf), "-profile:v", "high", "-r", String(cfg.fps),
     "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
-    "-c:a", "aac", "-b:a", "160k",
+    "-map", "0:v",
   );
-  if (cfg.audio) a.push("-af", `apad,afade=t=out:st=${Math.max(0, duration - 1.2).toFixed(2)}:d=1.2`);
-  a.push("-map", "0:v", "-map", "1:a", "-movflags", "+faststart", file);
+  if (!mute) a.push("-map", "1:a", "-c:a", "aac", "-b:a", "160k");
+  if (!mute && cfg.audio) a.push("-af", `apad,afade=t=out:st=${Math.max(0, duration - 1.2).toFixed(2)}:d=1.2`);
+  a.push("-movflags", "+faststart", file);
   const p = spawn("ffmpeg", a, { stdio: ["pipe", "inherit", "inherit"] });
   const done = new Promise((ok, fail) => p.on("close", (c) => (c ? fail(new Error(`ffmpeg exited with ${c}`)) : ok())));
   return { stdin: p.stdin, done };

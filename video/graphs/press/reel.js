@@ -80,7 +80,7 @@ for (let i = 0; i < 16500; i++) {
   g.fillStyle = rand() > 0.5 ? "#fffbe945" : "#85441912";
   g.fillRect(rand() * 1080, rand() * 1920, rand() * 3, rand() * 2);
 }
-function signature(index = -1) {
+function signature(index = -1, progress = true) {
   group(66, 137, 0.87, -0.08, () => {
     path("M-19 -13Q-7 -14 0 -7Q9 -13 19 -12L18 10Q7 9 0 15Q-8 9 -18 10Z", paper, 2.7);
     line("M0 -7V14 M-13 -6L-6 -4 M-13 0L-6 2 M6 -4L13 -6 M6 2L13 0", 2.4);
@@ -100,6 +100,7 @@ function signature(index = -1) {
       98,
       1,
     );
+    if (!progress) return;
     const length = 398 / words.length;
     for (let i = 0; i < words.length; i++)
       line("M" + (60 + length * i) + " 171h" + (length - 6), 3, i <= index ? red : "#d8cdb5");

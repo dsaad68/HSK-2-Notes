@@ -61,3 +61,13 @@ Run `bash press/render.sh` from `video/graphs` to recreate both paper reels and 
 - `press/score.mjs` generates stereo audio for each cut. Keep its bar length and first downbeat in sync with the stage when adjusting timings.
 
 To check the layout with guides, use `bash press/render.sh --out /tmp/graph-guides --guides`. Keep that output separate from the posting files.
+
+## Sixth illustrated trial
+
+From `video/graphs`, run the following command to render the silent illustrated maps and covers for 包 and 学.
+
+```sh
+node render.mjs 包 学 --stage press/map.html --palette paper --no-audio --crf 16 --out social/graphs/hsk2-tests/6th
+```
+
+The character is visible from the first frame. Each illustration gets its own branch and a larger reading below the map. The 学 lesson uses two groups of six before showing the complete word family. The `--no-audio` flag omits the audio stream.
