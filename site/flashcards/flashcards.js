@@ -281,7 +281,7 @@ function senseCard(w, s, idx, ambig) {
     p: s.py || '',
     m: s.def,
     pos: s.pos || '',
-    ls: s.ls || null, // textbook lesson(s), HSK 1 and HSK 2 only
+    ls: s.ls || null, // textbook lesson(s), HSK 1, HSK 2 and HSK 3 only
     extra: !!s.extra, // ★ word: taught in that level's textbook but not on its list
     ambig, // word has more than one meaning in this deck → POS shown on the front to disambiguate
   }
@@ -315,11 +315,12 @@ async function buildDeck(deckId) {
   return lessonPicker() && setup.lesson !== 'all' ? cards.filter(inLesson) : cards
 }
 
-// ─── Lesson filter (just HSK 1 / just HSK 2) ─────────────────────
-// The lesson picker only exists for the HSK 1 and HSK 2 words (just that level, not "up to"),
-// because those are the words the two textbooks' word lists give lessons for.
-const LESSONS = 15
-function lessonPicker() { return (setup.deck === 'hsk1' || setup.deck === 'hsk2') && setup.scope === 'exact' }
+// ─── Lesson filter (just HSK 1 / 2 / 3) ──────────────────────────
+// The lesson picker only exists for the HSK 1, HSK 2 and HSK 3 words (just that level, not
+// "up to"), because those are the words the three textbooks' word lists give lessons for.
+const LESSON_COUNT = { hsk1: 15, hsk2: 15, hsk3: 18 }
+function lessonCount() { return LESSON_COUNT[setup.deck] || 15 }
+function lessonPicker() { return setup.deck in LESSON_COUNT && setup.scope === 'exact' }
 // "Just lesson n": the word is taught in lesson n (a few are taught in two lessons).
 // "Up to lesson n": it was first taught in lesson n or earlier. Words the book gives
 // no lesson for only show under "All".
@@ -334,9 +335,13 @@ function renderLessonRow() {
   if (!show) return
   const slider = document.getElementById('lesson-slider')
   const wrap = document.getElementById('lesson-slider-wrap')
-  if (!slider.dataset.ready) {
-    slider.dataset.ready = '1'
+  const LESSONS = lessonCount()
+  // the books have different lesson counts: (re)draw the ticks when the deck's count changes
+  if (slider.dataset.ticks !== String(LESSONS)) {
+    slider.dataset.ticks = LESSONS
+    slider.max = LESSONS
     const ticks = document.getElementById('lesson-ticks')
+    ticks.textContent = ''
     for (let n = 1; n <= LESSONS; n++) {
       const t = document.createElement('span')
       t.textContent = n
@@ -344,6 +349,9 @@ function renderLessonRow() {
       t.dataset.n = n
       ticks.appendChild(t)
     }
+  }
+  if (!slider.dataset.ready) {
+    slider.dataset.ready = '1'
     slider.addEventListener('input', async () => {
       setup.lesson = Number(slider.value)
       ALL = await buildDeck(setup.deck)
@@ -374,6 +382,8 @@ function renderLessonRow() {
 
 async function selectDeck(deckId) {
   setup.deck = deckId
+  // a lesson picked in the HSK 3 book (18 lessons) may not exist in the next book
+  if (setup.lesson !== 'all' && setup.lesson > lessonCount()) setup.lesson = lessonCount()
   ALL = await buildDeck(deckId)
   goHome()
 }
@@ -399,7 +409,7 @@ function refreshDeckHint() {
 const setup = {
   deck: 'hsk2',
   scope: 'exact', // 'exact' (just this level) | 'cumulative' (up to this level)
-  lesson: 'all', // HSK 1 or HSK 2, just that level: 'all' | 1..15
+  lesson: 'all', // HSK 1, 2 or 3, just that level: 'all' | 1..15 (1..18 for HSK 3)
   lessonMode: 'exact', // 'exact' (just lesson n) | 'upto' (lessons 1..n)
   source: 'all', // 'all' | 'unseen' | 'unseen-wrong' | 'wrong-recent' | 'wrong-ever'
   size: 20, // number | 'all'
