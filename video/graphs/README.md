@@ -19,7 +19,11 @@ Each graph gives two files, named `<pinyin>-<id>`:
 
 The caption card appears once and then only changes its height; the words on it cross-fade without moving, so the text stays sharp.
 
-Text stays out of the top and bottom of the frame, where Instagram draws its own buttons and caption.
+## Safe zone
+
+Instagram draws its username, caption and buttons over a reel. The title, the graph and the caption card all stay inside the Reels safe zone from [Rob Pinney Studio's template](https://studio.robpinney.com/resources/instagram-reels-safe-zone-template), measured from its 1080 × 1920 EDIT overlay: **x 31–1048, y 216–1473** (216 px clear at the top, 447 px at the bottom). The cover also stays inside the 3:4 crop the profile grid shows (y 240–1680).
+
+`--guides` draws both on the frames (safe zone in red, grid crop in blue) so you can check a render. Don't post those. A note too tall for the card steps down a text size; if it still doesn't fit, `render.mjs` prints a warning.
 
 ## Options
 
@@ -33,6 +37,7 @@ Text stays out of the top and bottom of the frame, where Instagram draws its own
 | `--audio` | silent track | A music file; it's cut to the video's length and faded out. |
 | `--fps` `--crf` `--jobs` | `30` `18` `2` | Frame rate, x264 quality (lower = bigger and sharper), graphs rendered at once. |
 | `--cover-only` / `--video-only` | | Make one of the two files. |
+| `--guides` | | Draw the safe zone and the grid crop on the frames, for checking. |
 
 Needs `ffmpeg` on the PATH. Chrome is found at its usual macOS path; set `CHROME_PATH` to use another.
 

@@ -17,6 +17,7 @@
      --fps 30  --crf 18  --jobs 2
      --audio <file>      soundtrack (faded out at the end); silent track otherwise
      --cover-only / --video-only
+     --guides            draw the Instagram safe zone (red) and the 3:4 grid crop (blue) for checking
      --stage <html>      another stage page with the same Reel.boot/setup/seek/cover API
 
    Needs ffmpeg on the PATH and Google Chrome (or set CHROME_PATH).
@@ -45,7 +46,7 @@ function parseArgs(argv) {
     const a = argv[i];
     if (!a.startsWith("--")) { o.ids.push(a); continue; }
     const k = a.slice(2);
-    if (["all", "list", "cover-only", "video-only", "help"].includes(k)) o.flags[k] = true;
+    if (["all", "list", "cover-only", "video-only", "guides", "help"].includes(k)) o.flags[k] = true;
     else o.flags[k] = argv[++i];
   }
   return o;
@@ -116,7 +117,8 @@ const write = (stream, buf) => new Promise((ok) => (stream.write(buf) ? ok() : s
 
 async function renderOne(page, { hub, palette }) {
   const name = slug(hub) + (args.flags.palette ? `-${palette}` : "");
-  const scene = await page.evaluate(([id, o]) => window.Reel.setup(id, o), [hub.id, { level: cfg.level, palette }]);
+  const scene = await page.evaluate(([id, o]) => window.Reel.setup(id, o), [hub.id, { level: cfg.level, palette, guides: !!args.flags.guides }]);
+  if (scene.tooTall) console.warn(`  ${hub.id}: ${scene.tooTall} caption(s) taller than the card's space; they reach past the safe zone`);
   const t0 = Date.now();
   if (!args.flags["cover-only"]) {
     const frames = Math.ceil(scene.duration * cfg.fps);

@@ -69,7 +69,7 @@
     const VB = App.vocab;
     const h = VB.HUB.get(id);
     if (!h) throw new Error(`No graph "${id}"`);
-    o = Object.assign({ level: "HSK 2", palette: "paper" }, o || {});
+    o = Object.assign({ level: "HSK 2", palette: "paper", guides: false }, o || {});
     if (!PALETTES.includes(o.palette)) throw new Error(`Unknown palette "${o.palette}" (${PALETTES.join(", ")})`);
     document.documentElement.setAttribute("data-theme", o.palette === "night" ? "dark" : "light");
     document.documentElement.setAttribute("data-palette", o.palette);
@@ -87,7 +87,7 @@
     root.innerHTML = `
       <div class="bg" aria-hidden="true"></div>
       <header class="r-head">
-        <h1 class="r-title"><span>${line1}</span><span>${line2} <span class="han r-title-h">${h.h}</span></span></h1>
+        <h1 class="r-title"><span>${line1}</span> <span>${line2} <span class="han r-title-h">${h.h}</span></span></h1>
         <p class="r-sub"><span class="py">${esc(VB.hubPy(h))}</span><span class="r-sub-en">${esc(h.en)}</span></p>
       </header>
       <section class="r-graph"><div class="r-fit"></div></section>
@@ -95,7 +95,8 @@
         <div class="r-panel"></div>
         ${order.map((w, i) => capWord(h, w, i, n, lvNum, o.level)).join("")}
         ${noteCard(h)}
-      </section>`;
+      </section>
+      ${o.guides ? `<div class="r-guides" aria-hidden="true"></div>` : ""}`;
 
     // The fan: the graph page's rule (a straight column per side while it fits, else the ring).
     const graph = $(".r-graph", root), fit = $(".r-fit", root);
@@ -157,7 +158,13 @@
     const duration = allAt + T.allIn + noteRead + T.tail;
 
     // the caption: one card whose content changes at these moments (words, then the note)
-    const items = $$(".r-item", root);
+    const items = $$(".r-item", root), capH = $(".r-cap", root).clientHeight;
+    // a note taller than the card's row (the safe zone ends there) steps down a size
+    let tooTall = 0;
+    items.forEach((it) => {
+      for (const c of ["is-tight", "is-tighter"]) { if (it.offsetHeight <= capH || !it.classList.contains("r-note")) break; it.classList.add(c); }
+      if (it.offsetHeight > capH + 0.5) tooTall++;
+    });
     const heights = items.map((it) => it.offsetHeight);
     const swaps = items.map((_, j) => (j < n ? w0 + j * step : allAt));
 
@@ -167,7 +174,7 @@
       panel: $(".r-panel", root), items, heights, swaps,
     };
     seek(0);
-    return { id: h.id, h: h.h, words: n, duration, ring, scale: sc };
+    return { id: h.id, h: h.h, words: n, duration, ring, scale: sc, tooTall };
   }
 
   /** One caption per word: the word with the hub in red, its pinyin and meaning. */
@@ -189,8 +196,9 @@
   /** The family's note: its lead ("Bag or bun") as a headline, the rest below it. */
   function noteCard(h) {
     const note = h.note || h.en, i = note.indexOf(": ");
-    const lead = i > 0 && i < 64 ? note.slice(0, i) : "", body = lead ? note.slice(i + 2) : note;
-    return `<div class="r-item r-note${body.length > 110 ? " is-long" : ""}">
+    const lead = i > 0 && i < 64 ? note.slice(0, i) : "";
+    const body = lead ? note.slice(i + 2).replace(/^[a-z]/, (c) => c.toUpperCase()) : note;
+    return `<div class="r-item r-note">
       ${lead ? `<p class="r-note-lead">${hanify(lead)}</p>` : ""}
       <p class="r-note-body">${hanify(body)}</p>
     </div>`;
