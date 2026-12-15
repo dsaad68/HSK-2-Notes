@@ -13,17 +13,18 @@
    ========================================================================== */
 (function () {
   "use strict";
-  const { $, $$, html } = App;
+  const { $, $$ } = App;
 
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const prog = (t, a, d) => clamp((t - a) / d, 0, 1);          // 0 → 1 between a and a + d
   const easeOut = (x) => 1 - Math.pow(1 - x, 3);
   const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const smooth = (x) => x * x * (3 - 2 * x);
   const inkEase = (x) => easeInOut(x) * 0.6 + x * 0.4;          // ink.js: quick press, steady pull, gentle lift
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   /** Wrap runs of Chinese characters so they get the Kai font. */
   const hanify = (s) => esc(s).replace(/[㐀-鿿　-〿＀-￯]+/g, (m) => `<span class="han">${m}</span>`);
-  const NUM = ["〇", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+  const PALETTES = ["paper", "night", "jade"];
 
   const loadScript = (src) => new Promise((ok, fail) => {
     const s = document.createElement("script");
@@ -39,61 +40,65 @@
     await loadScript(o.data);
     await loadScript(o.renderer || "../../../site/assets/js/vocab.js");
     const VB = App.vocab;
-    return { count: VB.HUBS.length, hubs: VB.HUBS.map((h) => ({ id: h.id, h: h.h, py: VB.hubPy(h), en: h.en, words: h.leaves.length })) };
+    return { count: VB.HUBS.length, palettes: PALETTES, hubs: VB.HUBS.map((h) => ({ id: h.id, h: h.h, py: VB.hubPy(h), en: h.en, words: h.leaves.length })) };
   }
 
   /* ---------------- timing ---------------- */
   // Seconds. Tuned so a word stays on long enough to read its meaning.
   const T = {
-    headIn: 0.1,        // header slides in
-    inkAt: 0.35,        // the hub starts to ink
+    headIn: 0.1,        // title rises in
+    inkAt: 0.45,        // the hub starts to ink
     inkMax: 2.3,        // longest the hub may take to ink
-    zoom: 0.55,         // the big hub shrinks into its place in the graph
+    zoom: 0.6,          // the big hub settles into its place in the graph
     afterInk: 0.5,
-    arrow: 0.4,         // an arrow draws
-    leafIn: 0.45,       // a word slides out
-    capIn: 0.3,         // caption cross-fade
-    allIn: 0.5,         // every word back to full strength
-    noteMin: 3.4, noteMax: 6.2, noteCps: 17,   // reading time for the note
-    cta: 2.6,           // the closing card
-    tail: 0.25,
+    arrow: 0.45,        // an arrow draws
+    leafIn: 0.5,        // a word slides out of the hub
+    panelIn: 0.5,       // the caption card appears
+    swapOut: 0.2,       // caption content fades out …
+    swapIn: 0.32,       // … and the next fades in, starting `swapGap` later
+    swapGap: 0.14,
+    morph: 0.42,        // the card's height eases to fit the new content
+    allIn: 0.6,         // every word back to full strength
+    noteMin: 3.6, noteMax: 6.4, noteCps: 17,   // reading time for the note
+    tail: 1.0,          // a still end, room for a watermark
   };
-  const wordStep = (n) => (n <= 3 ? 1.5 : n <= 6 ? 1.25 : n <= 9 ? 1.05 : 0.95);
+  const wordStep = (n) => (n <= 3 ? 1.6 : n <= 6 ? 1.35 : n <= 9 ? 1.12 : 1.0);
 
   /* ---------------- setup ---------------- */
   async function setup(id, o) {
     const VB = App.vocab;
     const h = VB.HUB.get(id);
     if (!h) throw new Error(`No graph "${id}"`);
-    o = Object.assign({ level: "HSK 2", theme: "light", url: "", cta: "", total: VB.HUBS.length }, o || {});
-    document.documentElement.setAttribute("data-theme", o.theme);
+    o = Object.assign({ level: "HSK 2", palette: "paper" }, o || {});
+    if (!PALETTES.includes(o.palette)) throw new Error(`Unknown palette "${o.palette}" (${PALETTES.join(", ")})`);
+    document.documentElement.setAttribute("data-theme", o.palette === "night" ? "dark" : "light");
+    document.documentElement.setAttribute("data-palette", o.palette);
     const lvNum = parseInt(String(o.level).replace(/\D+/g, ""), 10) || 0;
-    const seal = (NUM[lvNum] || "") + "级";
     const n = h.leaves.length;
 
     // reveal order: words that start with the hub (right side) top to bottom, then the rest
     const order = [...h.right, ...h.left];
-    const title = n === 1 ? (h.alt && h.alt.length ? "Another reading of" : "One word with") : h.h.length > 1 ? `${n} words built on` : `${n} words that share`;
+    const lv = esc(o.level).replace(/ /g, "&nbsp;");
+    const line1 = n === 1 ? `One ${lv} word` : `${n} ${lv} words`;
+    const line2 = n === 1 ? "with" : h.h.length > 1 ? "built on" : "that share";
 
     const root = $("#reel");
     root.className = "reel";
     root.innerHTML = `
       <div class="bg" aria-hidden="true"></div>
       <header class="r-head">
-        <div class="r-brand"><span class="seal">${seal}</span><span class="r-kick">${esc(o.level)} · word graph <span class="han">词汇图</span></span></div>
-        <h1 class="r-title">${title} <span class="han r-title-h">${h.h}</span></h1>
-        <p class="r-sub"><span class="py">${esc(VB.hubPy(h))}</span><span class="r-dot">·</span><span class="r-sub-en">${esc(h.en)}</span></p>
+        <h1 class="r-title"><span>${line1}</span><span>${line2} <span class="han r-title-h">${h.h}</span></span></h1>
+        <p class="r-sub"><span class="py">${esc(VB.hubPy(h))}</span><span class="r-sub-en">${esc(h.en)}</span></p>
       </header>
       <section class="r-graph"><div class="r-fit"></div></section>
       <section class="r-cap">
+        <div class="r-panel"></div>
         ${order.map((w, i) => capWord(h, w, i, n, lvNum, o.level)).join("")}
-        <div class="r-card r-note${(h.note || "").length > 125 ? " is-long" : ""}"><span class="r-note-k">The pattern</span><p>${hanify(h.note || h.en)}</p></div>
-        <div class="r-card r-cta">
-          <span class="seal">${seal}</span>
-          <div><b>${esc(o.cta || `All ${o.total} ${o.level} word graphs`)}</b>${o.url ? `<span class="r-url">${esc(o.url)}</span>` : ""}</div>
+        <div class="r-item r-note${(h.note || "").length > 125 ? " is-long" : ""}">
+          <span class="han r-note-h">${h.h}</span>
+          <p>${hanify(h.note || h.en)}</p>
         </div>
-      </section>
-      <div class="r-cover-tag"><span class="seal">${seal}</span><span>${esc(o.level)} vocabulary</span></div>`;
+      </section>`;
 
     // The fan: the graph page's rule (a straight column per side while it fits, else the ring).
     const graph = $(".r-graph", root), fit = $(".r-fit", root);
@@ -102,6 +107,7 @@
     const ring = most * 92 > avail;
     const f = VB.fan(h, { size: "lg", ring, height: avail, ink: true, links: false });
     f.classList.add("vg-nofx", "is-drawn");
+    if (most <= 2) f.classList.add("r-roomy");
     fit.appendChild(f);
 
     await document.fonts.ready;
@@ -149,16 +155,19 @@
     // timeline
     const step = wordStep(n);
     const w0 = inkEnd + T.afterInk;
-    const wordsEnd = w0 + n * step;
-    const allAt = wordsEnd;
+    const allAt = w0 + n * step;
     const noteRead = clamp((h.note || "").length / T.noteCps, T.noteMin, T.noteMax);
-    const ctaAt = allAt + T.allIn + noteRead;
-    const duration = ctaAt + T.cta + T.tail;
+    const duration = allAt + T.allIn + noteRead + T.tail;
+
+    // the caption: one card whose content changes at these moments (words, then the note)
+    const items = $$(".r-item", root);
+    const heights = items.map((it) => it.offsetHeight);
+    const swaps = items.map((_, j) => (j < n ? w0 + j * step : allAt));
 
     S = {
-      h, f, root, leaves, arrows, dirs, idx, inks, strokes, inkEnd, step, w0, allAt, ctaAt, duration, n,
+      h, f, root, leaves, arrows, dirs, idx, inks, strokes, inkEnd, step, w0, allAt, duration, n,
       hubEl, zoom, hubPy: $(".vg-hub-py", f), head: $(".r-head", root),
-      caps: $$(".r-word", root), note: $(".r-note", root), cta: $(".r-cta", root),
+      panel: $(".r-panel", root), items, heights, swaps,
     };
     seek(0);
     return { id: h.id, h: h.h, words: n, duration, ring, scale: sc };
@@ -170,22 +179,19 @@
     const runs = VB.runs(w, h);
     const mask = runs.flatMap((r) => Array.from(r.s).map(() => r.t === "hub"));
     const word = runs.map((r) => (r.t === "hub" ? `<b>${r.s}</b>` : r.s)).join("");
-    const fresh = e.l === lvNum ? `<span class="r-new"><span class="han">新</span> new in ${esc(level)}</span>` : "";
+    const fresh = e.l === lvNum ? `<span class="r-new"><span class="han">新</span>new in ${esc(level)}</span>` : "";
     const pos = VB.posLine(e.pos);
-    return `<div class="r-card r-word">
-      <span class="r-count">${i + 1}<i>/</i>${n}</span>
-      <div class="r-word-main">
-        <span class="py r-word-py">${VB.pyHTML(e.py, mask)}</span>
-        <span class="han r-word-w">${word}</span>
-      </div>
-      <div class="r-word-en">${pos ? `<i>${esc(pos)}</i> ` : ""}${esc(e.en)}${fresh}</div>
+    return `<div class="r-item r-word">
+      ${fresh}<span class="r-count">${i + 1} / ${n}</span>
+      <span class="py r-word-py">${VB.pyHTML(e.py, mask)}</span>
+      <span class="han r-word-w">${word}</span>
+      <span class="r-word-en">${pos ? `<i>${esc(pos)}</i>` : ""}${esc(e.en)}</span>
     </div>`;
   }
 
   /* ---------------- drawing ---------------- */
-  const show = (el, a, y) => {
+  const fade = (el, a) => {
     el.style.opacity = a.toFixed(3);
-    el.style.transform = y ? `translateY(${y.toFixed(2)}px)` : "";
     el.style.visibility = a <= 0.001 ? "hidden" : "visible";
   };
 
@@ -217,28 +223,56 @@
     S.inks.forEach((k) => { if (!k.d && k.svg) k.svg.style.opacity = easeOut(prog(t, T.inkAt, 0.6)).toFixed(3); });
   }
 
+  /** The caption card: it appears once, then only its height and content change.
+      Content only fades (it never moves), so the text can't shimmer between pixels. */
+  function drawCaption(t) {
+    const { panel, items, heights, swaps } = S;
+    let cur = -1;
+    for (let j = 0; j < swaps.length; j++) if (t >= swaps[j]) cur = j;
+    const pin = smooth(prog(t, swaps[0], T.panelIn));
+    if (cur < 0 || pin <= 0) { fade(panel, 0); items.forEach((it) => fade(it, 0)); return; }
+
+    const m = cur > 0 ? easeInOut(prog(t, swaps[cur], T.morph)) : 1;
+    const hgt = cur > 0 ? heights[cur - 1] + (heights[cur] - heights[cur - 1]) * m : heights[cur];
+    panel.style.height = hgt.toFixed(2) + "px";
+    fade(panel, pin);
+    panel.style.transform = `translate3d(0, ${((1 - pin) * 14).toFixed(2)}px, 0) scale(${(0.97 + 0.03 * pin).toFixed(4)})`;
+
+    items.forEach((it, j) => {
+      let a = 0;
+      if (j === cur) a = smooth(prog(t, swaps[j] + (j === 0 ? 0.16 : T.swapGap), T.swapIn));
+      else if (j === cur - 1) a = 1 - smooth(prog(t, swaps[cur], T.swapOut));
+      fade(it, a);
+    });
+  }
+
   function seek(t) {
     if (!S) return;
-    const { leaves, arrows, dirs, idx, step, w0, allAt, ctaAt, n } = S;
+    const { leaves, arrows, dirs, idx, step, w0, allAt } = S;
 
-    // header
-    const hp = easeOut(prog(t, T.headIn, 0.6));
-    show(S.head, hp, (1 - hp) * 18);
+    // title
+    const hp = easeOut(prog(t, T.headIn, 0.7));
+    S.head.style.opacity = hp.toFixed(3);
+    S.head.style.transform = `translate3d(0, ${((1 - hp) * 16).toFixed(2)}px, 0)`;
+
+    // the hub: inked big, then settles into the graph
     const z = easeInOut(prog(t, S.inkEnd, T.zoom)), zs = S.zoom.s + (1 - S.zoom.s) * z;
     S.hubEl.style.transform = z >= 1 ? "" : `translate(${(S.zoom.dx * (1 - z)).toFixed(2)}px, ${(S.zoom.dy * (1 - z)).toFixed(2)}px) scale(${zs.toFixed(4)})`;
-    show(S.hubPy, easeOut(prog(t, S.inkEnd + T.zoom * 0.6, 0.4)), 0);
+    fade(S.hubPy, easeOut(prog(t, S.inkEnd + T.zoom * 0.6, 0.4)));
     drawInk(t);
 
     // words, one by one; the current one is lit, earlier ones step back until all are in
-    const all = easeOut(prog(t, allAt, T.allIn));
+    const all = smooth(prog(t, allAt, T.allIn));
     const cur = t >= allAt ? -1 : Math.floor((t - w0) / step);
     idx.forEach((k, j) => {
       const at = w0 + j * step, lf = leaves[k], ar = arrows[k], [dx, dy] = dirs[k];
       const a = easeOut(prog(t, at, T.arrow));
       const l = easeOut(prog(t, at + 0.12, T.leafIn));
-      const dim = j === cur ? 1 : 0.5 + 0.5 * all;
+      // a lit word eases back over a moment instead of dropping at once
+      const lit = j === cur ? 1 : j === cur - 1 ? 1 - smooth(prog(t, w0 + (j + 1) * step, 0.35)) : 0;
+      const dim = Math.max(0.5 + 0.5 * all, 0.5 + 0.5 * lit);
       lf.style.opacity = (l * dim).toFixed(3);
-      lf.style.transform = `translate(${(-dx * 26 * (1 - l)).toFixed(2)}px, ${(-dy * 26 * (1 - l)).toFixed(2)}px)`;
+      lf.style.transform = `translate3d(${(-dx * 24 * (1 - l)).toFixed(2)}px, ${(-dy * 24 * (1 - l)).toFixed(2)}px, 0)`;
       lf.classList.toggle("is-current", j === cur);
       if (ar) {
         ar.style.strokeDashoffset = (1 - a).toFixed(4);
@@ -246,17 +280,7 @@
       }
     });
 
-    // caption: the current word, then the note, then the closing card
-    S.caps.forEach((c, j) => {
-      const at = w0 + j * step;
-      const inA = easeOut(prog(t, at, T.capIn));
-      const out = j === n - 1 ? prog(t, allAt, T.capIn) : prog(t, at + step, T.capIn);
-      show(c, inA * (1 - out), (1 - inA) * 14 - out * 10);
-    });
-    const ni = easeOut(prog(t, allAt + 0.15, T.capIn + 0.1)), no = prog(t, ctaAt, T.capIn);
-    show(S.note, ni * (1 - no), (1 - ni) * 14 - no * 10);
-    const ci = easeOut(prog(t, ctaAt + 0.15, 0.45));
-    show(S.cta, ci, (1 - ci) * 16);
+    drawCaption(t);
   }
 
   /** The thumbnail: the whole graph under a big title. */
@@ -264,9 +288,11 @@
     S.root.classList.add("is-cover");
     seek(S.allAt + T.allIn + 0.2);
     S.inks.forEach((k) => k.tip && k.tip.classList.remove("is-on"));
-    [...S.caps, S.note, S.cta].forEach((c) => show(c, 0, 0));
-    show(S.head, 1, 0);
-    show(S.hubPy, 1, 0);
+    fade(S.panel, 0);
+    S.items.forEach((it) => fade(it, 0));
+    S.head.style.opacity = "1";
+    S.head.style.transform = "";
+    fade(S.hubPy, 1);
   }
 
   window.Reel = { boot, setup, seek, cover, get duration() { return S ? S.duration : 0; } };

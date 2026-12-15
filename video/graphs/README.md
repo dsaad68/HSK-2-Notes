@@ -14,8 +14,10 @@ Each graph gives two files, named `<pinyin>-<id>`:
 
 | File | What |
 | --- | --- |
-| `xue-学.mp4` | The reel. The hub is inked stroke by stroke, large, then settles into the graph. The words branch out one at a time, and a card under the graph shows each one big, with its pinyin and meaning. Then the family's note ("The pattern"), then a closing card with the site address. Length grows with the family: 13 s for 2 words, about 23 s for 12. |
+| `xue-学.mp4` | The reel. A two-line title says what it is ("12 HSK 2 words / that share 学"). The hub is inked stroke by stroke, large, then settles into the graph. The words branch out one at a time, and a card under the graph shows each one big, with its pinyin and meaning. The card then shows the family's note and stays on screen; the last second is still, with room for a watermark. Length grows with the family: about 12 s for 2 words, 22 s for 12. |
 | `xue-学-cover.jpg` | The cover: the whole graph under a big title, kept inside the 3:4 area that the profile grid shows. Pick it as the cover when you post. |
+
+The caption card appears once and then only changes its height; the words on it cross-fade without moving, so the text stays sharp.
 
 Text stays out of the top and bottom of the frame, where Instagram draws its own buttons and caption.
 
@@ -25,11 +27,9 @@ Text stays out of the top and bottom of the frame, where Instagram draws its own
 | --- | --- | --- |
 | `--preset` | `hsk2` | A set of the defaults below (`PRESETS` in `render.mjs`). |
 | `--data` | `site/assets/js/data/vocab.js` | The word list and graphs. Anything in the `window.HSK_VOCAB` shape works. |
-| `--level` | `HSK 2` | The label in the frame. Its number also sets the seal (二级). |
+| `--level` | `HSK 2` | Used in the title ("12 HSK 2 words") and the "new in HSK 2" tag. |
 | `--out` | `social/graphs/hsk2` | Output folder (relative to the repo). |
-| `--url` | `dsaad68.github.io/HSK-2-Notes` | Address on the closing card; `--url ""` leaves it off. |
-| `--cta` | `All 109 HSK 2 word graphs` | Closing-card headline. |
-| `--theme` | `light` | `dark` uses the site's dark palette. |
+| `--palette` | `paper` | `paper` (the site's rice paper and cinnabar), `night` (ink black, vermilion and sky blue) or `jade` (celadon, jade and plum). A list such as `paper,night,jade` makes one video per palette; with `--palette` the palette is added to the file names (`xue-学-night.mp4`). The colours are at the top of `stage/reel.css`. |
 | `--audio` | silent track | A music file; it's cut to the video's length and faded out. |
 | `--fps` `--crf` `--jobs` | `30` `18` `2` | Frame rate, x264 quality (lower = bigger and sharper), graphs rendered at once. |
 | `--cover-only` / `--video-only` | | Make one of the two files. |
@@ -45,4 +45,4 @@ Needs `ffmpeg` on the PATH. Chrome is found at its usual macOS path; set `CHROME
 ## Other graphs
 
 - **Another word list:** build it in the same shape as `site/assets/js/data/vocab.js` (`words`, `hubs` with `h`, `py`, `en`, `leaves`, `note`), then pass `--data` and `--level`, or add a preset (for example `hsk3` with `out: "social/graphs/hsk3"`). A hub character missing from `site/assets/js/data/hanzi-data.js` fades in as text instead of being inked.
-- **Another kind of graph:** the frame (header, caption cards, closing card, cover) and `render.mjs` don't depend on the graph. Write a stage page with the same `Reel.boot / setup / seek / cover` functions and pass it with `--stage path/to/page.html`.
+- **Another kind of graph:** the frame (title, caption card, cover) and `render.mjs` don't depend on the graph. Write a stage page with the same `Reel.boot / setup / seek / cover` functions and pass it with `--stage path/to/page.html`.

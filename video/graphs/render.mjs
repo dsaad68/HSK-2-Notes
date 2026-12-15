@@ -10,11 +10,10 @@
    Options (defaults come from the preset, see PRESETS below):
      --preset hsk2       word list + labels + output folder
      --data <file>       a word list in the HSK_VOCAB shape (site/assets/js/data/vocab.js)
-     --level "HSK 2"     label in the frame and the seal (二级)
+     --level "HSK 2"     used in the title and the "new in" tag
      --out <dir>         output folder
-     --url <text>        address on the closing card ("" to leave it off)
-     --cta <text>        closing-card headline (default "All N <level> word graphs")
-     --theme light|dark
+     --palette paper     paper, night or jade; a list (paper,night,jade) makes one
+                         video per palette, named <pinyin>-<id>-<palette>
      --fps 30  --crf 18  --jobs 2
      --audio <file>      soundtrack (faded out at the end); silent track otherwise
      --cover-only / --video-only
@@ -36,7 +35,6 @@ const PRESETS = {
     data: "site/assets/js/data/vocab.js",
     level: "HSK 2",
     out: "social/graphs/hsk2",
-    url: "dsaad68.github.io/HSK-2-Notes",
   },
 };
 
@@ -61,8 +59,8 @@ const preset = PRESETS[args.flags.preset || "hsk2"];
 if (!preset) throw new Error(`Unknown preset "${args.flags.preset}". Known: ${Object.keys(PRESETS).join(", ")}`);
 const cfg = {
   ...preset,
-  ...Object.fromEntries(["data", "level", "out", "url", "cta", "theme", "audio"].filter((k) => args.flags[k] !== undefined).map((k) => [k, args.flags[k]])),
-  theme: args.flags.theme || preset.theme || "light",
+  ...Object.fromEntries(["data", "level", "out", "audio"].filter((k) => args.flags[k] !== undefined).map((k) => [k, args.flags[k]])),
+  palettes: String(args.flags.palette || preset.palette || "paper").split(",").map((p) => p.trim()).filter(Boolean),
   fps: +(args.flags.fps || 30),
   crf: +(args.flags.crf || 18),
   jobs: Math.max(1, +(args.flags.jobs || 2)),
@@ -116,9 +114,9 @@ function ffmpeg(file, duration) {
 }
 const write = (stream, buf) => new Promise((ok) => (stream.write(buf) ? ok() : stream.once("drain", ok)));
 
-async function renderOne(page, hub) {
-  const name = slug(hub);
-  const scene = await page.evaluate(([id, o]) => window.Reel.setup(id, o), [hub.id, { level: cfg.level, theme: cfg.theme, url: cfg.url, cta: cfg.cta }]);
+async function renderOne(page, { hub, palette }) {
+  const name = slug(hub) + (args.flags.palette ? `-${palette}` : "");
+  const scene = await page.evaluate(([id, o]) => window.Reel.setup(id, o), [hub.id, { level: cfg.level, palette }]);
   const t0 = Date.now();
   if (!args.flags["cover-only"]) {
     const frames = Math.ceil(scene.duration * cfg.fps);
@@ -135,7 +133,7 @@ async function renderOne(page, hub) {
     await page.evaluate(() => window.Reel.cover());
     await page.screenshot({ path: path.join(outDir, `${name}-cover.jpg`), type: "jpeg", quality: 95 });
   }
-  console.log(`  ${hub.h.padEnd(3, "　")} ${name.padEnd(16)} ${String(scene.words).padStart(2)} words  ${scene.duration.toFixed(1)}s  ${scene.ring ? "ring" : "columns"}${scene.scale < 1 ? ` ×${scene.scale.toFixed(2)}` : ""}  (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
+  console.log(`  ${hub.h.padEnd(3, "　")} ${name.padEnd(22)} ${String(scene.words).padStart(2)} words  ${scene.duration.toFixed(1)}s  ${scene.ring ? "ring" : "columns"}${scene.scale < 1 ? ` ×${scene.scale.toFixed(2)}` : ""}  (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
 }
 
 /* ---------------- main ---------------- */
@@ -151,9 +149,10 @@ try {
   } else {
     const ids = args.flags.all ? hubs.map((h) => h.id) : args.ids;
     if (!ids.length) throw new Error("Name one or more graphs (e.g. 学 上 好), or pass --all. --list shows them.");
-    const todo = ids.map((id) => hubs.find((h) => h.id === id) || hubs.find((h) => h.h === id) || (() => { throw new Error(`No graph "${id}" (try --list)`); })());
+    const hubsTodo = ids.map((id) => hubs.find((h) => h.id === id) || hubs.find((h) => h.h === id) || (() => { throw new Error(`No graph "${id}" (try --list)`); })());
+    const todo = hubsTodo.flatMap((hub) => cfg.palettes.map((palette) => ({ hub, palette })));
     mkdirSync(outDir, { recursive: true });
-    console.log(`Rendering ${todo.length} graph${todo.length > 1 ? "s" : ""} → ${path.relative(process.cwd(), outDir) || "."}`);
+    console.log(`Rendering ${todo.length} video${todo.length > 1 ? "s" : ""} → ${path.relative(process.cwd(), outDir) || "."}`);
     const pages = [first.page];
     for (let k = 1; k < Math.min(cfg.jobs, todo.length); k++) pages.push((await openStage()).page);
     let next = 0;
