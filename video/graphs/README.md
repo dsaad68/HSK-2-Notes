@@ -29,7 +29,7 @@ Text stays out of the top and bottom of the frame, where Instagram draws its own
 | `--data` | `site/assets/js/data/vocab.js` | The word list and graphs. Anything in the `window.HSK_VOCAB` shape works. |
 | `--level` | `HSK 2` | Used in the title ("12 HSK 2 words") and the "new in HSK 2" tag. |
 | `--out` | `social/graphs/hsk2` | Output folder (relative to the repo). |
-| `--palette` | `paper` | `paper` (the site's rice paper and cinnabar), `night` (ink black, vermilion and sky blue) or `jade` (celadon, jade and plum). A list such as `paper,night,jade` makes one video per palette; with `--palette` the palette is added to the file names (`xue-学-night.mp4`). The colours are at the top of `stage/reel.css`. |
+| `--palette` | `paper` | `paper` (the site's rice paper and cinnabar) or `night` (ink black, vermilion and sky blue). A list such as `paper,night` makes one video per palette; with `--palette` the palette is added to the file names (`xue-学-night.mp4`). The colours are at the top of `stage/reel.css`. |
 | `--audio` | silent track | A music file; it's cut to the video's length and faded out. |
 | `--fps` `--crf` `--jobs` | `30` `18` `2` | Frame rate, x264 quality (lower = bigger and sharper), graphs rendered at once. |
 | `--cover-only` / `--video-only` | | Make one of the two files. |

@@ -12,7 +12,7 @@
      --data <file>       a word list in the HSK_VOCAB shape (site/assets/js/data/vocab.js)
      --level "HSK 2"     used in the title and the "new in" tag
      --out <dir>         output folder
-     --palette paper     paper, night or jade; a list (paper,night,jade) makes one
+     --palette paper     paper or night; a list (paper,night) makes one
                          video per palette, named <pinyin>-<id>-<palette>
      --fps 30  --crf 18  --jobs 2
      --audio <file>      soundtrack (faded out at the end); silent track otherwise

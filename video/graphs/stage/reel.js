@@ -24,7 +24,7 @@
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   /** Wrap runs of Chinese characters so they get the Kai font. */
   const hanify = (s) => esc(s).replace(/[㐀-鿿　-〿＀-￯]+/g, (m) => `<span class="han">${m}</span>`);
-  const PALETTES = ["paper", "night", "jade"];
+  const PALETTES = ["paper", "night"];
 
   const loadScript = (src) => new Promise((ok, fail) => {
     const s = document.createElement("script");
@@ -94,10 +94,7 @@
       <section class="r-cap">
         <div class="r-panel"></div>
         ${order.map((w, i) => capWord(h, w, i, n, lvNum, o.level)).join("")}
-        <div class="r-item r-note${(h.note || "").length > 125 ? " is-long" : ""}">
-          <span class="han r-note-h">${h.h}</span>
-          <p>${hanify(h.note || h.en)}</p>
-        </div>
+        ${noteCard(h)}
       </section>`;
 
     // The fan: the graph page's rule (a straight column per side while it fits, else the ring).
@@ -186,6 +183,16 @@
       <span class="py r-word-py">${VB.pyHTML(e.py, mask)}</span>
       <span class="han r-word-w">${word}</span>
       <span class="r-word-en">${pos ? `<i>${esc(pos)}</i>` : ""}${esc(e.en)}</span>
+    </div>`;
+  }
+
+  /** The family's note: its lead ("Bag or bun") as a headline, the rest below it. */
+  function noteCard(h) {
+    const note = h.note || h.en, i = note.indexOf(": ");
+    const lead = i > 0 && i < 64 ? note.slice(0, i) : "", body = lead ? note.slice(i + 2) : note;
+    return `<div class="r-item r-note${body.length > 110 ? " is-long" : ""}">
+      ${lead ? `<p class="r-note-lead">${hanify(lead)}</p>` : ""}
+      <p class="r-note-body">${hanify(body)}</p>
     </div>`;
   }
 

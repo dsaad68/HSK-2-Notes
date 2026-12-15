@@ -35,22 +35,6 @@
   --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 20px 36px -18px rgba(0, 0, 0, 0.75);
   --card-hi: rgba(255, 255, 255, 0.06);
 }
-/* jade: celadon paper with a jade hub and plum partners */
-:root[data-palette="jade"] {
-  --paper: #e4ebe4; --paper-2: #d9e3da;
-  --surface: #f6f9f5; --surface-2: #edf2ec; --surface-3: #e2eae2;
-  --ink: #16241e; --ink-2: #3b4a43; --ink-3: #6c7b73; --ink-4: #9eaca4;
-  --line: #d0dbd2; --line-2: #bccbbf;
-  --accent: #0e7a5e; --accent-ink: #0a644c; --accent-soft: rgba(14, 122, 94, 0.1); --accent-soft-2: rgba(14, 122, 94, 0.2);
-  --indigo: #7a3560; --indigo-soft: rgba(122, 53, 96, 0.1); --vg-arrow: rgba(122, 53, 96, 0.38);
-  --gold: #a0701a; --gold-soft: rgba(160, 112, 26, 0.14);
-  --ghost: rgba(22, 36, 30, 0.07);
-  --vignette: rgba(30, 70, 50, 0.08);
-  --grain: 0.35;
-  --card: #f8fbf7;
-  --card-line: rgba(20, 60, 40, 0.08);
-  --card-shadow: 0 1px 1px rgba(20, 60, 40, 0.04), 0 3px 8px -2px rgba(20, 60, 40, 0.05), 0 18px 32px -18px rgba(20, 60, 40, 0.22);
-}
 
 html, body { margin: 0; width: 540px; height: 960px; overflow: hidden; background: var(--paper); }
 /* every motion comes from Reel.seek, never from the clock */
@@ -58,7 +42,7 @@ html, body { margin: 0; width: 540px; height: 960px; overflow: hidden; backgroun
 
 .reel {
   position: relative; width: 540px; height: 960px; overflow: hidden;
-  display: grid; grid-template-rows: 206px 430px 1fr; justify-items: center;
+  display: grid; grid-template-rows: 184px 462px 1fr; justify-items: center;
   padding: 0 8px; box-sizing: border-box;
   background: radial-gradient(120% 70% at 50% 42%, transparent 55%, var(--vignette) 100%), var(--paper);
 }
@@ -97,7 +81,7 @@ html, body { margin: 0; width: 540px; height: 960px; overflow: hidden; backgroun
 /* ---------------- caption card ---------------- */
 /* One panel (the card itself) that appears once and eases its height;
    the words and the note sit on top of it and only cross-fade. */
-.r-cap { position: relative; width: calc(100% - 36px); height: 100%; margin-top: 14px; }
+.r-cap { position: relative; width: calc(100% - 36px); height: 100%; margin-top: 12px; }
 .r-panel, .r-item { position: absolute; left: 0; right: 0; top: 0; box-sizing: border-box; visibility: hidden; }
 .r-panel {
   border-radius: 24px; background: var(--card);
@@ -117,14 +101,17 @@ html, body { margin: 0; width: 540px; height: 960px; overflow: hidden; backgroun
 .r-word-en { max-width: 26ch; margin-top: 2px; font: italic 400 21px/1.22 var(--font-display); color: var(--ink); text-wrap: balance; }
 .r-word-en > i { font: italic 400 15px/1 var(--font-display); color: var(--ink-3); margin-right: 7px; }
 
-.r-note { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; column-gap: 16px; padding: 18px 22px 18px 18px; }
-.r-note-h {
-  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px;
-  font-size: 32px; line-height: 1; color: var(--accent); background: var(--accent-soft); letter-spacing: 0;
+.r-note { display: grid; gap: 8px; padding: 18px 24px 20px; }
+.r-note-lead { font: 600 23px/1.2 var(--font-display); letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+.r-note-lead .han { color: var(--accent); font-weight: 400; font-size: 1.08em; }
+.r-note-body { font-size: 16px; line-height: 1.75; color: var(--ink-2); text-wrap: pretty; }
+.r-note.is-long .r-note-body { font-size: 15px; line-height: 1.7; }
+/* Chinese words as soft pills, so the list of words reads at a glance */
+.r-note-body .han {
+  font-size: 1.12em; color: var(--accent-ink); white-space: nowrap; letter-spacing: 0.03em;
+  padding: 1px 4px 2px; margin: 0; border-radius: 6px; background: var(--accent-soft);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
-.r-note p { font-size: 16.5px; line-height: 1.48; color: var(--ink); text-wrap: pretty; }
-.r-note.is-long p { font-size: 15px; line-height: 1.45; }
-.r-note p .han { font-size: 1.14em; color: var(--accent-ink); white-space: nowrap; letter-spacing: 0.02em; }
 
 /* ---------------- cover ---------------- */
 .reel.is-cover { grid-template-rows: 268px 450px 1fr; }
