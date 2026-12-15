@@ -1,0 +1,13 @@
+{
+  "name": "graph-reels",
+  "private": true,
+  "description": "Render the site's vocabulary graphs as 9:16 videos (Instagram Reels) with a cover image.",
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs",
+    "list": "node render.mjs --list"
+  },
+  "dependencies": {
+    "playwright-core": "^1.57.0"
+  }
+}

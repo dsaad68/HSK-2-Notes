@@ -1,0 +1,48 @@
+# Graph reels
+
+Turns the site's vocabulary graphs into 9:16 videos for Instagram Reels (1080 × 1920, 30 fps, H.264 + AAC), each with a cover image.
+
+```sh
+cd video/graphs
+npm install                      # once: playwright-core (uses your Google Chrome)
+node render.mjs 学 上 好          # some graphs → social/graphs/hsk2/
+node render.mjs --all            # all 109
+node render.mjs --list           # every graph id with its word count and video length
+```
+
+Each graph gives two files, named `<pinyin>-<id>`:
+
+| File | What |
+| --- | --- |
+| `xue-学.mp4` | The reel. The hub is inked stroke by stroke, large, then settles into the graph. The words branch out one at a time, and a card under the graph shows each one big, with its pinyin and meaning. Then the family's note ("The pattern"), then a closing card with the site address. Length grows with the family: 13 s for 2 words, about 23 s for 12. |
+| `xue-学-cover.jpg` | The cover: the whole graph under a big title, kept inside the 3:4 area that the profile grid shows. Pick it as the cover when you post. |
+
+Text stays out of the top and bottom of the frame, where Instagram draws its own buttons and caption.
+
+## Options
+
+| Flag | Default (preset `hsk2`) | |
+| --- | --- | --- |
+| `--preset` | `hsk2` | A set of the defaults below (`PRESETS` in `render.mjs`). |
+| `--data` | `site/assets/js/data/vocab.js` | The word list and graphs. Anything in the `window.HSK_VOCAB` shape works. |
+| `--level` | `HSK 2` | The label in the frame. Its number also sets the seal (二级). |
+| `--out` | `social/graphs/hsk2` | Output folder (relative to the repo). |
+| `--url` | `dsaad68.github.io/HSK-2-Notes` | Address on the closing card; `--url ""` leaves it off. |
+| `--cta` | `All 109 HSK 2 word graphs` | Closing-card headline. |
+| `--theme` | `light` | `dark` uses the site's dark palette. |
+| `--audio` | silent track | A music file; it's cut to the video's length and faded out. |
+| `--fps` `--crf` `--jobs` | `30` `18` `2` | Frame rate, x264 quality (lower = bigger and sharper), graphs rendered at once. |
+| `--cover-only` / `--video-only` | | Make one of the two files. |
+
+Needs `ffmpeg` on the PATH. Chrome is found at its usual macOS path; set `CHROME_PATH` to use another.
+
+## How it works
+
+- `stage/reel.html` is a 540 × 960 page, captured at 2×. It loads the site's own CSS and scripts (`styles.css`, `vocab.css`, `fonts.css`, `ink.js`, `vocab.js`), so the graph has the site's layout, arrows and colours. `stage/shim.js` stands in for the parts of `app.js` that `vocab.js` uses, without the router.
+- `stage/reel.js` builds the frame around one graph and holds the timeline (timings are in `T` at the top). `Reel.seek(t)` sets every element for second `t` and nothing runs on the clock, so every frame comes out the same on every run.
+- `render.mjs` opens that page in headless Chrome, steps through the frames, and pipes screenshots into ffmpeg.
+
+## Other graphs
+
+- **Another word list:** build it in the same shape as `site/assets/js/data/vocab.js` (`words`, `hubs` with `h`, `py`, `en`, `leaves`, `note`), then pass `--data` and `--level`, or add a preset (for example `hsk3` with `out: "social/graphs/hsk3"`). A hub character missing from `site/assets/js/data/hanzi-data.js` fades in as text instead of being inked.
+- **Another kind of graph:** the frame (header, caption cards, closing card, cover) and `render.mjs` don't depend on the graph. Write a stage page with the same `Reel.boot / setup / seek / cover` functions and pass it with `--stage path/to/page.html`.
