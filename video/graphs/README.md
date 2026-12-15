@@ -14,16 +14,16 @@ Each graph gives two files, named `<pinyin>-<id>`:
 
 | File | What |
 | --- | --- |
-| `xue-学.mp4` | The reel. A two-line title says what it is ("12 HSK 2 words / that share 学"). The hub is inked stroke by stroke, large, then settles into the graph. The words branch out one at a time, and a card under the graph shows each one big, with its pinyin and meaning. The card then shows the family's note and stays on screen; the last second is still, with room for a watermark. Length grows with the family: about 12 s for 2 words, 22 s for 12. |
+| `xue-学.mp4` | The reel. A title says what it is ("12 HSK 2 words that share 学"). The hub is inked stroke by stroke, large, then settles into the graph. The words branch out one at a time, and a band across the width of the frame shows each one big, with its pinyin, meaning and a "new in HSK 2" tag where it applies. Once every word is in, the band fades and the finished graph holds on its own for a few seconds, with room for a watermark. Length grows with the family: about 10 s for 2 words, 20 s for 12. |
 | `xue-学-cover.jpg` | The cover: the whole graph under a big title, kept inside the 3:4 area that the profile grid shows. Pick it as the cover when you post. |
 
-The caption card appears once and then only changes its height; the words on it cross-fade without moving, so the text stays sharp.
+The caption band appears once and then only changes its height; the words on it cross-fade without moving, so the text stays sharp.
 
 ## Safe zone
 
-Instagram draws its username, caption and buttons over a reel. The title, the graph and the caption card all stay inside the Reels safe zone from [Rob Pinney Studio's template](https://studio.robpinney.com/resources/instagram-reels-safe-zone-template), measured from its 1080 × 1920 EDIT overlay: **x 31–1048, y 216–1473** (216 px clear at the top, 447 px at the bottom). The cover also stays inside the 3:4 crop the profile grid shows (y 240–1680).
+Instagram draws its username, caption and buttons over a reel. The title, the graph and the text on the caption band all stay inside the Reels safe zone from [Rob Pinney Studio's template](https://studio.robpinney.com/resources/instagram-reels-safe-zone-template), measured from its 1080 × 1920 EDIT overlay: **x 31–1048, y 216–1473** (216 px clear at the top, 447 px at the bottom). The cover also stays inside the 3:4 crop the profile grid shows (y 240–1680).
 
-`--guides` draws both on the frames (safe zone in red, grid crop in blue) so you can check a render. Don't post those. A note too tall for the card steps down a text size; if it still doesn't fit, `render.mjs` prints a warning.
+`--guides` draws both on the frames (safe zone in red, grid crop in blue) so you can check a render. Don't post those. If a caption is ever taller than its space, `render.mjs` prints a warning.
 
 ## Options
 
@@ -49,5 +49,5 @@ Needs `ffmpeg` on the PATH. Chrome is found at its usual macOS path; set `CHROME
 
 ## Other graphs
 
-- **Another word list:** build it in the same shape as `site/assets/js/data/vocab.js` (`words`, `hubs` with `h`, `py`, `en`, `leaves`, `note`), then pass `--data` and `--level`, or add a preset (for example `hsk3` with `out: "social/graphs/hsk3"`). A hub character missing from `site/assets/js/data/hanzi-data.js` fades in as text instead of being inked.
-- **Another kind of graph:** the frame (title, caption card, cover) and `render.mjs` don't depend on the graph. Write a stage page with the same `Reel.boot / setup / seek / cover` functions and pass it with `--stage path/to/page.html`.
+- **Another word list:** build it in the same shape as `site/assets/js/data/vocab.js` (`words`, `hubs` with `h`, `py`, `en`, `leaves`), then pass `--data` and `--level`, or add a preset (for example `hsk3` with `out: "social/graphs/hsk3"`). A hub character missing from `site/assets/js/data/hanzi-data.js` fades in as text instead of being inked.
+- **Another kind of graph:** the frame (title, caption band, cover) and `render.mjs` don't depend on the graph. Write a stage page with the same `Reel.boot / setup / seek / cover` functions and pass it with `--stage path/to/page.html`.

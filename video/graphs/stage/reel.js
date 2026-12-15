@@ -22,8 +22,6 @@
   const smooth = (x) => x * x * (3 - 2 * x);
   const inkEase = (x) => easeInOut(x) * 0.6 + x * 0.4;          // ink.js: quick press, steady pull, gentle lift
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-  /** Wrap runs of Chinese characters so they get the Kai font. */
-  const hanify = (s) => esc(s).replace(/[㐀-鿿　-〿＀-￯]+/g, (m) => `<span class="han">${m}</span>`);
   const PALETTES = ["paper", "night"];
 
   const loadScript = (src) => new Promise((ok, fail) => {
@@ -53,13 +51,14 @@
     afterInk: 0.5,
     arrow: 0.45,        // an arrow draws
     leafIn: 0.5,        // a word slides out of the hub
-    panelIn: 0.5,       // the caption card appears
+    panelIn: 0.5,       // the caption band appears
     swapOut: 0.2,       // caption content fades out …
     swapIn: 0.32,       // … and the next fades in, starting `swapGap` later
     swapGap: 0.14,
     morph: 0.42,        // the card's height eases to fit the new content
     allIn: 0.6,         // every word back to full strength
-    noteMin: 3.6, noteMax: 6.4, noteCps: 17,   // reading time for the note
+    panelOut: 0.5,      // … and leaves once every word is in
+    hold: 2.6,          // the finished graph on its own
     tail: 1.0,          // a still end, room for a watermark
   };
   const wordStep = (n) => (n <= 3 ? 1.6 : n <= 6 ? 1.35 : n <= 9 ? 1.12 : 1.0);
@@ -94,7 +93,6 @@
       <section class="r-cap">
         <div class="r-panel"></div>
         ${order.map((w, i) => capWord(h, w, i, n, lvNum, o.level)).join("")}
-        ${noteCard(h)}
       </section>
       ${o.guides ? `<div class="r-guides" aria-hidden="true"></div>` : ""}`;
 
@@ -154,19 +152,13 @@
     const step = wordStep(n);
     const w0 = inkEnd + T.afterInk;
     const allAt = w0 + n * step;
-    const noteRead = clamp((h.note || "").length / T.noteCps, T.noteMin, T.noteMax);
-    const duration = allAt + T.allIn + noteRead + T.tail;
+    const duration = allAt + T.allIn + T.hold + T.tail;
 
-    // the caption: one card whose content changes at these moments (words, then the note)
+    // the caption: one band whose content changes with each word
     const items = $$(".r-item", root), capH = $(".r-cap", root).clientHeight;
-    // a note taller than the card's row (the safe zone ends there) steps down a size
-    let tooTall = 0;
-    items.forEach((it) => {
-      for (const c of ["is-tight", "is-tighter"]) { if (it.offsetHeight <= capH || !it.classList.contains("r-note")) break; it.classList.add(c); }
-      if (it.offsetHeight > capH + 0.5) tooTall++;
-    });
+    const tooTall = items.filter((it) => it.offsetHeight > capH + 0.5).length;
     const heights = items.map((it) => it.offsetHeight);
-    const swaps = items.map((_, j) => (j < n ? w0 + j * step : allAt));
+    const swaps = items.map((_, j) => w0 + j * step);
 
     S = {
       h, f, root, leaves, arrows, dirs, idx, inks, strokes, inkEnd, step, w0, allAt, duration, n,
@@ -190,17 +182,6 @@
       <span class="py r-word-py">${VB.pyHTML(e.py, mask)}</span>
       <span class="han r-word-w">${word}</span>
       <span class="r-word-en">${pos ? `<i>${esc(pos)}</i>` : ""}${esc(e.en)}</span>
-    </div>`;
-  }
-
-  /** The family's note: its lead ("Bag or bun") as a headline, the rest below it. */
-  function noteCard(h) {
-    const note = h.note || h.en, i = note.indexOf(": ");
-    const lead = i > 0 && i < 64 ? note.slice(0, i) : "";
-    const body = lead ? note.slice(i + 2).replace(/^[a-z]/, (c) => c.toUpperCase()) : note;
-    return `<div class="r-item r-note">
-      ${lead ? `<p class="r-note-lead">${hanify(lead)}</p>` : ""}
-      <p class="r-note-body">${hanify(body)}</p>
     </div>`;
   }
 
@@ -238,24 +219,23 @@
     S.inks.forEach((k) => { if (!k.d && k.svg) k.svg.style.opacity = easeOut(prog(t, T.inkAt, 0.6)).toFixed(3); });
   }
 
-  /** The caption card: it appears once, then only its height and content change.
+  /** The caption band: it appears once, then only its height and content change.
       Content only fades (it never moves), so the text can't shimmer between pixels. */
   function drawCaption(t) {
     const { panel, items, heights, swaps } = S;
     let cur = -1;
     for (let j = 0; j < swaps.length; j++) if (t >= swaps[j]) cur = j;
-    const pin = smooth(prog(t, swaps[0], T.panelIn));
+    const pin = smooth(prog(t, swaps[0], T.panelIn)) * (1 - smooth(prog(t, S.allAt, T.panelOut)));
     if (cur < 0 || pin <= 0) { fade(panel, 0); items.forEach((it) => fade(it, 0)); return; }
 
     const m = cur > 0 ? easeInOut(prog(t, swaps[cur], T.morph)) : 1;
     const hgt = cur > 0 ? heights[cur - 1] + (heights[cur] - heights[cur - 1]) * m : heights[cur];
     panel.style.height = hgt.toFixed(2) + "px";
     fade(panel, pin);
-    panel.style.transform = `translate3d(0, ${((1 - pin) * 14).toFixed(2)}px, 0) scale(${(0.97 + 0.03 * pin).toFixed(4)})`;
 
     items.forEach((it, j) => {
       let a = 0;
-      if (j === cur) a = smooth(prog(t, swaps[j] + (j === 0 ? 0.16 : T.swapGap), T.swapIn));
+      if (j === cur) a = smooth(prog(t, swaps[j] + (j === 0 ? 0.16 : T.swapGap), T.swapIn)) * (1 - smooth(prog(t, S.allAt, T.panelOut * 0.7)));
       else if (j === cur - 1) a = 1 - smooth(prog(t, swaps[cur], T.swapOut));
       fade(it, a);
     });

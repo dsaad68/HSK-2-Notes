@@ -17,8 +17,6 @@
   --grain: 0.5;
   --card: var(--surface);
   --card-line: rgba(70, 45, 20, 0.07);
-  --card-shadow: 0 1px 1px rgba(70, 45, 20, 0.04), 0 3px 8px -2px rgba(70, 45, 20, 0.05), 0 18px 32px -18px rgba(70, 45, 20, 0.2);
-  --card-hi: rgba(255, 255, 255, 0.7);
 }
 /* night: ink-black with a vermilion hub and sky-blue partners */
 :root[data-palette="night"] {
@@ -35,8 +33,6 @@
   --grain: 0.18;
   --card: #18202a;
   --card-line: rgba(255, 255, 255, 0.07);
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 20px 36px -18px rgba(0, 0, 0, 0.75);
-  --card-hi: rgba(255, 255, 255, 0.06);
 }
 
 html, body { margin: 0; width: 540px; height: 960px; overflow: hidden; background: var(--paper); }
@@ -82,45 +78,34 @@ html, body { margin: 0; width: 540px; height: 960px; overflow: hidden; backgroun
 .reel .vg-hub-ink { gap: 0; }
 .reel .ink-tip-halo { opacity: 0.14; }
 
-/* ---------------- caption card ---------------- */
-/* One panel (the card itself) that appears once and eases its height;
-   the words and the note sit on top of it and only cross-fade. */
-.r-cap { grid-row: 4; position: relative; width: calc(100% - 12px); height: 100%; }
+/* ---------------- caption band ---------------- */
+/* One band across the full width of the frame. It appears once and eases its
+   height; the words on it only cross-fade. The text stays inside the safe zone. */
+.r-cap { grid-row: 4; position: relative; width: calc(100% + 36px); height: 100%; }
 .r-panel, .r-item { position: absolute; left: 0; right: 0; top: 0; box-sizing: border-box; visibility: hidden; }
 .r-panel {
-  border-radius: 24px; background: var(--card);
-  box-shadow: inset 0 1px 0 var(--card-hi), 0 0 0 1px var(--card-line), var(--card-shadow);
-  transform-origin: 50% 0; will-change: transform, opacity, height;
+  background: var(--card);
+  box-shadow: inset 0 1px 0 var(--card-line), inset 0 -1px 0 var(--card-line), 0 14px 30px -22px rgba(70, 45, 20, 0.35);
+  will-change: opacity, height;
 }
+:root[data-palette="night"] .r-panel { box-shadow: inset 0 1px 0 var(--card-line), inset 0 -1px 0 var(--card-line), 0 14px 30px -20px rgba(0, 0, 0, 0.8); }
 .r-item { will-change: opacity; }
 
-.r-word { display: grid; justify-items: center; gap: 0; padding: 17px 24px 15px; text-align: center; }
-.r-count { position: absolute; top: 14px; right: 18px; font: 500 12px/1 var(--font-ui); color: var(--ink-4); font-variant-numeric: tabular-nums; word-spacing: -0.05em; }
-.r-new { position: absolute; top: 12px; left: 16px; display: inline-flex; align-items: center; gap: 6px; font: 500 12px/1 var(--font-ui); color: var(--gold); }
-.r-new .han { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--gold-soft); font-size: 11.5px; letter-spacing: 0; }
+.r-word { display: grid; justify-items: center; gap: 0; padding: 30px 36px 14px; text-align: center; }
+.r-count { position: absolute; top: 14px; right: 34px; font: 500 15px/1 var(--font-ui); color: var(--ink-3); font-variant-numeric: tabular-nums; word-spacing: -0.05em; }
+/* new in this level (not in the one before) */
+.r-new {
+  position: absolute; top: 9px; left: 30px; display: inline-flex; align-items: center; gap: 7px;
+  padding: 3px 11px 3px 3px; border-radius: 999px; background: var(--gold-soft);
+  font: 600 15px/1 var(--font-ui); color: var(--gold);
+}
+.r-new .han { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: var(--card); font-size: 13.5px; font-weight: 400; letter-spacing: 0; }
 .r-word-py { font-size: 15px; line-height: 1.2; color: var(--ink-3); word-spacing: 0.16em; white-space: nowrap; }
 .r-word-py b { color: var(--accent); font-weight: 600; }
-.r-word-w { font-size: 46px; line-height: 1.1; color: var(--indigo); white-space: nowrap; letter-spacing: 0.06em; margin-right: -0.06em; }
+.r-word-w { font-size: 44px; line-height: 1.08; color: var(--indigo); white-space: nowrap; letter-spacing: 0.06em; margin-right: -0.06em; }
 .r-word-w b { font-weight: 400; color: var(--accent); }
-.r-word-en { max-width: 26ch; margin-top: 2px; font: italic 400 19.5px/1.2 var(--font-display); color: var(--ink); text-wrap: balance; }
+.r-word-en { max-width: 30ch; margin-top: 2px; font: italic 400 19.5px/1.2 var(--font-display); color: var(--ink); text-wrap: balance; }
 .r-word-en > i { font: italic 400 15px/1 var(--font-display); color: var(--ink-3); margin-right: 7px; }
-
-.r-note { display: grid; gap: 6px; padding: 16px 22px 17px; }
-.r-note-lead { font: 600 21px/1.2 var(--font-display); letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
-.r-note-lead .han { color: var(--accent); font-weight: 400; font-size: 1.08em; }
-.r-note-body { font-size: 15.5px; line-height: 1.65; color: var(--ink-2); text-wrap: pretty; }
-/* notes too tall for the card's row step down (reel.js tries these in turn) */
-.r-note.is-tight .r-note-body { font-size: 14.5px; line-height: 1.6; }
-.r-note.is-tight .r-note-lead { font-size: 19px; }
-.r-note.is-tighter { gap: 4px; padding: 13px 20px 14px; }
-.r-note.is-tighter .r-note-body { font-size: 13.5px; line-height: 1.55; }
-.r-note.is-tighter .r-note-lead { font-size: 18px; }
-/* Chinese words as soft pills, so the list of words reads at a glance */
-.r-note-body .han {
-  font-size: 1.12em; color: var(--accent-ink); white-space: nowrap; letter-spacing: 0.03em;
-  padding: 1px 4px 2px; margin: 0; border-radius: 6px; background: var(--accent-soft);
-  -webkit-box-decoration-break: clone; box-decoration-break: clone;
-}
 
 /* ---------------- cover ---------------- */
 /* title on two lines; the graph fills the rest of the safe zone */
